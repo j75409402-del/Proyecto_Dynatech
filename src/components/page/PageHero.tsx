@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { TrustStrip } from "./TrustStrip";
@@ -17,6 +17,8 @@ type Props = {
   /** CTA principal: SIEMPRE un href de lib/quote.ts o lib/whatsapp.ts (/cotizacion…), nunca wa.me. */
   quoteHref: string;
   quoteLabel?: string;
+  /** CTA de correo: href de emailHref() (/correo). Solo si la página lo pide. */
+  mailHref?: string;
   /** Enlace secundario interno (ancla o ruta). */
   secondary?: { href: string; label: string };
   /** Texto bajo el CTA (MENSAJES-Y-SEO D2). */
@@ -38,7 +40,7 @@ type Props = {
  * Oct-2026: un solo CTA «Cotizar por WhatsApp» (antes había un segundo botón «WhatsApp» contiguo
  * que llevaba al mismo canal y parecía otro proceso).
  */
-export function PageHero({ crumbs, kicker, title, lead, quoteHref, quoteLabel = "Cotizar por WhatsApp", secondary, note, image, visual, caption, trust = "lineas", size = "page", titleId = "page-hero-title" }: Props) {
+export function PageHero({ crumbs, kicker, title, lead, quoteHref, quoteLabel = "Cotizar por WhatsApp", mailHref, secondary, note, image, visual, caption, trust = "lineas", size = "page", titleId = "page-hero-title" }: Props) {
   const SecondaryTag = secondary?.href.startsWith("#") ? "a" : Link;
   return (
     <section className={`home-hero ${size === "page" ? "page-hero" : ""}`} aria-labelledby={titleId}>
@@ -52,6 +54,11 @@ export function PageHero({ crumbs, kicker, title, lead, quoteHref, quoteLabel = 
             <a href={quoteHref} target="_blank" rel="noopener" className="btn-primary min-h-14 px-6">
               <WhatsAppIcon className="h-5 w-5" />{quoteLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
+            {mailHref && (
+              <a href={mailHref} className="btn-secondary min-h-14 px-6">
+                <Mail className="h-5 w-5" aria-hidden="true" />Cotizar por correo
+              </a>
+            )}
           </div>
           {secondary && (
             <SecondaryTag href={secondary.href} className="home-hero-textlink">
