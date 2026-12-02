@@ -7,13 +7,16 @@ import { QuoteCTA } from "@/components/cta/QuoteCTA";
 import { PageHero } from "@/components/page/PageHero";
 import { shortHours } from "@/components/page/TrustStrip";
 import { Band, SectionHead, OfferGrid, QuoteChecklist, RelatedGrid, Steps } from "@/components/page/Blocks";
-import { SITE } from "@/lib/constants";
+import { CONTACT, SITE, emailHref } from "@/lib/constants";
 import Link from "next/link";
 import { ArrowUpRight, Cog, Droplets } from "lucide-react";
 import { SERVICIOS } from "@/lib/servicios";
 import { whatsappService } from "@/lib/whatsapp";
 
-const DESCRIPTION = "Reparación y reconstrucción de cilindros neumáticos en RD: cambio de sellos, vástagos y componentes, con prueba de funcionamiento antes de entregar.";
+const TITLE = "Reparar cilindros neumáticos. Cotiza";
+const DESCRIPTION =
+  "Reparamos y reconstruimos cilindros neumáticos en Santo Domingo: cambio de sellos y vástagos. Cotiza por WhatsApp o correo. Plazo en la cotización.";
+const MAIL = emailHref({ item: "Reparación de cilindro neumático" });
 
 /**
  * /servicios = REPARACIÓN y reconstrucción de cilindros neumáticos (mapa de intención WEB-010).
@@ -22,8 +25,8 @@ const DESCRIPTION = "Reparación y reconstrucción de cilindros neumáticos en R
  * #cambio-de-sellos, #personalizados y #preguntas-frecuentes (destino de /faq).
  */
 export const metadata: Metadata = {
-  ...commercialMetadata("Reparación de cilindros neumáticos en RD", DESCRIPTION, "/servicios"),
-  title: "Reparación y fabricación de cilindros neumáticos en RD",
+  ...commercialMetadata(TITLE, DESCRIPTION, "/servicios"),
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "reparación de cilindros neumáticos",
@@ -52,6 +55,14 @@ const FAQS = [
   {
     q: "¿Qué incluye el cambio de sellos?",
     a: "Desarme completo del cilindro, reemplazo de sellos por repuesto de calidad, limpieza y prueba de funcionamiento antes de la entrega.",
+  },
+  {
+    q: "¿Qué enviar para cotizar una reparación?",
+    a: "Fotos del cilindro y de la placa, la falla, las medidas si las tienes (diámetro y carrera), la cantidad y el lugar de entrega. Si la placa trae marca, modelo o código, inclúyelos. El precio, el plazo y las condiciones van en la cotización, por WhatsApp o por correo.",
+  },
+  {
+    q: "¿Reparan cilindros de plantas de zona franca?",
+    a: "Sí. Atendemos empresas y plantas de zona franca en República Dominicana. La cotización va por escrito, por WhatsApp o por correo, y la entrega se confirma en esa cotización.",
   },
 ];
 
@@ -100,12 +111,13 @@ export default function ServiciosPage() {
 
       <PageHero
         crumbs={[{ label: "Servicios" }]}
-        kicker="Taller · Reparación de cilindros"
-        title="Reparación de cilindros"
-        lead={<p>Fugas, desgaste o golpes. Con prueba.</p>}
+        kicker="Taller · Santo Domingo"
+        title="Reparación de cilindros neumáticos"
+        lead={<p>Reparamos y reconstruimos: cambio de sellos, vástagos y componentes, con prueba antes de entregar. Cotiza hoy por WhatsApp o por correo. El precio y el plazo van en la cotización.</p>}
         quoteHref={whatsappService("neumatico-reparar")}
+        mailHref={MAIL}
         secondary={{ href: "#proceso", label: "El proceso" }}
-        note={<>Foto y placa. <Link href="/cilindros-hidraulicos" className="underline underline-offset-4">Hidráulicos</Link></>}
+        note={<>Si está parado, envía la foto. El plazo lo confirma la cotización. <Link href="/cilindros-hidraulicos" className="underline underline-offset-4">Hidráulicos</Link></>}
         image={{ src: "/cilindros/taller-portada-v2.webp", alt: "Imagen de referencia: técnico revisando un cilindro neumático en el banco" }}
         caption={{ text: "Reparación · Reconstrucción · Sellos" }}
         trust="cilindros"
@@ -124,7 +136,7 @@ export default function ServiciosPage() {
         <Reveal className="fab-aside">
           <div>
             <p className="section-kicker">¿Necesitas uno nuevo?</p>
-            <p className="fab-aside-text">La fabricación de cilindros a la medida, bajo plano o muestra, tiene su propia página.</p>
+            <p className="fab-aside-text">Si te conviene uno nuevo, lo fabricamos a la medida, bajo plano o muestra.</p>
           </div>
           <ul>
             {fabricacion.map((s) => (
@@ -140,19 +152,28 @@ export default function ServiciosPage() {
         </Reveal>
       </Band>
 
+      <Band tone="white" labelledBy="zf-plantas">
+        <SectionHead
+          kicker="Plantas"
+          id="zf-plantas"
+          title="Para plantas de zona franca"
+          intro="Reparamos cilindros para empresas y plantas de zona franca en República Dominicana. La cotización va por escrito, por WhatsApp o por correo. La entrega se confirma en la cotización."
+        />
+      </Band>
+
       <QuoteChecklist
         kicker="03 · Para cotizar"
         title="Qué enviar para cotizar una reparación"
-        intro="Con fotos del cilindro y su placa podemos empezar. Añade lo que tengas:"
+        intro="Con fotos del cilindro y su placa podemos empezar. Envía lo que tengas por WhatsApp o por correo:"
         items={[
           { title: "Fotos del cilindro completo y de su placa" },
           { title: "Qué falla", text: "Fuga de aire, vástago rayado o doblado, golpe, no avanza o no retrocede." },
           { title: "Diámetro x carrera", text: "En mm o pulgadas, si los conoces." },
           { title: "Marca, modelo o código", text: "Si la placa es legible." },
-          { title: "Cantidad y ciudad de entrega" },
+          { title: "Cantidad y lugar de entrega" },
         ]}
         quoteHref={whatsappService("neumatico-reparar")}
-        note={`Atención por WhatsApp: ${shortHours()}.`}
+        note={<>También por <a href={MAIL} className="text-white underline underline-offset-4">correo</a> ({CONTACT.email}). Atención por WhatsApp: {shortHours()}.</>}
       />
 
       {/* FAQ (destino de /faq → /servicios#preguntas-frecuentes) */}
@@ -187,8 +208,9 @@ export default function ServiciosPage() {
       <QuoteCTA
         eyebrow="Reparación · Reconstrucción · Cambio de sellos"
         title="¿Tu cilindro tiene fugas o dejó de funcionar?"
-        text="Envía fotos del cilindro y su placa por WhatsApp. Te confirmamos alcance, plazo y condiciones en la cotización."
+        text="Envía fotos del cilindro y su placa por WhatsApp o por correo. El alcance, el plazo y las condiciones van en la cotización."
         whatsappHref={whatsappService("neumatico-reparar")}
+        mailHref={MAIL}
       />
     </div>
   );

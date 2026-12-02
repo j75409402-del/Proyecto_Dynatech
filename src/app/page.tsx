@@ -9,9 +9,9 @@ import { whatsappCylinderService, whatsappGeneral, whatsappService } from "@/lib
 import { Reveal } from "@/components/motion/Reveal";
 import { TaHead, TaHero, TaLink, TaProductCard, TaSteps } from "@/components/taller/TallerA";
 
-const TITLE = "Proveedor industrial en República Dominicana: cilindros neumáticos, control, sensores, instrumentación y resistencias · Dynatech";
+const TITLE = "Proveedor industrial en RD | Cotiza";
 const DESCRIPTION =
-  "Suplidor industrial en Santo Domingo. Cilindros neumáticos, válvulas, FRL y mangueras; control eléctrico, sensores, instrumentación y resistencias. Cotiza por WhatsApp.";
+  "Suplidor industrial en Santo Domingo para empresas y plantas de zona franca. Fabricamos y reparamos cilindros. Cotiza por WhatsApp o correo.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -32,25 +32,33 @@ export const metadata: Metadata = {
 
 /** Solo hechos ya publicados en el sitio o confirmados por el Capitán (WEB-020). */
 const FAQS: Faq[] = [
-  { q: "¿Qué envío?", a: "Foto, código, plano o muestra." },
+  { q: "¿Qué enviar para cotizar?", a: "Foto de la pieza y de la placa, el código, un plano o una muestra, la cantidad y el lugar de entrega. El precio, el plazo y las condiciones van en la cotización, por WhatsApp o por correo." },
   { q: "¿Sin referencia?", a: "Sí. Foto de la pieza y de su placa." },
-  { q: "¿Cómo cotizo?", a: "Por WhatsApp, con el mensaje listo." },
+  { q: "¿Cómo cotizo?", a: "Por WhatsApp o por correo. El precio, el plazo y las condiciones van en la cotización." },
+  { q: "¿Son proveedor o suplidor industrial para plantas?", a: "Sí. En Santo Domingo suministramos bajo cotización a empresas y plantas, incluidas las de zona franca, y fabricamos y reparamos cilindros neumáticos." },
   { q: "¿Cilindros?", a: "Neumáticos e hidráulicos. Fabricamos y reparamos." },
   { q: "¿Mecanizado?", a: "Torno y fresadora. Plano o muestra." },
   { q: "¿Zonas francas?", a: "Sí. Empresas privadas y zonas francas en el país." },
   { q: "¿Qué suministran?", a: "Cilindros neumáticos, válvulas, unidades FRL, conexiones y mangueras; control eléctrico, sensores, instrumentación y resistencias. También fabricamos y reparamos cilindros, y mecanizamos en torno y fresadora." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
-  { q: "¿Suministran a zonas francas?", a: "Sí. Suministramos a empresas de zonas francas en todo el país y facturamos bajo el régimen de zonas francas. La exención de ITBIS aplica según la condición de zona franca del cliente." },
+  { q: "¿Suministran a zonas francas?", a: "Sí. Atendemos empresas y plantas de zona franca en República Dominicana. La cotización va por escrito, por WhatsApp o por correo. La entrega se confirma en la cotización." },
   { q: "¿Instalan o programan?", a: "No. En esas líneas solo suministramos." },
   { q: "¿Dónde y cuándo?", a: `${CONTACT.address}. ${CONTACT.hours.replace(/ · /g, " ")}.` },
 ];
 
 /** Dirección A «Taller primero» (17-nov-2026). Fotos reales del taller; productos como imagen de referencia. */
 const TALLER = [
-  { title: "Fabricación a la medida", text: "Incluso cuando el original ya no se consigue.", href: "/cilindros-neumaticos", link: "Ver cilindros", image: "/cilindros/cilindro-fabricado-taller.webp", alt: "Cilindro neumático fabricado en el taller de Dynatech", fit: "py-5" },
   { title: "Reparación y reconstrucción", text: "Desarme, cambio de piezas dañadas y prueba antes de entregar.", href: "/servicios", link: "Ver reparación", image: "/cilindros/cilindro-desgastado-taller.webp", alt: "Cilindro neumático desgastado recibido en el taller de Dynatech", fit: "py-5" },
+  { title: "Fabricación a la medida", text: "Incluso cuando el original ya no se consigue.", href: "/cilindros-neumaticos", link: "Ver cilindros", image: "/cilindros/cilindro-fabricado-taller.webp", alt: "Cilindro neumático fabricado en el taller de Dynatech", fit: "py-5" },
   { title: "Sellos y vástagos a medida", text: "Kits de sellos, vástagos cromados y componentes bajo medida.", href: "/sellos-y-componentes", link: "Ver componentes", image: "/products/sellos-y-vastago-cilindro-neumatico.webp", alt: "Vástago cromado con rosca y tuerca, y kit de sellos para cilindro neumático", fit: "p-6 mix-blend-multiply" },
 ] as const;
+
+/** En la portada, reparación y fabricación van primero; luego neumática y el resto. */
+const HOME_LINKS = [
+  { href: "/servicios", label: "Reparación de cilindros neumáticos" },
+  ...LINE_PAGE_LINKS.filter((l) => l.href === "/cilindros-neumaticos" || l.href === "/neumatica"),
+  ...LINE_PAGE_LINKS.filter((l) => l.href !== "/cilindros-neumaticos" && l.href !== "/neumatica"),
+];
 
 const LINEAS = [
   { href: "/neumatica", title: "Neumática", text: "Válvulas, FRL, conexiones y mangueras.", image: "/products/linea-valvulas-recorte.webp", alt: "Imagen de referencia: válvulas neumáticas" },
@@ -73,10 +81,10 @@ export default function HomePage() {
         id="home-hero-title"
         kicker="Taller de cilindros · Santo Domingo"
         title={<>Fabricamos y reparamos cilindros <span>neumáticos.</span></>}
-        lead="A la medida, bajo plano o muestra, en milímetros o pulgadas."
+        lead="A la medida, bajo plano o muestra. Suministro bajo cotización para empresas y plantas de zona franca."
         whatsappHref={whatsappCylinderService()}
         correoItem="Cilindro neumático"
-        notes={["Envía una foto y la placa", "Empresas privadas y zonas francas"]}
+        notes={["Envía foto, código o plano", "Empresas y plantas de zona franca"]}
         image="/taller/cilindros-fabricados-en-taller.webp"
         imageAlt="Cilindros neumáticos fabricados en el taller de Dynatech junto al cilindro original que sirvió de muestra"
         caption="Cilindros fabricados en nuestro taller"
@@ -85,7 +93,7 @@ export default function HomePage() {
 
       <section className="ta-sec" aria-labelledby="taller-cilindros">
         <div className="container-max">
-          <TaHead kicker="Taller" id="taller-cilindros" title="Cilindros, de principio a fin" aside={<p>Un cilindro nuevo a tu medida, o el tuyo de vuelta funcionando.</p>} />
+          <TaHead kicker="Taller" id="taller-cilindros" title="Cilindros, de principio a fin" aside={<p>El tuyo de vuelta funcionando, o uno nuevo a tu medida. Luego, neumática y el resto del suministro.</p>} />
           <ul className="ta-svc">
             {TALLER.map((c) => (
               <li key={c.href} className="ta-card">
@@ -148,10 +156,10 @@ export default function HomePage() {
       <section className="ta-sec is-tint ta-zf" aria-labelledby="zonas-francas">
         <div className="container-max">
           <p className="ta-eyebrow">Zonas francas</p>
-          <h2 id="zonas-francas" className="ta-h2">Suministro para zonas francas</h2>
-          <p className="ta-zf-text">Suministramos a empresas de zonas francas en todo el país. Facturamos bajo el régimen de zonas francas. La exención de ITBIS aplica según la condición de zona franca del cliente.</p>
+          <h2 id="zonas-francas" className="ta-h2">Para plantas de zona franca</h2>
+          <p className="ta-zf-text">Atendemos empresas y plantas de zona franca en República Dominicana: fabricación y reparación de cilindros, y suministro bajo cotización. La cotización va por escrito, por WhatsApp o por correo. La entrega se confirma en la cotización.</p>
           <nav className="ta-index" aria-label="Líneas de suministro y taller">
-            <ul>{LINE_PAGE_LINKS.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
+            <ul>{HOME_LINKS.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
           </nav>
         </div>
       </section>

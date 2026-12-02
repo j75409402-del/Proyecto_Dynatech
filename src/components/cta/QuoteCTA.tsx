@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { CONTACT } from "@/lib/constants";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { whatsappCylinderService } from "@/lib/whatsapp";
@@ -17,6 +17,8 @@ type Props = {
   text?: string;
   /** Enlace de WhatsApp con mensaje propio (por defecto, el de cilindros). */
   whatsappHref?: string;
+  /** CTA de correo: href de emailHref() (/correo). Solo si la página lo pide. */
+  mailHref?: string;
 };
 
 /**
@@ -39,6 +41,7 @@ export function QuoteCTA({
   ctaLabel = "Cotizar por WhatsApp",
   text = "Plano, foto o muestra.",
   whatsappHref,
+  mailHref,
 }: Props) {
   return (
     <section className="quote-close">
@@ -48,8 +51,13 @@ export function QuoteCTA({
           <h2>{title}</h2>
           <p>{text}</p>
         </div>
-        <div data-fab-hide="">
+        <div data-fab-hide="" className={mailHref ? "flex flex-col items-start gap-3" : undefined}>
           <a href={whatsappHref ?? (quoteItem ? quoteHref(quoteItem, quoteTipo) : whatsappCylinderService())} target="_blank" rel="noopener" className="btn-primary min-h-12 px-6"><WhatsAppIcon className="h-5 w-5" />{ctaLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          {mailHref && (
+            <a href={mailHref} className="btn-secondary home-hero-secondary min-h-12 px-6">
+              <Mail className="h-5 w-5" aria-hidden="true" />Cotizar por correo
+            </a>
+          )}
           <p className="quote-close-note">WhatsApp {CONTACT.whatsappDisplay}. {shortHours()}.</p>
         </div>
       </div>

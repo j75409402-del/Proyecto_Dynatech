@@ -14,9 +14,9 @@ import { CONTACT, SITE } from "@/lib/constants";
 import { ENTREGA_LINEA } from "@/lib/entrega";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 
-const title = "Cilindros neumáticos en Santo Domingo · Cotiza";
+const title = "Cilindros neumáticos a medida | Cotiza";
 const description =
-  "Cilindros neumáticos para mantenimiento y compras de planta en Santo Domingo: ISO, compactos y a la medida, y reparación. Cotiza por WhatsApp.";
+  "Fabricamos cilindros neumáticos a la medida, bajo plano o muestra, en mm o pulgadas. Repuesto si está descontinuado. Cotiza por WhatsApp o correo.";
 
 export const metadata: Metadata = {
   ...commercialMetadata(title, description, "/cilindros-neumaticos"),
@@ -72,6 +72,8 @@ const FAQS: Faq[] = [
   { q: "¿Consiguen cilindros originales Festo o SMC?", a: "Sí. Suministramos piezas originales Festo y SMC, y de otras marcas, bajo pedido por código." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
   { q: "¿Dónde están y en qué horario atienden?", a: `En ${CONTACT.address}. Horario: ${CONTACT.hours.replace(/ · /g, " ")}.` },
+  { q: "¿Qué enviar para cotizar?", a: "Foto del cilindro y de la placa, plano o muestra, diámetro y carrera en milímetros o pulgadas, cantidad y lugar de entrega. Con eso cotizamos la fabricación por WhatsApp o por correo. El precio, el plazo y las condiciones van en la cotización." },
+  { q: "¿Fabrican el repuesto si el cilindro está descontinuado?", a: "Sí. Si el modelo ya no se consigue, fabricamos el cilindro o la pieza a partir de la muestra, el plano o las medidas. Si el que tienes se puede reparar, también lo revisamos en el taller." },
 ];
 
 const serviceJsonLd = {
@@ -82,7 +84,7 @@ const serviceJsonLd = {
   provider: { "@id": `${SITE.url}/#business` },
   areaServed: "República Dominicana",
   url: `${SITE.url}/cilindros-neumaticos`,
-  description: "Fabricación de cilindros neumáticos a la medida (doble y simple efecto, compactos, ISO y especiales, métricos y en pulgadas) y reparación bajo cotización.",
+  description,
 };
 
 /**
@@ -103,10 +105,10 @@ export default function CilindrosNeumaticosPage() {
           id="cilindros-hero-title"
           kicker="Fabricación · Reparación · Reconstrucción"
           title={<>Cilindros neumáticos <span>a la medida.</span></>}
-          lead="Bajo plano, muestra o medidas. En milímetros o pulgadas."
+          lead="Fabricamos bajo plano o muestra, en milímetros o pulgadas. Cotiza con una foto, un plano o la muestra."
           whatsappHref={fabricar}
           correoItem="Cilindro neumático"
-          notes={["Aunque el original ya no se consiga"]}
+          notes={["Aunque el original ya no se consiga", "Plantas y zonas francas en RD"]}
           image="/cilindros/cilindros-fabricados-detalle.webp"
           imageAlt="Cilindros neumáticos nuevos fabricados en el taller de Dynatech junto al cilindro oxidado que sirvió de muestra"
           caption="Cilindros fabricados en nuestro taller"
@@ -140,6 +142,11 @@ export default function CilindrosNeumaticosPage() {
           <p className="ta-min">Lo mínimo: diámetro x carrera, o una foto del cilindro y su placa.</p>
           <p className="ta-std">¿Buscas un cilindro estándar? Envíanos su código o medidas y te confirmamos disponibilidad. <a href={quoteHref("Cilindro neumático estándar")} target="_blank" rel="noopener" className="ta-link"><WhatsAppIcon className="h-4 w-4" />Cotizar por WhatsApp<span className="sr-only">: cilindro neumático estándar</span></a></p>
           <p className="ta-deliv">{ENTREGA_LINEA}</p>
+          <h2 id="repuesto-descontinuado" className="ta-h2 mt-12">Repuesto o cilindro descontinuado</h2>
+          <p className="ta-intro">Si el modelo ya no se fabrica o el repuesto no llega, fabricamos el cilindro o la pieza bajo plano, muestra o medidas, en milímetros o pulgadas. Envía foto, placa, diámetro, carrera, cantidad y lugar de entrega. Si el que tienes se puede reparar, lo revisamos en el taller.</p>
+          <p className="ta-std"><TaLink href="/servicios">Ver reparación de cilindros</TaLink></p>
+          <h2 id="plantas-zf" className="ta-h2 mt-12">Para plantas de zona franca</h2>
+          <p className="ta-zf-text">Fabricamos cilindros a la medida para empresas y plantas de zona franca en República Dominicana. La cotización va por escrito, por WhatsApp o por correo. La entrega se confirma en la cotización.</p>
         </div>
       </section>
 

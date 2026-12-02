@@ -117,8 +117,10 @@ try {
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       for (const [path, linkName, product] of [['/cilindros-hidraulicos?utm_source=facebook&utm_medium=social&utm_campaign=hidraulicos', 'Cotizar por WhatsApp', 'cilindro_hidraulico'], ['/valvulas-neumaticas', 'Cotizar por WhatsApp', 'componente_neumatico'], ['/servicios', null, 'reparacion_cilindro_neumatico']]) {
         await page.goto(base + path, { waitUntil: 'load' });
-        assert.equal(await page.locator('a[href*="/cotizacion/correo"]').count(), 0, `sin CTA de correo en ${path}`);
-        assert.equal(await page.getByText('Cotizar por correo', { exact: false }).count(), 0, `sin texto de correo en ${path}`);
+        assert.equal(await page.locator('a[href*="/cotizacion/correo"]').count(), 0, `sin formulario legado de correo en ${path}`);
+        const correoCta = await page.getByText('Cotizar por correo', { exact: false }).count();
+        if (path.startsWith('/servicios')) assert.ok(correoCta >= 1, 'CTA de correo visible en /servicios');
+        else assert.equal(correoCta, 0, `sin texto de correo en ${path}`);
         // Oct-2026: CTA único "Cotizar por WhatsApp" (→ /cotizacion → WhatsApp); se busca dentro de <main> (no el del menú).
         assert.equal(await page.locator('main a[href^="https://wa.me"]').count(), 0, `sin botón WhatsApp duplicado junto al CTA en ${path}`);
         const link = linkName ? page.locator('main').getByRole('link', { name: linkName, exact: true }).first() : page.locator('main a[href^="/cotizacion"]').first();
