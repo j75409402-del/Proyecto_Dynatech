@@ -61,6 +61,10 @@ const PASOS = [
   { title: "Confirmas", text: "Orden, entrega y facturación." },
 ];
 
+/** Texto aprobado por el dueño para botes y embarcaciones. La sección y la FAQ usan la misma frase. */
+const EMBARCACIONES =
+  "En Dynatech reparamos y reconstruimos cilindros neumáticos de botes y embarcaciones en nuestro taller de Santo Domingo. Evaluamos cada cilindro y reemplazamos sellos y componentes desgastados para que vuelva a funcionar correctamente. Si la pieza no se puede recuperar, fabricamos una nueva con las mismas especificaciones. Envíenos una foto o las medidas del cilindro por WhatsApp y le confirmamos el alcance y el plazo.";
+
 /** Solo hechos ya publicados en esta página y en /servicios (WEB-020). */
 const FAQS: Faq[] = [
   { q: "¿Dónde comprar cilindros neumáticos en Santo Domingo?", a: "Puedes comprar cilindros neumáticos en Santo Domingo en Dynatech Ingeniería SRL. Trabajamos ISO, de tirantes, compactos, mini redondos y guiados." },
@@ -68,6 +72,7 @@ const FAQS: Faq[] = [
   { q: "¿Fabrican en milímetros y en pulgadas?", a: "Sí. Fabricamos el cilindro a partir de tu plano, una muestra o tus medidas, en milímetros o en pulgadas." },
   { q: "¿Pueden fabricarlo si el original ya no se consigue?", a: "Sí. Fabricamos cilindros completos a medida, incluso cuando el original ya no está disponible." },
   { q: "¿Y si mi cilindro está dañado?", a: "Lo reparamos o reconstruimos: desarme, reemplazo de los componentes dañados, ensamblaje y prueba de funcionamiento antes de entregar. Ver la página de reparación de cilindros." },
+  { q: "¿Reparan cilindros neumáticos para embarcaciones?", a: EMBARCACIONES },
   { q: "¿Atienden empresas privadas y zonas francas?", a: "Sí. Atendemos solicitudes de empresas del sector privado y de zonas francas en República Dominicana." },
   { q: "¿Consiguen cilindros originales Festo o SMC?", a: "Sí. Suministramos piezas originales Festo y SMC, y de otras marcas, bajo pedido por código." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
@@ -92,6 +97,7 @@ const serviceJsonLd = {
  */
 export default function CilindrosNeumaticosPage() {
   const fabricar = whatsappService("neumatico-fabricar");
+  const embarcacion = whatsappService("neumatico-reparar", "Cilindro neumático de embarcación");
   return (
     <div className="taller-a">
       <ServiceAvailabilityNotice service={"pneumatic-cylinders"} />
@@ -165,7 +171,18 @@ export default function CilindrosNeumaticosPage() {
         </div>
       </section>
 
-      <section className="ta-sec is-tint" id="interior-cilindro" aria-labelledby="componentes-cilindro">
+      <section className="ta-sec is-tint" id="embarcaciones" aria-labelledby="reparacion-embarcaciones">
+        <div className="container-max">
+          <p className="ta-eyebrow">Botes y embarcaciones</p>
+          <h2 id="reparacion-embarcaciones" className="ta-h2">Reparación de cilindros neumáticos para embarcaciones</h2>
+          <p className="ta-intro">{EMBARCACIONES}</p>
+          <div className="ta-ctas" data-fab-hide="">
+            <a href={embarcacion} target="_blank" rel="noopener" className="ta-btn-red"><WhatsAppIcon className="h-[18px] w-[18px]" />Cotizar por WhatsApp<span className="sr-only">: cilindro neumático de embarcación</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section className="ta-sec" id="interior-cilindro" aria-labelledby="componentes-cilindro">
         <div className="container-max">
           <TaHead kicker="Componentes" id="componentes-cilindro" title="Sellos, vástagos y piezas" aside={<TaLink href="/sellos-y-componentes">Ver sellos y componentes</TaLink>} />
           <ul className="ta-parts">
