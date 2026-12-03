@@ -138,7 +138,7 @@ export function QuoteChecklist({ kicker = "Para cotizar", title, intro, items, q
   );
 }
 
-export type RelatedItem = { href: string; title: string; desc?: string; image?: string; icon?: LucideIcon; label?: string };
+export type RelatedItem = { href: string; title: string; desc?: string; image?: string; imageAlt?: string; icon?: LucideIcon; label?: string };
 
 /** Enlazado interno entre páginas (relacionados). Tarjetas completas clicables. */
 export function RelatedGrid({ kicker = "Relacionado", title, items, id = "relacionado" }: { kicker?: string; title: string; items: RelatedItem[]; id?: string }) {
@@ -150,7 +150,7 @@ export function RelatedGrid({ kicker = "Relacionado", title, items, id = "relaci
           <li key={it.href}>
             <Link href={it.href} className="related-card group">
               {it.image ? (
-                <span className="related-thumb"><Image src={it.image} alt={it.title} fill sizes="96px" className="object-cover" /></span>
+                <span className="related-thumb"><Image src={it.image} alt={it.imageAlt ?? it.title} fill sizes="96px" className="object-cover" /></span>
               ) : it.icon ? (
                 <span className="related-thumb is-icon"><it.icon className="h-6 w-6" aria-hidden="true" /></span>
               ) : null}
