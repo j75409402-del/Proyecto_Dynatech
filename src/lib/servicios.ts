@@ -26,14 +26,14 @@ export const SERVICIOS: Oferta[] = [
     id: "reparacion",
     icon: Wrench,
     title: "Reparación de cilindros neumáticos",
-    desc: "Diagnóstico y reparación completa, con repuesto de calidad y prueba de funcionamiento antes de la entrega.",
+    desc: "Diagnóstico y reparación completa, con repuesto de calidad.",
     href: "/servicios#reparacion",
   },
   {
     id: "reconstruccion",
     icon: RotateCcw,
     title: "Reconstrucción de cilindros",
-    desc: "Desarme completo, reemplazo de los componentes dañados, ensamblaje con las tolerancias correctas y prueba.",
+    desc: "Desarme completo, reemplazo de los componentes dañados y ensamblaje con las tolerancias correctas.",
     href: "/servicios#reconstruccion",
   },
   {

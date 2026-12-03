@@ -1998,3 +1998,42 @@ img.grade { filter: saturate(0.86) contrast(1.04); }
   .taller-a .ta-ctas .ta-correo { width: 100%; }
   .taller-a .ta-correo-panel { width: 100%; }
 }
+
+/* Portada: carrusel de líneas a todo el ancho. Fondo #F5F6F7, barra #C70C1B. */
+.home-banner { background: #F5F6F7; color: #1E2328; border-bottom: 1px solid #E2E5E8; }
+.home-banner-bar { height: 4px; background: #C70C1B; }
+.home-banner-grid { display: grid; grid-template-columns: minmax(320px, 480px) minmax(0, 1fr); min-height: 560px; }
+.home-banner-photo { position: relative; min-height: 560px; background: #E4E7EA; }
+.home-banner-track { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.home-banner-track::-webkit-scrollbar { display: none; }
+.home-banner-slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; background: #E4E7EA; }
+.home-banner-copy { order: -1; display: flex; flex-direction: column; justify-content: center; padding: 36px 40px 28px 48px; background: #F5F6F7; }
+.home-banner h1 { margin: 12px 0 0; max-width: 16ch; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: clamp(1.85rem, 2.5vw, 2.65rem); line-height: 1.05; letter-spacing: -.02em; color: #1E2328; }
+.home-banner h1 span { display: block; margin-top: 8px; color: #C70C1B; font-size: .62em; letter-spacing: 0; }
+.home-banner-live { margin-top: 22px; min-height: 4.6rem; }
+.home-banner-title { font-family: var(--font-display), sans-serif; font-weight: 600; font-size: 1.35rem; line-height: 1.2; }
+.home-banner-text { margin-top: 4px; color: #4A535C; font-size: 1rem; line-height: 1.45; }
+.home-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.home-banner-note { margin-top: 14px; color: #4A535C; font-size: 14px; }
+.home-banner-controls { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
+.home-banner-arrow, .home-banner-pause { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 1px solid #E2E5E8; background: #fff; color: #1E2328; }
+.home-banner-arrow:hover, .home-banner-pause:hover, .home-banner-dots button[aria-current="true"] { border-color: #C70C1B; color: #C70C1B; }
+.home-banner-pause { gap: 6px; padding: 0 12px; font-size: 13px; font-weight: 600; }
+.home-banner-dots { display: flex; align-items: center; gap: 2px; }
+.home-banner-dots button { display: grid; place-items: center; width: 28px; height: 44px; }
+.home-banner-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #C5CBD1; }
+.home-banner-dots button[aria-current="true"]::before { width: 22px; border-radius: 99px; background: #C70C1B; }
+.home-sellos { margin-top: 8px; }
+@media (max-width: 767px) {
+  .home-banner-grid { grid-template-columns: 1fr; min-height: 0; }
+  .home-banner-photo { order: -1; min-height: 0; height: 220px; }
+  .home-banner-copy { order: 0; padding: 22px 16px 18px; }
+  .home-banner h1 { max-width: none; font-size: 1.7rem; }
+  .home-banner-live { min-height: 0; margin-top: 16px; }
+  .home-banner-actions { flex-direction: column; }
+  .home-banner-actions .ta-btn-red, .home-banner-actions .ta-btn-line { width: 100%; }
+  .home-banner-pause { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-banner-track { scroll-behavior: auto; }
+}

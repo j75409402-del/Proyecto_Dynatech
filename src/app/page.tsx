@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
+import { CategoryCarousel } from "@/components/home/CategoryCarousel";
 import { ENTREGA_LINEA, ENVIO_FAQ, ENVIO_PAIS } from "@/lib/entrega";
 import { CONTACT } from "@/lib/constants";
 import { LINE_PAGE_LINKS } from "@/lib/line-links";
 import { whatsappCylinderService, whatsappGeneral, whatsappService } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Reveal } from "@/components/motion/Reveal";
-import { TaHead, TaHero, TaLink, TaProductCard, TaSteps } from "@/components/taller/TallerA";
+import { CorreoButton } from "@/components/taller/CorreoButton";
+import { TaHead, TaLink, TaProductCard, TaSteps } from "@/components/taller/TallerA";
 
 const TITLE = "Proveedor industrial en República Dominicana: cilindros neumáticos, control, sensores, instrumentación y resistencias · Dynatech";
 const DESCRIPTION =
@@ -46,11 +49,11 @@ const FAQS: Faq[] = [
   { q: "¿Dónde y cuándo?", a: `${CONTACT.address}. ${CONTACT.hours.replace(/ · /g, " ")}.` },
 ];
 
-/** Dirección A «Taller primero» (17-nov-2026). Fotos reales del taller; productos como imagen de referencia. */
+/** Taller primero: fabricación, reparación y reconstrucción. Fotos reales del taller, salvo el banco de la reconstrucción. */
 const TALLER = [
-  { title: "Fabricación a la medida", text: "Incluso cuando el original ya no se consigue.", href: "/cilindros-neumaticos", link: "Ver cilindros", image: "/cilindros/cilindro-fabricado-taller.webp", alt: "Cilindro neumático fabricado en el taller de Dynatech", fit: "py-5" },
-  { title: "Reparación y reconstrucción", text: "Desarme, cambio de piezas dañadas y prueba antes de entregar.", href: "/servicios", link: "Ver reparación", image: "/cilindros/cilindro-desgastado-taller.webp", alt: "Cilindro neumático desgastado recibido en el taller de Dynatech", fit: "py-5" },
-  { title: "Sellos y vástagos a medida", text: "Kits de sellos, vástagos cromados y componentes bajo medida.", href: "/sellos-y-componentes", link: "Ver componentes", image: "/products/sellos-y-vastago-cilindro-neumatico.webp", alt: "Vástago cromado con rosca y tuerca, y kit de sellos para cilindro neumático", fit: "p-6 mix-blend-multiply" },
+  { title: "Fabricación", text: "A la medida, incluso cuando el original ya no se consigue.", href: "/cilindros-neumaticos", link: "Ver fabricación", image: "/cilindros/cilindro-fabricado-taller.webp", alt: "Cilindro neumático fabricado en el taller de Dynatech", fit: "object-contain py-5" },
+  { title: "Reparación", text: "Desarme y cambio de las piezas dañadas.", href: "/servicios#reparacion", link: "Ver reparación", image: "/cilindros/cilindro-desgastado-taller.webp", alt: "Cilindro neumático desgastado recibido en el taller de Dynatech", fit: "object-contain py-5" },
+  { title: "Reconstrucción", text: "Desarme, reemplazo de componentes y ensamblaje.", href: "/servicios#reconstruccion", link: "Ver reconstrucción", image: "/taller/cilindros-fabricados-en-taller.webp", alt: "Cilindros neumáticos fabricados en el taller de Dynatech junto al cilindro original que sirvió de muestra", fit: "object-cover" },
 ] as const;
 
 const LINEAS = [
@@ -70,28 +73,16 @@ const PASOS = [
 export default function HomePage() {
   return (
     <div className="taller-a">
-      <TaHero
-        id="home-hero-title"
-        kicker="Taller de cilindros · Santo Domingo"
-        title={<>Fabricamos y reparamos cilindros <span>neumáticos.</span></>}
-        lead="A la medida, bajo plano o muestra, en milímetros o pulgadas."
-        whatsappHref={whatsappCylinderService()}
-        correoItem="Cilindro neumático"
-        notes={["Envía una foto y la placa", "Empresas privadas y zonas francas", ENVIO_PAIS]}
-        image="/taller/cilindros-fabricados-en-taller.webp"
-        imageAlt="Cilindros neumáticos fabricados en el taller de Dynatech junto al cilindro original que sirvió de muestra"
-        caption="Cilindros fabricados en nuestro taller"
-        objectPosition="50% 60%"
-      />
+      <CategoryCarousel />
 
       <section className="ta-sec" aria-labelledby="taller-cilindros">
         <div className="container-max">
-          <TaHead kicker="Taller" id="taller-cilindros" title="Cilindros, de principio a fin" aside={<p>Un cilindro nuevo a tu medida, o el tuyo de vuelta funcionando.</p>} />
+          <TaHead kicker="Taller" id="taller-cilindros" title="Cilindros neumáticos" aside={<p>Fabricación, reparación y reconstrucción. A la medida, bajo plano o muestra, en milímetros o pulgadas.</p>} />
           <ul className="ta-svc">
             {TALLER.map((c) => (
               <li key={c.href} className="ta-card">
                 <Link href={c.href}>
-                  <span className="ta-card-img"><Image src={c.image} alt={c.alt} fill sizes="(max-width: 767px) 120px, 33vw" className={`object-contain ${c.fit}`} /></span>
+                  <span className="ta-card-img"><Image src={c.image} alt={c.alt} fill sizes="(max-width: 767px) 120px, 33vw" className={c.fit} /></span>
                   <span className="ta-card-body">
                     <span className="ta-card-title">{c.title}</span>
                     <span className="ta-card-text">{c.text}</span>
@@ -101,6 +92,22 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          <div className="ta-ctas" data-fab-hide="">
+            <a href={whatsappCylinderService()} target="_blank" rel="noopener" className="ta-btn-red">
+              <WhatsAppIcon className="h-[18px] w-[18px]" />
+              Cotizar por WhatsApp
+              <span className="sr-only">: cilindros neumáticos</span>
+            </a>
+            <CorreoButton item="Cilindro neumático" />
+          </div>
+          <ul className="ta-notes">
+            <li>Envía una foto y la placa</li>
+            <li>Empresas privadas y zonas francas</li>
+            <li>{ENVIO_PAIS}</li>
+          </ul>
+          <p className="home-sellos">
+            <TaLink href="/sellos-y-componentes">Sellos y vástagos a medida</TaLink>
+          </p>
         </div>
       </section>
 

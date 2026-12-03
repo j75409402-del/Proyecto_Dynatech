@@ -19,8 +19,7 @@ export function hoursLines(hours: string = CONTACT.hours): string[] {
 
 /**
  * Franja de confianza (solo datos verificables de `constants.ts`, MENSAJES-Y-SEO D1).
- * - `cilindros`: añade "Prueba de funcionamiento antes de entregar" (solo aplica a reparación de cilindros).
- * - `lineas`: sin ese ítem, para las líneas de suministro.
+ * `cilindros` y `lineas` muestran los mismos datos.
  */
 export function TrustStrip({ variant = "lineas" }: { variant?: "cilindros" | "lineas" }) {
   const items = [
@@ -28,7 +27,6 @@ export function TrustStrip({ variant = "lineas" }: { variant?: "cilindros" | "li
     `RNC ${SITE.rnc}`,
     shortHours(),
     "Zonas francas y sector privado",
-    ...(variant === "cilindros" ? ["Prueba de funcionamiento antes de entregar"] : []),
   ];
   return (
     <div className="home-trust" data-variant={variant}>
