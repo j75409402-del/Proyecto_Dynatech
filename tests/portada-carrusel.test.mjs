@@ -32,6 +32,10 @@ assert.equal(banned.test(home), false);
 assert.equal(banned.test(carousel), false);
 assert.equal(carousel.includes("/banners/control-electrico.webp"), false);
 assert.equal(carousel.includes("controles-electricos.jpg"), false);
-assert.ok(carousel.includes("/studio/linea-control.jpg"));
+assert.ok(carousel.includes("Válvulas, unidades FRL, mangueras y fittings."));
+assert.ok(carousel.includes("Breakers, contactores, relés y protecciones."));
+assert.ok(carousel.includes("Inductivos, capacitivos, fotoeléctricos y de presión."));
+assert.ok(carousel.includes("Manómetros con y sin glicerina, termómetros y medidores."));
+assert.equal(carousel.includes("ifm"), false);
 
 console.log("OK: portada con un H1, carrusel de seis líneas y sin las fotos prohibidas");

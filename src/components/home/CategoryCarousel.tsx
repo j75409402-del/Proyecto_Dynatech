@@ -11,45 +11,45 @@ import { whatsappGeneral } from "@/lib/whatsapp";
 /**
  * Carrusel de líneas de la portada. La primera foto va con priority; el resto, lazy.
  * Sin avance automático si el sistema pide reducir movimiento. Pausa con el ratón o el foco.
- * Control eléctrico usa la foto de estudio sin marcas: no hay un banner ancho de componentes
- * que sirva (el ancho de esa línea muestra un tablero armado y el póster trae marcas de terceros).
+ * Fotos de las diapositivas sin marcas ni texto. El manómetro va centrado para que la carátula
+ * no se corte ni a 390 px ni a 1280 px.
  */
 const SLIDES = [
   {
     href: "/neumatica",
     title: "Neumática",
-    text: "Válvulas, unidades FRL, conexiones y mangueras.",
+    text: "Válvulas, unidades FRL, mangueras y fittings.",
     cta: "Ver neumática",
-    image: "/banners/neumatica-industrial.webp",
-    alt: "Válvulas neumáticas, unidad FRL y cilindros sobre un banco de metal",
+    image: "/banners/neumatica-mangueras-fittings.webp",
+    alt: "Mangueras neumáticas, fittings, válvulas y unidad FRL sobre un banco de metal",
     position: "50% 55%",
   },
   {
     href: "/control-electrico",
     title: "Control eléctrico",
-    text: "Contactores, relés y protecciones.",
+    text: "Breakers, contactores, relés y protecciones.",
     cta: "Ver control eléctrico",
-    image: "/studio/linea-control.jpg",
-    alt: "Contactores, breaker y pulsadores, sin marcas",
-    position: "50% 46%",
+    image: "/banners/control-breakers-contactores.webp",
+    alt: "Breakers termomagnéticos junto a contactores y un relé, sin marcas",
+    position: "50% 55%",
   },
   {
     href: "/sensores",
     title: "Sensores",
     text: "Inductivos, capacitivos, fotoeléctricos y de presión.",
     cta: "Ver sensores",
-    image: "/banners/sensores-fotoceldas.webp",
-    alt: "Sensores fotoeléctricos enfrentados en una banda de rodillos",
-    position: "50% 50%",
+    image: "/banners/sensores-capacitivo-banner.webp",
+    alt: "Sensor capacitivo de cara plástica, sensor fotoeléctrico e inductivo, sin marcas",
+    position: "50% 55%",
   },
   {
     href: "/instrumentacion",
     title: "Instrumentación",
-    text: "Presión y temperatura.",
+    text: "Manómetros con y sin glicerina, termómetros y medidores.",
     cta: "Ver instrumentación",
-    image: "/banners/instrumentacion-procesos.webp",
-    alt: "Manómetro, sonda de temperatura y transmisor en una tubería de proceso",
-    position: "42% 50%",
+    image: "/banners/instrumentacion-manometros.webp",
+    alt: "Manómetro seco, manómetro con glicerina y termómetro, con las carátulas completas y sin marcas",
+    position: "50% 50%",
   },
   {
     href: "/resistencias-electricas",
