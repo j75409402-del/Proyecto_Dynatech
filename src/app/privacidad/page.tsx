@@ -10,7 +10,7 @@ export default function PrivacidadPage() {
     <LegalPage
       eyebrow="Legal"
       title="Política de privacidad"
-      updated="noviembre 2026"
+      updated="diciembre 2026"
       intro={`Este es un documento de referencia general — si tu empresa requiere una versión revisada por asesoría legal, contáctanos y la actualizamos. En Dynatech Ingeniería SRL ("Dynatech", "nosotros") respetamos la privacidad de quienes visitan ${SITE.url} y usan nuestros formularios de cotización y contacto.`}
       sections={[
         {
@@ -77,8 +77,9 @@ export default function PrivacidadPage() {
             <p>
               Usamos Umami Cloud para medir visitas, páginas consultadas y acciones como
               clics en WhatsApp, teléfono, correo o solicitudes enviadas. Esta medición no usa
-              cookies de analítica ni seguimiento entre sitios. No enviamos nombres, correos,
+              cookies de analítica ni seguimiento entre sitios.               No enviamos nombres, correos,
               teléfonos, mensajes, adjuntos ni contenidos de formularios al panel.
+              También usamos Google Analytics, de Google, para saber cuántas personas visitan el sitio y cuántas nos escriben por WhatsApp o correo. No recogemos tu nombre, tu teléfono ni lo que escribes en los mensajes. Si rechazas la analítica o tu navegador tiene activado «no rastrear», no se envía nada.
               El clic que abre la cotización por WhatsApp también puede guardarse en nuestra
               base: la página de origen, la campaña (utm_source, utm_medium y utm_campaign),
               la página de referencia sin parámetros y los primeros caracteres del navegador.

@@ -1,12 +1,15 @@
 import { locationSchema } from "@/lib/operations";
 import type { Metadata } from "next";
 import { Barlow, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import Script from "next/script";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SITE, CONTACT, ANALYTICS, CANONICAL_ORIGIN, PUBLIC_LOCATION } from "@/lib/constants";
 import { CommercialTracking } from "@/components/CommercialTracking";
 import { CookielessAnalytics } from "@/components/CookielessAnalytics";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { VercelWebAnalytics } from "@/components/VercelWebAnalytics";
+import { ANALYTICS_CONSENT_KEY, GA_MEASUREMENT_ID, gaDisableKey } from "@/lib/ga4";
 import { MobileQuoteFab } from "@/components/layout/MobileQuoteFab";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import "./globals.css";
@@ -104,6 +107,25 @@ export const metadata: Metadata = {
   },
 };
 
+const gaDisable = gaDisableKey();
+const gaBootstrap = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+try {
+  var off = location.pathname.indexOf("/admin") === 0 || navigator.doNotTrack === "1";
+  if (!off) off = localStorage.getItem(${JSON.stringify(ANALYTICS_CONSENT_KEY)}) === "rejected";
+  if (off) window[${JSON.stringify(gaDisable)}] = true;
+} catch (e) {}
+if (!window[${JSON.stringify(gaDisable)}]) {
+  gtag("js", new Date());
+  gtag("config", ${JSON.stringify(GA_MEASUREMENT_ID)}, {
+    page_path: location.pathname,
+    page_location: location.origin + location.pathname
+  });
+}
+`;
+
 export default function RootLayout({
   children,
 }: {
@@ -119,6 +141,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        <Script id="ga4-bootstrap" strategy="beforeInteractive">{gaBootstrap}</Script>
+        <Script id="ga4-loader" src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
+        <GoogleAnalytics />
         <CommercialTracking />
         <CookielessAnalytics websiteId={ANALYTICS.umamiWebsiteId} scriptUrl={ANALYTICS.umamiScriptUrl} />
         <VercelWebAnalytics />
