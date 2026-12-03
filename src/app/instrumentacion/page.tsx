@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SolucionPage } from "@/components/soluciones/SolucionPage";
 import { LineSupply } from "@/components/soluciones/LineSupply";
-import { ENTREGA_LINEA } from "@/lib/entrega";
+import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
 import { getSolucion } from "@/lib/soluciones";
 
 const solucion = getSolucion("instrumentacion");
@@ -34,6 +34,7 @@ export default function InstrumentacionPage() {
         { q: "¿Tienen termocuplas J/K y RTD PT100?", a: "Sí. Están en la página de resistencias eléctricas: termocuplas tipo J y K, y sondas RTD PT100." },
         { q: "¿Calibran o instalan?", a: "No. En instrumentación solo suministramos. Sin instalación, programación, mantenimiento ni puesta en marcha." },
         { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
+        ENVIO_FAQ,
         { q: "¿Atienden zonas francas?", a: "Sí. Empresas privadas y zonas francas en el país." },
       ]}
     />

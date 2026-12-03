@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CALL_PHONES, CONTACT, MAPS_URL, NAV, SITE, SOCIAL, emailHref, telHref } from "@/lib/constants";
+import { ENVIO_PAIS } from "@/lib/entrega";
 import { SUPPLY_LINE_LINKS, TALLER_LINE_LINKS } from "@/lib/line-links";
 import { Reveal } from "@/components/motion/Reveal";
 import { whatsappCylinderService } from "@/lib/whatsapp";
@@ -119,6 +120,10 @@ export function Footer() {
               <div>
                 <dt>Dirección</dt>
                 <dd>{CONTACT.address}{MAPS_URL && (<a href={MAPS_URL} target="_blank" rel="noopener">Cómo llegar</a>)}</dd>
+              </div>
+              <div>
+                <dt>Envíos</dt>
+                <dd>{ENVIO_PAIS}</dd>
               </div>
               <div>
                 <dt>Teléfonos</dt>

@@ -2,7 +2,7 @@ import { ServiceAvailabilityNotice } from "@/components/page/ServiceAvailability
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { commercialMetadata } from "@/lib/seo";
+import { AREA_SERVED_RD, commercialMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/motion/Reveal";
 import { quoteHref } from "@/components/cta/QuoteCTA";
 import { whatsappService } from "@/lib/whatsapp";
@@ -11,7 +11,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { CylinderRelated } from "@/components/industrial/CylinderRelated";
 import { TaHead, TaHero, TaLink, TaProductCard, TaSteps } from "@/components/taller/TallerA";
 import { CONTACT, SITE } from "@/lib/constants";
-import { ENTREGA_LINEA } from "@/lib/entrega";
+import { ENTREGA_LINEA, ENVIO_FAQ, ENVIO_PAIS } from "@/lib/entrega";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 
 const title = "Cilindro neumático y botellas. Cotiza por WhatsApp";
@@ -76,6 +76,7 @@ const FAQS: Faq[] = [
   { q: "¿Atienden empresas privadas y zonas francas?", a: "Sí. Atendemos solicitudes de empresas del sector privado y de zonas francas en República Dominicana." },
   { q: "¿Consiguen cilindros originales Festo o SMC?", a: "Sí. Suministramos piezas originales Festo y SMC, y de otras marcas, bajo pedido por código." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
+  ENVIO_FAQ,
   { q: "¿Dónde están y en qué horario atienden?", a: `En ${CONTACT.address}. Horario: ${CONTACT.hours.replace(/ · /g, " ")}.` },
 ];
 
@@ -85,7 +86,7 @@ const serviceJsonLd = {
   name: "Cilindros neumáticos a la medida",
   serviceType: "Fabricación y reparación de cilindros neumáticos",
   provider: { "@id": `${SITE.url}/#business` },
-  areaServed: "República Dominicana",
+  areaServed: AREA_SERVED_RD,
   url: `${SITE.url}/cilindros-neumaticos`,
   description: "Fabricación de cilindros neumáticos a la medida (doble y simple efecto, compactos, ISO y especiales, métricos y en pulgadas) y reparación bajo cotización.",
 };
@@ -112,7 +113,7 @@ export default function CilindrosNeumaticosPage() {
           lead="Bajo plano, muestra o medidas. En milímetros o pulgadas."
           whatsappHref={fabricar}
           correoItem="Cilindro neumático"
-          notes={["Aunque el original ya no se consiga"]}
+          notes={["Aunque el original ya no se consiga", ENVIO_PAIS]}
           image="/cilindros/cilindros-fabricados-detalle.webp"
           imageAlt="Cilindros neumáticos nuevos fabricados en el taller de Dynatech junto al cilindro oxidado que sirvió de muestra"
           caption="Cilindros fabricados en nuestro taller"

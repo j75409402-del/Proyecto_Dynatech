@@ -1,4 +1,5 @@
 import { CONTACT, SITE } from "@/lib/constants";
+import { ENVIO_PAIS } from "@/lib/entrega";
 
 /** Horario corto a partir de CONTACT.hours ("Lunes a Viernes · 8:00 AM - 5:00 PM · Sábado · …"). */
 export function shortHours(hours: string = CONTACT.hours) {
@@ -35,6 +36,7 @@ export function TrustStrip({ variant = "lineas" }: { variant?: "cilindros" | "li
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
+        <li className="home-trust-ship">{ENVIO_PAIS}</li>
       </ul>
     </div>
   );

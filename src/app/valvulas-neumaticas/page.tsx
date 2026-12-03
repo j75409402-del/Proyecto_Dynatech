@@ -4,8 +4,9 @@ import { PageHero } from "@/components/page/PageHero";
 import { shortHours } from "@/components/page/TrustStrip";
 import { Band, SectionHead, OfferGrid, QuoteChecklist, RelatedGrid } from "@/components/page/Blocks";
 import { SITE } from "@/lib/constants";
+import { AREA_SERVED_RD } from "@/lib/seo";
 import { FaqBlock } from "@/components/page/FaqBlock";
-import { ENTREGA_LINEA } from "@/lib/entrega";
+import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
 import { getSolucion } from "@/lib/soluciones";
 import { whatsappService } from "@/lib/whatsapp";
 
@@ -45,7 +46,7 @@ export default function ValvulasNeumaticasPage() {
     description,
     url: `${SITE.url}/valvulas-neumaticas`,
     provider: { "@id": `${SITE.url}/#business` },
-    areaServed: "República Dominicana",
+    areaServed: AREA_SERVED_RD,
   };
   return (
     <div>
@@ -85,6 +86,7 @@ export default function ValvulasNeumaticasPage() {
         { q: "¿Dynatech es suplidor de electroválvulas en RD?", a: "Sí. Somos suplidor de electroválvulas y válvulas neumáticas 3/2, 5/2 y 5/3, con bobinas de 24 VDC y 110 VAC, bajo cotización desde Santo Domingo." },
         { q: "¿Consiguen válvulas originales Festo o SMC?", a: "Sí. Cotizamos la pieza original por código. Si no está disponible, ofrecemos otra marca de primera calidad." },
         { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
+        ENVIO_FAQ,
         { q: "¿Instalan o programan?", a: "No. En neumática solo suministramos." },
       ]} kicker="Preguntas frecuentes" title="Sobre válvulas neumáticas" tone="light" />
 
