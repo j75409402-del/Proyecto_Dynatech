@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { commercialMetadata } from "@/lib/seo";
-import { Phone, Mail, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Truck, ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { CALL_PHONES, CONTACT, MAPS_URL, SITE, emailHref, telHref } from "@/lib/constants";
+import { ENVIO_PAIS } from "@/lib/entrega";
 import { whatsappGeneral } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { PageHero } from "@/components/page/PageHero";
@@ -45,6 +46,10 @@ function ContactPanel() {
           <MapPin className="h-5 w-5" aria-hidden="true" />
           <span><span className="contact-label">{MAPS_URL ? "Dirección" : "Ubicación comercial"}</span><span className="contact-value">{CONTACT.address}</span>
             {MAPS_URL && (<a href={MAPS_URL} target="_blank" rel="noopener" className="contact-map">Cómo llegar <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>)}</span>
+        </li>
+        <li>
+          <Truck className="h-5 w-5" aria-hidden="true" />
+          <span><span className="contact-label">Envíos</span><span className="contact-value">{ENVIO_PAIS}</span></span>
         </li>
       </ul>
     </div>

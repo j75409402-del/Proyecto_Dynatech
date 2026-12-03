@@ -8,7 +8,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TallerGallery } from "@/components/industrial/TallerGallery";
 import { CONTACT, SITE } from "@/lib/constants";
 import { FaqBlock, landingFaqs, type Faq } from "@/components/page/FaqBlock";
-import { ENTREGA, ENTREGA_LINEA } from "@/lib/entrega";
+import { ENTREGA, ENTREGA_LINEA, ENVIO_FAQ, ENVIO_PAIS } from "@/lib/entrega";
+import { AREA_SERVED_RD } from "@/lib/seo";
 import { SERVICIOS_ADICIONALES } from "@/lib/servicios";
 import { whatsappService } from "@/lib/whatsapp";
 
@@ -16,12 +17,12 @@ type Service = (typeof SERVICIOS_ADICIONALES)[number];
 
 const HIDRAULICO_FAQS: Faq[] = [
   { q: "¿Es mejor reparar o comprar nuevo un cilindro hidráulico?", a: "Si la camisa y el vástago están sanos o se pueden recuperar, reparar suele convenir. Si la camisa está rayada o deformada, o el vástago no tiene arreglo, conviene cambiarlo. Dynatech hace el diagnóstico y cotiza las dos opciones. También hay cilindros hidráulicos listos." },
-  { q: "¿Quién repara cilindros hidráulicos en República Dominicana?", a: `Dynatech Ingeniería SRL, en ${CONTACT.streetAddress}, Santo Domingo, repara, reconstruye y fabrica cilindros hidráulicos a la medida, con prueba de funcionamiento antes de la entrega. También suministra cilindros listos. Entrega en todo el país.` },
+  { q: "¿Quién repara cilindros hidráulicos en República Dominicana?", a: `Dynatech Ingeniería SRL, en ${CONTACT.streetAddress}, Santo Domingo, repara, reconstruye y fabrica cilindros hidráulicos a la medida, con prueba de funcionamiento antes de la entrega. También suministra cilindros listos. ${ENVIO_PAIS}.` },
   { q: "¿Qué necesito para cotizar la reparación de un cilindro hidráulico?", a: `Foto del cilindro y de la falla, foto de la placa, medidas (camisa, vástago, carrera y montaje) y plano si lo tienes. WhatsApp ${CONTACT.whatsappDisplay}.` },
   { q: "¿Hacen el cambio de sellos de cilindros hidráulicos?", a: "Sí. Cambiamos el kit de sellos según las medidas del cilindro, con prueba de funcionamiento antes de la entrega." },
   { q: "¿Fabrican un cilindro hidráulico si ya no existe el original?", a: "Sí. Lo fabricamos a la medida a partir de un plano, una muestra o las medidas. El vástago se recupera o se fabrica nuevo, según el daño." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
-  { q: "¿Entregan fuera de Santo Domingo?", a: "Sí, entregamos en todo el país." },
+  ENVIO_FAQ,
 ];
 
 /**
@@ -35,7 +36,7 @@ export function IndustrialServicePage({ service: s }: { service: Service }) {
     "@context": "https://schema.org", "@type": "Service",
     name: s.title, serviceType: s.name, description: s.description, url: `${SITE.url}/${s.slug}`,
     provider: { "@id": `${SITE.url}/#business` },
-    areaServed: { "@type": "Country", name: "República Dominicana" },
+    areaServed: AREA_SERVED_RD,
   };
   const situationIcons = hidraulico ? [Wrench, Factory] : [FileText, Box];
   // Mecanizado: bloque «Torno y fresadora» antes de plano/muestra (numeración correlativa).
@@ -74,7 +75,7 @@ export function IndustrialServicePage({ service: s }: { service: Service }) {
             <p><b className="text-surface">Respuesta corta.</b> Conviene reparar cuando la camisa y el vástago están en buen estado o se pueden recuperar. Conviene cambiar cuando la camisa está rayada o deformada, o el vástago está doblado y no tiene arreglo. En Dynatech Ingeniería SRL, en Santo Domingo, reparamos, reconstruimos y fabricamos a la medida. También hay cilindros hidráulicos listos. El vástago se recupera o se fabrica nuevo, según el daño.</p>
             <p><b className="text-surface">En el taller.</b> Diagnóstico del cilindro desarmado, cambio de sellos, vástago recuperado o nuevo, y mecanizado en torno y fresadora cuando hace falta. Prueba de funcionamiento antes de la entrega.</p>
             <p><b className="text-surface">Para cotizar.</b> Foto del cilindro y de la falla, foto de la placa si tiene, medidas de camisa, vástago, carrera y montaje, y plano o muestra si los tienes. WhatsApp {CONTACT.whatsappDisplay}.</p>
-            <p>{ENTREGA_LINEA} Entregamos en todo el país.</p>
+            <p>{ENTREGA_LINEA} {ENVIO_PAIS}.</p>
           </div>
         </Band>
       )}

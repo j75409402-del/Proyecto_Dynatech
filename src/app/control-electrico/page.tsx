@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SolucionPage } from "@/components/soluciones/SolucionPage";
 import { LineSupply } from "@/components/soluciones/LineSupply";
-import { ENTREGA } from "@/lib/entrega";
+import { ENTREGA, ENVIO_FAQ } from "@/lib/entrega";
 import { getSolucion } from "@/lib/soluciones";
 
 const solucion = getSolucion("control-electrico");
@@ -37,6 +37,7 @@ export default function ControlElectricoPage() {
         { q: "¿Dynatech vende contactores y relés en RD?", a: "Sí. Contactores, relés de control y relés térmicos, bajo cotización desde Santo Domingo." },
         { q: "¿Instalan o arman tableros?", a: "No. En control eléctrico solo suministramos. Sin instalación, programación, mantenimiento, tableros ni puesta en marcha." },
         { q: "¿Cuánto tarda la entrega?", a: ENTREGA },
+        ENVIO_FAQ,
         { q: "¿Atienden zonas francas?", a: "Sí. Empresas privadas y zonas francas en el país." },
       ]}
     />

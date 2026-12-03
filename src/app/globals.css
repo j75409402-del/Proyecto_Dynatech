@@ -1467,8 +1467,11 @@ img.grade { filter: saturate(0.86) contrast(1.04); }
 }
 .home-trust { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .home-trust li { color: #3a424a; font-size: 13px; }
+.home-trust-ship { grid-column: 1 / -1; margin-top: 2px; padding-top: 10px; border-top: 1px solid var(--line); }
+.home-trust-ship::before { content: ""; width: 6px; height: 6px; background: #C70C1B; flex: none; }
 @media (min-width: 1024px) {
   .home-trust li + li { border-left: 1px solid var(--line); padding-left: 16px; }
+  .home-trust li.home-trust-ship { border-left: 0; padding-left: 0; }
 }
 
 /* Catálogo de línea: fila técnica. */

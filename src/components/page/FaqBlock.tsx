@@ -1,5 +1,6 @@
 import { AccordionItem } from "@/components/ui/Accordion";
 import { Band, SectionHead } from "@/components/page/Blocks";
+import { ENVIO_FAQ } from "@/lib/entrega";
 
 export type Faq = { q: string; a: string };
 
@@ -36,6 +37,7 @@ export function landingFaqs({ name, datos, address, hours }: { name: string; dat
     { q: `¿Cómo cotizo ${name.toLowerCase()}?`, a: "Por WhatsApp. Adjunta foto, código o plano." },
     { q: "¿Qué datos?", a: `${datos.join("; ")}. Con foto o referencia basta.` },
     { q: "¿Zonas francas?", a: "Sí. Empresas privadas y zonas francas." },
+    ENVIO_FAQ,
     { q: "¿Dónde están y en qué horario atienden?", a: `En ${address}. Horario: ${hours.replace(/ · /g, " ")}.` },
   ];
 }

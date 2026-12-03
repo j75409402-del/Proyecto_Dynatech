@@ -1,6 +1,7 @@
 import { ServiceAvailabilityNotice } from "@/components/page/ServiceAvailabilityNotice";
 import type { Metadata } from "next";
-import { commercialMetadata } from "@/lib/seo";
+import { AREA_SERVED_RD, commercialMetadata } from "@/lib/seo";
+import { ENVIO_FAQ } from "@/lib/entrega";
 import { Reveal } from "@/components/motion/Reveal";
 import { AccordionItem } from "@/components/ui/Accordion";
 import { QuoteCTA } from "@/components/cta/QuoteCTA";
@@ -35,7 +36,8 @@ export const metadata: Metadata = {
 };
 
 /** Oct-2026: se retiraron, pendientes de confirmación del dueño, las respuestas sobre formas de
- * pago (transferencia), envíos nacionales y compatibilidad «sin importar el fabricante». */
+ * pago (transferencia) y compatibilidad «sin importar el fabricante».
+ * Envíos a todo el país: confirmados por el dueño el 3-dic-2026. */
 const FAQS = [
   {
     q: "¿Cuánto tiempo toma reparar un cilindro neumático?",
@@ -53,6 +55,7 @@ const FAQS = [
     q: "¿Qué incluye el cambio de sellos?",
     a: "Desarme completo del cilindro, reemplazo de sellos por repuesto de calidad, limpieza y prueba de funcionamiento antes de la entrega.",
   },
+  ENVIO_FAQ,
 ];
 
 const serviceJsonLd = {
@@ -60,7 +63,7 @@ const serviceJsonLd = {
   "@type": "Service",
   serviceType: "Fabricación, reparación y reconstrucción de cilindros neumáticos",
   provider: { "@id": `${SITE.url}/#business` },
-  areaServed: "República Dominicana",
+  areaServed: AREA_SERVED_RD,
   description: DESCRIPTION,
 };
 

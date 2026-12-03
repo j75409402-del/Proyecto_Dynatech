@@ -1,4 +1,5 @@
 import { locationSchema } from "@/lib/operations";
+import { AREA_SERVED_RD } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Barlow, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
@@ -42,7 +43,7 @@ const organizationJsonLd = {
     "Cilindros hidráulicos",
     "Mecanizado en torno y fresadora",
   ],
-  areaServed: { "@type": "Country", name: "República Dominicana" },
+  areaServed: AREA_SERVED_RD,
 };
 
 const display = Barlow({

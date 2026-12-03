@@ -6,7 +6,8 @@ import { shortHours } from "@/components/page/TrustStrip";
 import { Band, SectionHead, OfferGrid, QuoteChecklist, RelatedGrid } from "@/components/page/Blocks";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 import { CONTACT, SITE } from "@/lib/constants";
-import { ENTREGA_LINEA } from "@/lib/entrega";
+import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
+import { AREA_SERVED_RD } from "@/lib/seo";
 
 const TITLE = "Breakers e interruptores industriales en Santo Domingo";
 const DESCRIPTION =
@@ -29,7 +30,7 @@ const FAQS: Faq[] = [
   { q: "¿Venden breakers de caja moldeada para tableros industriales?", a: "Sí. Riel DIN, caja moldeada (MCCB) y panel, en cualquier número de polos y amperaje, bajo cotización. Indica amperaje, polos, tensión y kA." },
   { q: "¿Puedo cotizar un breaker solo con una foto?", a: "Sí. Con la foto de la etiqueta cotizamos el mismo modelo o un equivalente." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
-  { q: "¿Entregan fuera de Santo Domingo?", a: "Sí, entregamos en todo el país." },
+  ENVIO_FAQ,
   { q: "¿Instalan breakers o arman tableros?", a: "No. En esta línea solo suministramos." },
 ];
 
@@ -49,7 +50,7 @@ export default function BreakersPage() {
     description: DESCRIPTION,
     url: `${SITE.url}/breakers`,
     provider: { "@id": `${SITE.url}/#business` },
-    areaServed: "República Dominicana",
+    areaServed: AREA_SERVED_RD,
   };
   return (
     <div>

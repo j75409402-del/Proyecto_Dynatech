@@ -3,7 +3,7 @@ import { SolucionPage } from "@/components/soluciones/SolucionPage";
 import { LineSupply } from "@/components/soluciones/LineSupply";
 import { Band, SectionHead, OfferGrid } from "@/components/page/Blocks";
 import { quoteHref } from "@/components/cta/QuoteCTA";
-import { ENTREGA_LINEA } from "@/lib/entrega";
+import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
 import { getSolucion } from "@/lib/soluciones";
 
 const COMUNES = [
@@ -71,6 +71,7 @@ export default function SensoresPage() {
         { q: "¿Qué sensores suministran?", a: "Inductivos de M8 a M30, PNP o NPN, NO/NC y conector M12; capacitivos; fotoeléctricos difusos, de barrera, retrorreflectivos y de fibra óptica; finales de carrera; ultrasónicos; magnéticos para cilindro; switches y transmisores de presión; termocuplas J y K y RTD PT100." },
         { q: "¿Instalan o programan?", a: "No. En sensores solo suministramos. Sin instalación, programación, mantenimiento ni puesta en marcha." },
         { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
+        ENVIO_FAQ,
         { q: "¿Atienden zonas francas?", a: "Sí. Empresas privadas y zonas francas en el país." },
       ]}
     />

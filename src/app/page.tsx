@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
-import { ENTREGA_LINEA } from "@/lib/entrega";
+import { ENTREGA_LINEA, ENVIO_FAQ, ENVIO_PAIS } from "@/lib/entrega";
 import { CONTACT } from "@/lib/constants";
 import { LINE_PAGE_LINKS } from "@/lib/line-links";
 import { whatsappCylinderService, whatsappGeneral, whatsappService } from "@/lib/whatsapp";
@@ -40,6 +40,7 @@ const FAQS: Faq[] = [
   { q: "¿Zonas francas?", a: "Sí. Empresas privadas y zonas francas en el país." },
   { q: "¿Qué suministran?", a: "Cilindros neumáticos, válvulas, unidades FRL, conexiones y mangueras; control eléctrico, sensores, instrumentación y resistencias. También fabricamos y reparamos cilindros, y mecanizamos en torno y fresadora." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
+  ENVIO_FAQ,
   { q: "¿Suministran a zonas francas?", a: "Sí. Suministramos a empresas de zonas francas en todo el país y facturamos bajo el régimen de zonas francas. La exención de ITBIS aplica según la condición de zona franca del cliente." },
   { q: "¿Instalan o programan?", a: "No. En esas líneas solo suministramos." },
   { q: "¿Dónde y cuándo?", a: `${CONTACT.address}. ${CONTACT.hours.replace(/ · /g, " ")}.` },
@@ -76,7 +77,7 @@ export default function HomePage() {
         lead="A la medida, bajo plano o muestra, en milímetros o pulgadas."
         whatsappHref={whatsappCylinderService()}
         correoItem="Cilindro neumático"
-        notes={["Envía una foto y la placa", "Empresas privadas y zonas francas"]}
+        notes={["Envía una foto y la placa", "Empresas privadas y zonas francas", ENVIO_PAIS]}
         image="/taller/cilindros-fabricados-en-taller.webp"
         imageAlt="Cilindros neumáticos fabricados en el taller de Dynatech junto al cilindro original que sirvió de muestra"
         caption="Cilindros fabricados en nuestro taller"

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SolucionPage } from "@/components/soluciones/SolucionPage";
 import { LineSupply } from "@/components/soluciones/LineSupply";
-import { ENTREGA_LINEA } from "@/lib/entrega";
+import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
 import { getSolucion } from "@/lib/soluciones";
 
 const solucion = getSolucion("resistencias-electricas");
@@ -36,6 +36,7 @@ export default function ResistenciasElectricasPage() {
         { q: "¿Y si la resistencia es a la medida?", a: "Se consiguen o se mandan a fabricar. Envíanos voltaje, potencia, medidas o una muestra y te cotizamos." },
         { q: "¿Suministran termocuplas y RTD?", a: "Sí. Termocuplas tipo J y K, y sondas RTD PT100, bajo cotización." },
         { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
+        ENVIO_FAQ,
         { q: "¿Atienden zonas francas?", a: "Sí. Empresas privadas y zonas francas en el país." },
       ]}
     />

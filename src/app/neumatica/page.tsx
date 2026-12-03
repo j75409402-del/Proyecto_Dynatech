@@ -7,6 +7,8 @@ import { Band, SectionHead } from "@/components/page/Blocks";
 import { Reveal } from "@/components/motion/Reveal";
 import { getSolucion } from "@/lib/soluciones";
 import { CONTACT, SITE } from "@/lib/constants";
+import { ENVIO_FAQ } from "@/lib/entrega";
+import { AREA_SERVED_RD } from "@/lib/seo";
 import type { Faq } from "@/components/page/FaqBlock";
 
 const solucion = getSolucion("neumatica");
@@ -24,7 +26,7 @@ const FAQS: Faq[] = [
   { q: "¿Consiguen repuestos originales Festo o SMC en RD?", a: "Sí. Suministramos piezas originales Festo y SMC por código. Cotizamos exactamente el código que nos envías." },
   { q: "¿Tienen equivalentes a Festo o SMC?", a: "Cotizamos la pieza original por código. Si no está disponible, ofrecemos otra marca de primera calidad." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA },
-  { q: "¿Entregan fuera de Santo Domingo?", a: "Sí. En todo el país, incluidas las zonas francas del interior." },
+  ENVIO_FAQ,
   { q: "¿Pueden reemplazar un cilindro que ya no se fabrica?", a: "Sí. Lo fabricamos a la medida desde plano, muestra o medidas, en mm o pulgadas." },
   { q: "¿Reparan cilindros neumáticos?", a: "Sí. Reparación, reconstrucción y cambio de sellos, con prueba antes de entregar." },
   { q: "¿Instalan o programan?", a: "No. En neumática solo suministramos." },
@@ -47,7 +49,7 @@ const localBusinessJsonLd = {
     addressLocality: CONTACT.locality,
     addressCountry: "DO",
   },
-  areaServed: { "@type": "Country", name: "República Dominicana" },
+  areaServed: AREA_SERVED_RD,
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "12:00" },

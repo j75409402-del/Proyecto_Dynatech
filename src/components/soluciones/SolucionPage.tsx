@@ -6,6 +6,7 @@ import { shortHours } from "@/components/page/TrustStrip";
 import { Band, SectionHead, QuoteChecklist, RelatedGrid, CheckList } from "@/components/page/Blocks";
 import { CatalogBoard } from "@/components/catalog/CatalogBoard";
 import { CONTACT, SITE } from "@/lib/constants";
+import { AREA_SERVED_RD } from "@/lib/seo";
 import { FaqBlock, landingFaqs, type Faq } from "@/components/page/FaqBlock";
 import { PhotoCredits } from "@/components/page/PhotoCredits";
 import { SOLUCIONES, DATOS_PARA_COTIZAR, GRUPOS_SUMINISTRO, SOLO_SUMINISTRO, fotoLibre, type Solucion } from "@/lib/soluciones";
@@ -44,7 +45,7 @@ export function SolucionPage({ solucion: s, destacado, headline, lead, faqItems,
     description: s.description,
     url: `${SITE.url}/${s.slug}`,
     provider: { "@id": `${SITE.url}/#business` },
-    areaServed: "República Dominicana",
+    areaServed: AREA_SERVED_RD,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: s.title,
