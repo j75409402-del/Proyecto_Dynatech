@@ -5,7 +5,7 @@ const base=process.env.TEST_BASE_URL||'http://localhost:3199';
 let loads=0;
 const context=await b.newContext({viewport:{width:390,height:844}});
 await context.route('https://cloud.umami.is/script.js',async r=>{loads++;await r.fulfill({contentType:'application/javascript',body:'window.hits=[];window.umami={track:async payload=>{window.hits.push(payload)}};'});});
-await context.route('https://www.googletagmanager.com/**',()=>{throw Error('Google Analytics must not load');});
+await context.route('https://www.googletagmanager.com/**',async r=>{await r.fulfill({contentType:'application/javascript',body:'window.__ga4Loads=(window.__ga4Loads||0)+1;'});});
 const p=await context.newPage();
 const hits=()=>p.evaluate(()=>window.hits||[]);
 try {

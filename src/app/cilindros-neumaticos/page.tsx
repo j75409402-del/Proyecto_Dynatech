@@ -14,9 +14,9 @@ import { CONTACT, SITE } from "@/lib/constants";
 import { ENTREGA_LINEA } from "@/lib/entrega";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 
-const title = "Cilindros neumáticos en Santo Domingo · Cotiza";
+const title = "Cilindro neumático y botellas. Cotiza por WhatsApp";
 const description =
-  "Cilindros neumáticos para mantenimiento y compras de planta en Santo Domingo: ISO, compactos y a la medida, y reparación. Cotiza por WhatsApp.";
+  "Fabricamos, reparamos y reconstruimos cilindros y botellas neumáticas en Santo Domingo. Cotiza por WhatsApp con plano, muestra o las medidas.";
 
 export const metadata: Metadata = {
   ...commercialMetadata(title, description, "/cilindros-neumaticos"),
