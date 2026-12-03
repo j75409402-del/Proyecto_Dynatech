@@ -48,7 +48,7 @@ const FAQS: Faq[] = [
 /** Dirección A «Taller primero» (17-nov-2026). Fotos reales del taller; productos como imagen de referencia. */
 const TALLER = [
   { title: "Fabricación a la medida", text: "Incluso cuando el original ya no se consigue.", href: "/cilindros-neumaticos", link: "Ver cilindros", image: "/cilindros/cilindro-fabricado-taller.webp", alt: "Cilindro neumático fabricado en el taller de Dynatech", fit: "py-5" },
-  { title: "Reparación y reconstrucción", text: "Desarme, cambio de piezas dañadas y prueba antes de entregar.", href: "/servicios", link: "Ver reparación", image: "/cilindros/cilindro-desgastado-taller.webp", alt: "Cilindro neumático desgastado recibido en el taller de Dynatech", fit: "py-5" },
+  { title: "Reparación y reconstrucción", text: "Desarme y cambio de piezas dañadas.", href: "/servicios", link: "Ver reparación", image: "/cilindros/cilindro-desgastado-taller.webp", alt: "Cilindro neumático desgastado recibido en el taller de Dynatech", fit: "py-5" },
   { title: "Sellos y vástagos a medida", text: "Kits de sellos, vástagos cromados y componentes bajo medida.", href: "/sellos-y-componentes", link: "Ver componentes", image: "/products/sellos-y-vastago-cilindro-neumatico.webp", alt: "Vástago cromado con rosca y tuerca, y kit de sellos para cilindro neumático", fit: "p-6 mix-blend-multiply" },
 ] as const;
 

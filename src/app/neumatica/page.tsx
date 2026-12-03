@@ -26,7 +26,7 @@ const FAQS: Faq[] = [
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA },
   { q: "¿Entregan fuera de Santo Domingo?", a: "Sí. En todo el país, incluidas las zonas francas del interior." },
   { q: "¿Pueden reemplazar un cilindro que ya no se fabrica?", a: "Sí. Lo fabricamos a la medida desde plano, muestra o medidas, en mm o pulgadas." },
-  { q: "¿Reparan cilindros neumáticos?", a: "Sí. Reparación, reconstrucción y cambio de sellos, con prueba antes de entregar." },
+  { q: "¿Reparan cilindros neumáticos?", a: "Sí. Reparación, reconstrucción y cambio de sellos." },
   { q: "¿Instalan o programan?", a: "No. En neumática solo suministramos." },
   { q: "¿Atienden zonas francas?", a: "Sí. Empresas privadas y zonas francas en el país." },
   { q: "¿Cómo sé la disponibilidad?", a: "Disponibilidad y plazo se confirman en la cotización." },
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
 const DESTACADOS = [
   { href: "/cilindros-neumaticos", title: "Cilindros neumáticos a la medida", desc: "Doble y simple efecto, compactos e ISO, en mm o pulgadas." },
   { href: "/valvulas-neumaticas", title: "Válvulas neumáticas", desc: "Direccionales y solenoides: 2/2, 3/2, 5/2 y 5/3." },
-  { href: "/servicios", title: "Reparación de cilindros", desc: "Reparación y reconstrucción, con prueba antes de entregar." },
+  { href: "/servicios", title: "Reparación de cilindros", desc: "Reparación y reconstrucción." },
   { href: "/sellos-y-componentes", title: "Kits de sellos y vástagos", desc: "Repuestos para mantener tus cilindros." },
 ];
 

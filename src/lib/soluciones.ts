@@ -200,7 +200,7 @@ export const SOLUCIONES: Solucion[] = [
         id: "servicio-cilindros",
         icon: Hammer,
         title: "Reparación de cilindros",
-        desc: "Reparación y reconstrucción de cilindros neumáticos, con prueba de funcionamiento antes de entregar.",
+        desc: "Reparación y reconstrucción de cilindros neumáticos.",
         href: "/servicios",
         // 17-nov-2026: el dueño retiró las fotos antes/después ISO 32 mm. Foto real del taller.
         image: "/cilindros/cilindro-desgastado-taller.webp",

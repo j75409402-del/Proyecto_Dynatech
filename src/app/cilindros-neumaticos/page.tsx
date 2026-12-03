@@ -71,7 +71,7 @@ const FAQS: Faq[] = [
   { q: "¿Qué datos necesito enviar?", a: "Con cualquiera de estos datos podemos empezar: plano, muestra, medidas, fotos o el código. Lo mínimo: diámetro x carrera o una foto del cilindro y su placa." },
   { q: "¿Fabrican en milímetros y en pulgadas?", a: "Sí. Fabricamos el cilindro a partir de tu plano, una muestra o tus medidas, en milímetros o en pulgadas." },
   { q: "¿Pueden fabricarlo si el original ya no se consigue?", a: "Sí. Fabricamos cilindros completos a medida, incluso cuando el original ya no está disponible." },
-  { q: "¿Y si mi cilindro está dañado?", a: "Lo reparamos o reconstruimos: desarme, reemplazo de los componentes dañados, ensamblaje y prueba de funcionamiento antes de entregar. Ver la página de reparación de cilindros." },
+  { q: "¿Y si mi cilindro está dañado?", a: "Lo reparamos o reconstruimos: desarme, reemplazo de los componentes dañados y ensamblaje. Ver la página de reparación de cilindros." },
   { q: "¿Reparan cilindros neumáticos para embarcaciones?", a: EMBARCACIONES },
   { q: "¿Atienden empresas privadas y zonas francas?", a: "Sí. Atendemos solicitudes de empresas del sector privado y de zonas francas en República Dominicana." },
   { q: "¿Consiguen cilindros originales Festo o SMC?", a: "Sí. Suministramos piezas originales Festo y SMC, y de otras marcas, bajo pedido por código." },
@@ -161,7 +161,6 @@ export default function CilindrosNeumaticosPage() {
               <li>Desarme y diagnóstico</li>
               <li>Reemplazo de componentes dañados</li>
               <li>Ensamblaje con las tolerancias correctas</li>
-              <li>Prueba de funcionamiento antes de entregar</li>
             </ol>
             <div className="ta-ctas" data-fab-hide="">
               <a href={whatsappService("neumatico-reparar")} target="_blank" rel="noopener" className="ta-btn-red"><WhatsAppIcon className="h-[18px] w-[18px]" />Cotizar por WhatsApp<span className="sr-only">: reparación de cilindro neumático</span></a>

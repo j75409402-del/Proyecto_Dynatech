@@ -9,11 +9,11 @@ import { shortHours } from "@/components/page/TrustStrip";
 import { Band, SectionHead, OfferGrid, QuoteChecklist, RelatedGrid, Steps } from "@/components/page/Blocks";
 import { SITE } from "@/lib/constants";
 import Link from "next/link";
-import { ArrowUpRight, Cog, Droplets } from "lucide-react";
+import { ArrowUpRight, Cog } from "lucide-react";
 import { SERVICIOS } from "@/lib/servicios";
 import { whatsappService } from "@/lib/whatsapp";
 
-const DESCRIPTION = "Reparación y reconstrucción de cilindros neumáticos en RD: cambio de sellos, vástagos y componentes, con prueba de funcionamiento antes de entregar.";
+const DESCRIPTION = "Reparación y reconstrucción de cilindros neumáticos en RD: cambio de sellos, vástagos y componentes.";
 
 /**
  * /servicios = REPARACIÓN y reconstrucción de cilindros neumáticos (mapa de intención WEB-010).
@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     q: "¿Qué incluye el cambio de sellos?",
-    a: "Desarme completo del cilindro, reemplazo de sellos por repuesto de calidad, limpieza y prueba de funcionamiento antes de la entrega.",
+    a: "Desarme completo del cilindro, reemplazo de sellos por repuesto de calidad y limpieza.",
   },
 ];
 
@@ -86,7 +86,7 @@ const PROCESO = [
   { title: "Fotos y datos", text: "Compartes fotos del cilindro, su placa y la falla por WhatsApp." },
   { title: "Diagnóstico", text: "Desarmamos y revisamos camisa, pistón, vástago, tapas y sellos." },
   { title: "Reemplazo", text: "Cambiamos lo dañado. Si no hay repuesto original, fabricamos el componente bajo medida." },
-  { title: "Ensamblaje y prueba", text: "Ensamblamos y probamos el funcionamiento antes de entregar." },
+  { title: "Ensamblaje", text: "Ensamblamos el cilindro con las tolerancias correctas." },
 ];
 
 export default function ServiciosPage() {
@@ -102,7 +102,7 @@ export default function ServiciosPage() {
         crumbs={[{ label: "Servicios" }]}
         kicker="Taller · Reparación de cilindros"
         title="Reparación de cilindros"
-        lead={<p>Fugas, desgaste o golpes. Con prueba.</p>}
+        lead={<p>Fugas, desgaste o golpes.</p>}
         quoteHref={whatsappService("neumatico-reparar")}
         secondary={{ href: "#proceso", label: "El proceso" }}
         note={<>Foto y placa. <Link href="/cilindros-hidraulicos" className="underline underline-offset-4">Hidráulicos</Link></>}
@@ -112,7 +112,7 @@ export default function ServiciosPage() {
       />
 
       <Band tone="white" id="proceso" labelledBy="proceso-titulo">
-        <SectionHead kicker="Proceso" id="proceso-titulo" title="Hasta la prueba" intro="El alcance se confirma al revisar el cilindro." />
+        <SectionHead kicker="Proceso" id="proceso-titulo" title="Así lo reparamos" intro="El alcance se confirma al revisar el cilindro." />
         <Steps items={PROCESO} />
       </Band>
 
@@ -179,7 +179,7 @@ export default function ServiciosPage() {
         items={[
           { href: "/cilindros-neumaticos", title: "Cilindros neumáticos a la medida", desc: "Tipos de cilindro y fabricación bajo plano, muestra o medidas.", image: "/products/cilindros-neumaticos.jpg", label: "Ver tipos de cilindro" },
           { href: "/sellos-y-componentes", title: "Sellos y componentes", desc: "Kits de sellos, vástagos y piezas para tu cilindro.", image: "/products/kit-sello-cilindro-neumatico.jpg", label: "Ver sellos y componentes" },
-          { href: "/cilindros-hidraulicos", title: "Cilindros hidráulicos", desc: "Fabricación y reparación de cilindros hidráulicos.", icon: Droplets, label: "Ver cilindros hidráulicos" },
+          { href: "/cilindros-hidraulicos", title: "Cilindros hidráulicos", desc: "Fabricación y reparación de cilindros hidráulicos.", image: "/products/cilindro-hidraulico-doble-efecto.webp", imageAlt: "Cilindro hidráulico de doble efecto", label: "Ver cilindros hidráulicos" },
           { href: "/mecanizado", title: "Mecanizado", desc: "Piezas bajo plano o muestra.", icon: Cog, label: "Ver mecanizado" },
         ]}
       />

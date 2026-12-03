@@ -1,5 +1,5 @@
 import { ServiceAvailabilityNotice } from "@/components/page/ServiceAvailabilityNotice";
-import { Box, Cog, Droplets, Factory, FileText, Ruler, Wrench } from "lucide-react";
+import { Box, Cog, Factory, FileText, Ruler, Wrench } from "lucide-react";
 import { QuoteCTA } from "@/components/cta/QuoteCTA";
 import { PageHero } from "@/components/page/PageHero";
 import { shortHours } from "@/components/page/TrustStrip";
@@ -16,9 +16,9 @@ type Service = (typeof SERVICIOS_ADICIONALES)[number];
 
 const HIDRAULICO_FAQS: Faq[] = [
   { q: "¿Es mejor reparar o comprar nuevo un cilindro hidráulico?", a: "Si la camisa y el vástago están sanos o se pueden recuperar, reparar suele convenir. Si la camisa está rayada o deformada, o el vástago no tiene arreglo, conviene cambiarlo. Dynatech hace el diagnóstico y cotiza las dos opciones. También hay cilindros hidráulicos listos." },
-  { q: "¿Quién repara cilindros hidráulicos en República Dominicana?", a: `Dynatech Ingeniería SRL, en ${CONTACT.streetAddress}, Santo Domingo, repara, reconstruye y fabrica cilindros hidráulicos a la medida, con prueba de funcionamiento antes de la entrega. También suministra cilindros listos. Entrega en todo el país.` },
+  { q: "¿Quién repara cilindros hidráulicos en República Dominicana?", a: `Dynatech Ingeniería SRL, en ${CONTACT.streetAddress}, Santo Domingo, repara, reconstruye y fabrica cilindros hidráulicos a la medida. También suministra cilindros listos. Entrega en todo el país.` },
   { q: "¿Qué necesito para cotizar la reparación de un cilindro hidráulico?", a: `Foto del cilindro y de la falla, foto de la placa, medidas (camisa, vástago, carrera y montaje) y plano si lo tienes. WhatsApp ${CONTACT.whatsappDisplay}.` },
-  { q: "¿Hacen el cambio de sellos de cilindros hidráulicos?", a: "Sí. Cambiamos el kit de sellos según las medidas del cilindro, con prueba de funcionamiento antes de la entrega." },
+  { q: "¿Hacen el cambio de sellos de cilindros hidráulicos?", a: "Sí. Cambiamos el kit de sellos según las medidas del cilindro." },
   { q: "¿Fabrican un cilindro hidráulico si ya no existe el original?", a: "Sí. Lo fabricamos a la medida a partir de un plano, una muestra o las medidas. El vástago se recupera o se fabrica nuevo, según el daño." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
   { q: "¿Entregan fuera de Santo Domingo?", a: "Sí, entregamos en todo el país." },
@@ -45,8 +45,10 @@ export function IndustrialServicePage({ service: s }: { service: Service }) {
   const mainQuote = whatsappService(hidraulico ? "hidraulico" : "mecanizado");
   const heroFoto = hidraulico ? "/taller/torno-pieza-larga-polipasto.jpg" as const : "/taller/torno-eje-fresadora.jpg" as const;
   const related: RelatedItem[] = [
-    ...SERVICIOS_ADICIONALES.filter((o) => o.slug !== s.slug).map((o) => ({ href: `/${o.slug}`, title: o.name, desc: o.slug === "mecanizado" ? "Piezas bajo plano o muestra." : "Fabricación y reparación de cilindros hidráulicos.", icon: o.slug === "mecanizado" ? Cog : Droplets, label: `Ver ${o.name.toLowerCase()}` })),
-    { href: "/servicios", title: "Reparación de cilindros neumáticos", desc: "Reparación y reconstrucción, con prueba antes de entregar.", image: "/cilindros/cilindro-desgastado-taller.webp", label: "Ver reparación de cilindros" },
+    ...SERVICIOS_ADICIONALES.filter((o) => o.slug !== s.slug).map((o) => o.slug === "cilindros-hidraulicos"
+      ? { href: `/${o.slug}`, title: o.name, desc: "Fabricación y reparación de cilindros hidráulicos.", image: "/products/cilindro-hidraulico-doble-efecto.webp", imageAlt: "Cilindro hidráulico de doble efecto", label: `Ver ${o.name.toLowerCase()}` }
+      : { href: `/${o.slug}`, title: o.name, desc: "Piezas bajo plano o muestra.", icon: Cog, label: `Ver ${o.name.toLowerCase()}` }),
+    { href: "/servicios", title: "Reparación de cilindros neumáticos", desc: "Cambio de sellos, vástagos y componentes.", image: "/cilindros/taller-reparando.jpg", imageAlt: "Cilindro neumático en el banco del taller, con sellos y vástago a un lado", label: "Ver reparación de cilindros" },
     { href: "/sellos-y-componentes", title: "Sellos y componentes", desc: "Kits de sellos, vástagos y componentes bajo medida.", image: "/products/kit-sello-cilindro-neumatico.jpg", label: "Ver sellos y componentes" },
   ];
   return (
@@ -72,7 +74,7 @@ export function IndustrialServicePage({ service: s }: { service: Service }) {
           <SectionHead kicker="Taller" id="reparar-o-cambiar" title="¿Reparar o cambiar un cilindro hidráulico?" />
           <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-steel-300">
             <p><b className="text-surface">Respuesta corta.</b> Conviene reparar cuando la camisa y el vástago están en buen estado o se pueden recuperar. Conviene cambiar cuando la camisa está rayada o deformada, o el vástago está doblado y no tiene arreglo. En Dynatech Ingeniería SRL, en Santo Domingo, reparamos, reconstruimos y fabricamos a la medida. También hay cilindros hidráulicos listos. El vástago se recupera o se fabrica nuevo, según el daño.</p>
-            <p><b className="text-surface">En el taller.</b> Diagnóstico del cilindro desarmado, cambio de sellos, vástago recuperado o nuevo, y mecanizado en torno y fresadora cuando hace falta. Prueba de funcionamiento antes de la entrega.</p>
+            <p><b className="text-surface">En el taller.</b> Diagnóstico del cilindro desarmado, cambio de sellos, vástago recuperado o nuevo, y mecanizado en torno y fresadora cuando hace falta.</p>
             <p><b className="text-surface">Para cotizar.</b> Foto del cilindro y de la falla, foto de la placa si tiene, medidas de camisa, vástago, carrera y montaje, y plano o muestra si los tienes. WhatsApp {CONTACT.whatsappDisplay}.</p>
             <p>{ENTREGA_LINEA} Entregamos en todo el país.</p>
           </div>
