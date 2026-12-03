@@ -51,8 +51,8 @@ const pages = {
     description: "Fabricamos, reparamos y reconstruimos cilindros y botellas neumáticas en Santo Domingo. Cotiza por WhatsApp con plano, muestra o las medidas.",
   },
   "src/app/mecanizado/page.tsx": {
-    title: "Taller de torno en Santo Domingo. Cotiza por WhatsApp",
-    description: "Taller de torno en Santo Domingo, con fresadora. Mecanizamos piezas bajo plano o muestra. Cotiza por WhatsApp y te confirmamos alcance y plazo.",
+    title: "Taller industrial en Santo Domingo. Cotiza por WhatsApp",
+    description: "Taller industrial en Santo Domingo con torno y fresadora. Mecanizamos piezas bajo plano o muestra. Cotiza por WhatsApp y te confirmamos alcance y plazo.",
   },
 };
 
