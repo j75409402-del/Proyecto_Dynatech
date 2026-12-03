@@ -36,7 +36,7 @@ const SLIDES = [
   {
     href: "/sensores",
     title: "Sensores",
-    text: "Inductivos, fotoeléctricos y de presión.",
+    text: "Inductivos, capacitivos, fotoeléctricos y de presión.",
     cta: "Ver sensores",
     image: "/banners/sensores-fotoceldas.webp",
     alt: "Sensores fotoeléctricos enfrentados en una banda de rodillos",
