@@ -10,7 +10,9 @@ import { whatsappGeneral } from "@/lib/whatsapp";
 
 /**
  * Carrusel de líneas de la portada. La primera foto va con priority; el resto, lazy.
- * Sin avance automático si el sistema pide reducir movimiento. Pausa con el ratón o el foco.
+ * Avanza solo si el botón dice «Pausar». El puntero o el foco encima no lo frenan:
+ * si lo hicieran, el botón seguiría en «Pausar» y las diapositivas no se moverían.
+ * Sin avance automático si el sistema pide reducir movimiento.
  * Fotos de las diapositivas sin marcas ni texto. El manómetro va centrado para que la carátula
  * no se corte ni a 390 px ni a 1280 px.
  */
@@ -81,8 +83,6 @@ export function CategoryCarousel() {
   const reducedRef = useRef(false);
   const [index, setIndex] = useState(0);
   const [reduced, setReduced] = useState(false);
-  const [hover, setHover] = useState(false);
-  const [focus, setFocus] = useState(false);
   const [held, setHeld] = useState(false);
 
   useEffect(() => {
@@ -141,10 +141,10 @@ export function CategoryCarousel() {
   });
 
   useEffect(() => {
-    if (reduced || hover || focus || held) return;
+    if (reduced || held) return;
     const id = window.setInterval(() => goToRef.current(indexRef.current + 1), DELAY);
     return () => window.clearInterval(id);
-  }, [reduced, hover, focus, held]);
+  }, [reduced, held]);
 
   const slide = SLIDES[index];
 
@@ -153,12 +153,6 @@ export function CategoryCarousel() {
       className="home-banner"
       aria-roledescription="carrusel"
       aria-label="Líneas industriales"
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocusCapture={() => setFocus(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocus(false);
-      }}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") {
           event.preventDefault();
@@ -184,8 +178,8 @@ export function CategoryCarousel() {
                   src={item.image}
                   alt={item.alt}
                   fill
-                  sizes="(max-width: 767px) 100vw, 62vw"
-                  quality={75}
+                  sizes="(max-width: 767px) 100vw, calc(100vw - 480px)"
+                  quality={85}
                   className="object-cover"
                   style={{ objectPosition: item.position }}
                   {...(i === 0
