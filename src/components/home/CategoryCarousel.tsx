@@ -195,7 +195,7 @@ export function CategoryCarousel() {
           <p className="ta-eyebrow">Dynatech · Santo Domingo</p>
           <h1 id="home-hero-title">
             Proveedor industrial en República Dominicana
-            <span>Cilindros neumáticos</span>
+            {slide.href === "/cilindros-neumaticos" && <span>Cilindros neumáticos</span>}
           </h1>
           <div className="home-banner-live" aria-live="polite" aria-atomic="true">
             <p className="home-banner-title">{slide.title}</p>
