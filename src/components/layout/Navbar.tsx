@@ -5,7 +5,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
-import { NAV, SITE, CONTACT, CALL_PHONES, telHref } from "@/lib/constants";
+import { NAV, SITE, CONTACT } from "@/lib/constants";
+import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
 import { GRUPOS_SUMINISTRO, SOLUCIONES } from "@/lib/soluciones";
 import { whatsappGeneral } from "@/lib/whatsapp";
 import { SiteSearch } from "@/components/layout/SiteSearch";
@@ -135,9 +136,13 @@ export function Navbar() {
   return (
     <header className="industrial-navbar sticky top-0 z-40 transition-all duration-300">
       <div className="hidden bg-surface py-2 text-white md:block">
-        <div className="container-max flex items-center justify-between gap-6 text-xs">
-          <span className="text-white/70">{CONTACT.locality}, República Dominicana · Suministro industrial bajo cotización y pedido</span>
-          <span className="flex items-center gap-3">{CALL_PHONES.map((p, i) => <span key={p} className="flex items-center gap-3">{i > 0 && <span aria-hidden="true" className="text-white/40">·</span>}<a href={telHref(p)} className="-my-2 inline-flex min-h-10 items-center font-mono text-white/85 hover:text-white">{p}</a></span>)}</span>
+        <div className="container-max flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-xs">
+          <span className="min-w-0 text-white/70">{CONTACT.locality}, República Dominicana · Suministro industrial bajo cotización y pedido</span>
+          <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+            <WhatsAppOnlyLink className="-my-2 inline-flex min-h-10 items-center text-white/85 hover:text-white" />
+            <span aria-hidden="true" className="text-white/40">·</span>
+            <CallLink className="-my-2 inline-flex min-h-10 items-center font-mono text-white/85 hover:text-white" />
+          </span>
         </div>
       </div>
       <div
@@ -403,11 +408,8 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-          {CALL_PHONES.map((p, i) => (
-            <a key={p} href={telHref(p)} className={`${i === 0 ? "mt-5 " : ""}flex min-h-11 items-center font-mono text-sm text-steel-400 hover:text-signal`}>
-              {p}
-            </a>
-          ))}
+          <WhatsAppOnlyLink className="mt-5 flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
+          <CallLink className="flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
         </nav>
       </div>
     </header>

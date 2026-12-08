@@ -50,7 +50,7 @@ export function QuoteCTA({
         </div>
         <div data-fab-hide="">
           <a href={whatsappHref ?? (quoteItem ? quoteHref(quoteItem, quoteTipo) : whatsappCylinderService())} target="_blank" rel="noopener" className="btn-primary min-h-12 px-6"><WhatsAppIcon className="h-5 w-5" />{ctaLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-          <p className="quote-close-note">WhatsApp {CONTACT.whatsappDisplay}. {shortHours()}.</p>
+          <p className="quote-close-note">WhatsApp (solo mensajes): {CONTACT.whatsappDisplay}. {shortHours()}.</p>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CALL_PHONES, CONTACT, MAPS_URL, NAV, SITE, SOCIAL, emailHref, telHref } from "@/lib/constants";
+import { CONTACT, MAPS_URL, NAV, SITE, SOCIAL, emailHref } from "@/lib/constants";
+import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
 import { ENVIO_PAIS } from "@/lib/entrega";
 import { SUPPLY_LINE_LINKS, TALLER_LINE_LINKS } from "@/lib/line-links";
 import { Reveal } from "@/components/motion/Reveal";
@@ -35,17 +36,15 @@ export function Footer() {
         <Reveal className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand + tagline */}
           <div className="col-span-2 lg:col-span-3">
-            {/* Logo oficial del dueño (17-nov-2026), sin alterar, sobre placa blanca: ya trae «EXCELLENT UNDER PRESSURE.». */}
-            <div className="mb-4 inline-block rounded-sm bg-white p-3">
-              <Image
-                src="/brand/dynatech-logo-oficial.png"
-                alt={`${SITE.shortName} Ingeniería SRL. ${SITE.brandTagline}`}
-                width={640}
-                height={598}
-                sizes="208px"
-                className="h-auto w-[208px]"
-              />
-            </div>
+            {/* Misma marca oficial, en claro y con fondo transparente, para el pie oscuro. El header sigue con el lockup horizontal. */}
+            <Image
+              src="/brand/dynatech-logo-oficial-claro.png"
+              alt={`${SITE.shortName} Ingeniería SRL. ${SITE.brandTagline}`}
+              width={640}
+              height={598}
+              sizes="164px"
+              className="mb-4 h-auto w-[148px] sm:w-[164px]"
+            />
             <p className="text-sm text-steel-300 leading-relaxed max-w-sm">
               Suministro industrial bajo cotización.
             </p>
@@ -126,8 +125,12 @@ export function Footer() {
                 <dd>{ENVIO_PAIS}</dd>
               </div>
               <div>
-                <dt>Teléfonos</dt>
-                <dd>{CALL_PHONES.map((p) => <a key={p} href={telHref(p)}>{p}</a>)}</dd>
+                <dt>WhatsApp</dt>
+                <dd><WhatsAppOnlyLink /></dd>
+              </div>
+              <div>
+                <dt>Llamadas</dt>
+                <dd><CallLink /></dd>
               </div>
               <div>
                 <dt>Correo</dt>

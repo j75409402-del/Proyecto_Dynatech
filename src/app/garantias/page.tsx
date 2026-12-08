@@ -41,7 +41,7 @@ export default function GarantiasPage() {
           heading: "Cómo hacer un reclamo",
           body: (
             <p>
-              Escríbenos por WhatsApp al{" "}
+              Escríbenos por WhatsApp (solo mensajes, no llamadas) al{" "}
               <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">
                 {CONTACT.whatsappDisplay}
               </a>{" "}

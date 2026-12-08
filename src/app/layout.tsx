@@ -26,7 +26,23 @@ const organizationJsonLd = {
   description:
     "Dynatech Ingeniería SRL es un suplidor industrial en República Dominicana. Lo principal son los cilindros neumáticos: suministro, fabricación y reparación. También válvulas, unidades FRL, conexiones y mangueras; control eléctrico, sensores, instrumentación y resistencias eléctricas. Piezas originales Festo y SMC por código. Mecanizado en torno y fresadora, y cilindros hidráulicos.",
   email: CONTACT.email,
-  telephone: [CONTACT.phone, CONTACT.phone2],
+  telephone: CONTACT.phone2,
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: CONTACT.phone2,
+      areaServed: "DO",
+      availableLanguage: "es",
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: `https://wa.me/${CONTACT.whatsapp}`,
+      areaServed: "DO",
+      availableLanguage: "es",
+    },
+  ],
   knowsAbout: [
     "Cilindros neumáticos",
     "Fabricación de cilindros neumáticos",

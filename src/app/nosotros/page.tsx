@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { commercialMetadata } from "@/lib/seo";
-import { CALL_PHONES, CONTACT, MAPS_URL, SITE, emailHref, telHref } from "@/lib/constants";
+import { CONTACT, MAPS_URL, SITE, emailHref } from "@/lib/constants";
+import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
 import { QuoteCTA } from "@/components/cta/QuoteCTA";
 import { PageHero } from "@/components/page/PageHero";
 import { Band, SectionHead, Steps } from "@/components/page/Blocks";
@@ -111,8 +112,8 @@ export default function NosotrosPage() {
             <div><dt>RNC</dt><dd>{SITE.rnc}</dd></div>
             <div><dt>{MAPS_URL ? "Dirección" : "Ubicación comercial"}</dt><dd>{CONTACT.address}{MAPS_URL && (<a href={MAPS_URL} target="_blank" rel="noopener" className="contact-map">Cómo llegar <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>)}</dd></div>
             <div><dt>Horario comercial</dt><dd>{hoursLines().map((l) => <span key={l} className="block">{l}</span>)}</dd></div>
-            <div><dt>WhatsApp</dt><dd><a href={whatsappGeneral()} target="_blank" rel="noopener">{CONTACT.whatsappDisplay}</a></dd></div>
-            <div><dt>Teléfonos</dt><dd>{CALL_PHONES.map((p) => <a key={p} href={telHref(p)} className="block">{p}</a>)}</dd></div>
+            <div><dt>WhatsApp</dt><dd><WhatsAppOnlyLink /></dd></div>
+            <div><dt>Llamadas</dt><dd><CallLink /></dd></div>
             <div><dt>Correo</dt><dd><a href={emailHref()} className="[overflow-wrap:anywhere]">{CONTACT.email}</a></dd></div>
           </dl>
         </div>

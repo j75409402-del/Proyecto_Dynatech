@@ -1927,7 +1927,8 @@ img.grade { filter: saturate(0.86) contrast(1.04); }
   .ta-parts .ta-pc-img { height: 220px; }
 
   /* Pasos (cierre) */
-  .ta-steps { background: var(--ta-slate); color: #fff; padding: 88px 0; }
+  /* Mismo tono que el pie (`surface` #0B0D10) para que el cierre y el footer sean un solo bloque. */
+  .ta-steps { background: theme("colors.surface.DEFAULT"); color: #fff; padding: 72px 0 40px; }
   .ta-steps-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 32px; align-items: start; }
   .ta-steps .ta-h2 { color: #fff; }
   .ta-step span { font-family: var(--font-mono), monospace; color: #FF8A93; font-size: 13px; border-top: 2px solid var(--ta-red); padding-top: 14px; display: block; margin-bottom: 12px; }
@@ -2037,3 +2038,6 @@ img.grade { filter: saturate(0.86) contrast(1.04); }
 @media (prefers-reduced-motion: reduce) {
   .home-banner-track { scroll-behavior: auto; }
 }
+
+/* Cómo cotizar cierra la página: sin raya entre ese bloque y el pie, que ya es el mismo fondo. */
+main:has(> .taller-a > .ta-steps:last-child) + .site-footer { border-top-width: 0; }

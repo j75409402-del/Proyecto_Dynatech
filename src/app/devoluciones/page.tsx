@@ -54,7 +54,7 @@ export default function DevolucionesPage() {
           heading: "Cómo solicitar una devolución",
           body: (
             <p>
-              Escríbenos por WhatsApp al{" "}
+              Escríbenos por WhatsApp (solo mensajes, no llamadas) al{" "}
               <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">
                 {CONTACT.whatsappDisplay}
               </a>{" "}

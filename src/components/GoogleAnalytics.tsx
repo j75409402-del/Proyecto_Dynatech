@@ -68,7 +68,7 @@ export function sendGenerateLead(method: LeadMethod, pathname: string) {
 }
 
 function leadIds() {
-  return { whatsappDigits: CONTACT.whatsapp, email: CONTACT.email };
+  return { whatsappDigits: CONTACT.whatsapp, callDigits: CONTACT.phone2, email: CONTACT.email };
 }
 
 /**

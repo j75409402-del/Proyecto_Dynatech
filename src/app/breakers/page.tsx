@@ -26,7 +26,7 @@ const TIPOS = [
 ];
 
 const FAQS: Faq[] = [
-  { q: "¿Dónde comprar breakers industriales en Santo Domingo?", a: `En Dynatech Ingeniería SRL, ${CONTACT.streetAddress}, Santo Domingo. Bajo cotización por código, plano o foto por WhatsApp ${CONTACT.whatsappDisplay}.` },
+  { q: "¿Dónde comprar breakers industriales en Santo Domingo?", a: `En Dynatech Ingeniería SRL, ${CONTACT.streetAddress}, Santo Domingo. Bajo cotización por código, plano o foto por WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay}.` },
   { q: "¿Venden breakers de caja moldeada para tableros industriales?", a: "Sí. Riel DIN, caja moldeada (MCCB) y panel, en cualquier número de polos y amperaje, bajo cotización. Indica amperaje, polos, tensión y kA." },
   { q: "¿Puedo cotizar un breaker solo con una foto?", a: "Sí. Con la foto de la etiqueta cotizamos el mismo modelo o un equivalente." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
@@ -62,7 +62,7 @@ export default function BreakersPage() {
         lead={<p>Breakers de riel DIN, de caja moldeada (MCCB) y de panel, bajo cotización.</p>}
         quoteHref={QUOTE}
         secondary={{ href: "#tipos", label: "Ver tipos" }}
-        note={`WhatsApp ${CONTACT.whatsappDisplay}. En esta línea solo suministramos.`}
+        note={`WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay}. En esta línea solo suministramos.`}
         visual={
           <div className="flex h-full flex-col justify-center gap-5 bg-white p-8 text-surface">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-steel-300">Marcas comunes</p>
@@ -106,7 +106,7 @@ export default function BreakersPage() {
           { title: "Cantidad y ciudad de entrega" },
         ]}
         quoteHref={QUOTE}
-        note={`WhatsApp ${CONTACT.whatsappDisplay}. Atención: ${shortHours()}.`}
+        note={`WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay}. Atención: ${shortHours()}.`}
       />
 
       <FaqBlock items={FAQS} kicker="Preguntas" title="Sobre breakers" tone="light" />
@@ -121,7 +121,7 @@ export default function BreakersPage() {
       <QuoteCTA
         eyebrow="Breakers · Santo Domingo"
         title="Cotiza el breaker con una foto"
-        text={`Amperaje, polos, tensión y kA, o la foto de la etiqueta. WhatsApp ${CONTACT.whatsappDisplay}. Entregamos en todo el país.`}
+        text={`Amperaje, polos, tensión y kA, o la foto de la etiqueta. WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay}. Entregamos en todo el país.`}
         ctaLabel="Cotizar por WhatsApp"
         whatsappHref={QUOTE}
       />
