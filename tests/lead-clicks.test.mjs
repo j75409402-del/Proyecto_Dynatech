@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { leadClickMethod } from "../src/lib/lead-clicks.ts";
 
 const base = "https://www.dynatech.com.do/mecanizado";
-const ids = { whatsappDigits: "18092844336", email: "dynatechventas01@outlook.com" };
+const ids = { whatsappDigits: "18092844336", callDigits: "18098542800", email: "dynatechventas01@outlook.com" };
 
 const whatsapp = [
   "https://wa.me/18092844336",
@@ -28,8 +28,13 @@ const email = [
   "https://outlook.live.com/mail/0/deeplink/compose?to=dynatechventas01@outlook.com&subject=Cotizaci%C3%B3n&body=secreto",
 ];
 
-const ignore = [
+const phone = [
   "tel:+18098542800",
+  "tel:+1 (809) 854-2800",
+];
+
+const ignore = [
+  "tel:+18090000000",
   "mailto:otra@example.com",
   "mailto:cliente@planta.com",
   "https://mail.google.com/mail/?view=cm&to=otra@example.com",
@@ -41,6 +46,7 @@ const ignore = [
 ];
 
 for (const href of whatsapp) assert.equal(leadClickMethod(href, base, ids), "whatsapp", href);
+for (const href of phone) assert.equal(leadClickMethod(href, base, ids), "phone", href);
 for (const href of email) assert.equal(leadClickMethod(href, base, ids), "email", href);
 for (const href of ignore) assert.equal(leadClickMethod(href, base, ids), null, href);
 assert.equal(leadClickMethod("https://wa.me/18098542800", base, ids), "whatsapp");
@@ -65,4 +71,4 @@ for (const [file, copy] of Object.entries(pages)) {
   assert.equal(/CNC|sin inventario|prueba de funcionamiento/i.test(`${copy.title} ${copy.description}`), false);
 }
 
-console.log("OK: generate_lead method para WhatsApp, teléfono, /cotizacion, mailto y correo");
+console.log("OK: generate_lead method para WhatsApp, llamadas, /cotizacion, mailto y correo");

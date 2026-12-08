@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CALL_PHONES, CONTACT, MAPS_URL, NAV, SITE, SOCIAL, emailHref, telHref } from "@/lib/constants";
+import { CONTACT, MAPS_URL, NAV, SITE, SOCIAL, emailHref } from "@/lib/constants";
+import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
 import { ENVIO_PAIS } from "@/lib/entrega";
 import { SUPPLY_LINE_LINKS, TALLER_LINE_LINKS } from "@/lib/line-links";
 import { Reveal } from "@/components/motion/Reveal";
@@ -124,8 +125,12 @@ export function Footer() {
                 <dd>{ENVIO_PAIS}</dd>
               </div>
               <div>
-                <dt>Teléfonos</dt>
-                <dd>{CALL_PHONES.map((p) => <a key={p} href={telHref(p)}>{p}</a>)}</dd>
+                <dt>WhatsApp</dt>
+                <dd><WhatsAppOnlyLink /></dd>
+              </div>
+              <div>
+                <dt>Llamadas</dt>
+                <dd><CallLink /></dd>
               </div>
               <div>
                 <dt>Correo</dt>

@@ -4,11 +4,13 @@
  * No devuelve la URL: el mensaje de WhatsApp y el asunto del correo no se miden.
  */
 
-export type LeadMethod = "whatsapp" | "email";
+export type LeadMethod = "whatsapp" | "email" | "phone";
 
 export type LeadIds = {
   /** Dígitos del WhatsApp oficial, sin signos. Ej. 18092844336. */
   whatsappDigits: string;
+  /** Dígitos del teléfono de llamadas. Ej. 18098542800. */
+  callDigits?: string;
   /** Correo comercial, tal como está publicado. */
   email: string;
 };
@@ -49,13 +51,15 @@ function isSalesEmail(url: URL, email: string) {
 
 /**
  * `whatsapp` para wa.me, api.whatsapp.com (y el resto de hosts de WhatsApp),
- * el teléfono de WhatsApp +1 809 284 4336 y los botones que pasan por /cotizacion
- * (redirigen a wa.me). `email` para mailto del correo comercial, /correo y los
+ * un tel: legado al 809-284-4336 y los botones que pasan por /cotizacion
+ * (redirigen a wa.me). `phone` para el tel: de llamadas +1 809 854 2800.
+ * `email` para mailto del correo comercial, /correo y los
  * redactores de Gmail/Outlook que escriben a ese mismo buzón.
  */
 export function leadClickMethod(href: string, base: string, ids: LeadIds): LeadMethod | null {
   const email = ids.email.trim().toLowerCase();
   const whatsappDigits = digits(ids.whatsappDigits);
+  const callDigits = digits(ids.callDigits ?? "");
   let url: URL;
   try {
     url = new URL(href, base);
@@ -65,7 +69,12 @@ export function leadClickMethod(href: string, base: string, ids: LeadIds): LeadM
 
   const host = hostOf(url);
   if (isWhatsappHost(host)) return "whatsapp";
-  if (url.protocol === "tel:" && whatsappDigits && digits(url.pathname) === whatsappDigits) return "whatsapp";
+  if (url.protocol === "tel:") {
+    const dialed = digits(url.pathname);
+    if (whatsappDigits && dialed === whatsappDigits) return "whatsapp";
+    if (callDigits && dialed === callDigits) return "phone";
+    return null;
+  }
   if (isSalesEmail(url, email)) return "email";
 
   let page: URL;

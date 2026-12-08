@@ -83,8 +83,11 @@ try {
 
   await page.goto(base + '/contacto');
   await page.evaluate(() => document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); }));
-  // Dos teléfonos de llamadas (15-oct-2026): principal y 809-854-2800.
-  assert.deepEqual(await page.locator('main a[href^="tel:"]').evaluateAll(as => as.map(a => a.getAttribute('href'))), ['tel:+18092844336', 'tel:+18098542800']);
+  // 809-284-4336 es solo WhatsApp. Llamadas: 809-854-2800.
+  const tels = await page.locator('a[href^="tel:"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  assert.ok(tels.length >= 1 && tels.every(href => href === 'tel:+18098542800'), tels.join(','));
+  assert.equal(await page.locator('a[href*="2844336"][href^="tel:"]').count(), 0);
+  assert.ok(await page.getByRole('link', { name: /Solo WhatsApp \(mensajes, no llamadas\)/ }).first().isVisible());
   await page.locator('main a[href^="tel:"]').first().click();
   await page.locator('main').getByRole('link', { name: 'dynatechventas01@outlook.com' }).click();
   assert.deepEqual(await page.evaluate(() => window.dataLayer.map(e => e.event)), ['phone_click', 'email_click']);
@@ -111,7 +114,9 @@ try {
   const mobileNav = page.getByRole('navigation', { name: 'Menú móvil', exact: true });
   assert.ok(await mobileNav.getByRole('link', { name: 'Reparación de cilindros', exact: true }).isVisible());
   assert.ok(await mobileNav.getByRole('link', { name: 'Mecanizado de piezas', exact: true }).isVisible());
-  assert.equal(await mobileNav.locator('a[href^="https://wa.me"]').count(), 0, 'menú móvil sin segundo botón de WhatsApp');
+  assert.equal(await mobileNav.getByRole('link', { name: 'Cotizar por WhatsApp', exact: true }).count(), 0);
+  assert.ok(await mobileNav.getByRole('link', { name: /Solo WhatsApp \(mensajes, no llamadas\)/ }).isVisible());
+  assert.ok(await mobileNav.getByRole('link', { name: /Llamadas:/ }).isVisible());
   const noJS = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await noJS.newPage();
   await staticPage.goto(base + '/mecanizado');

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { commercialMetadata } from "@/lib/seo";
 import { Phone, Mail, MapPin, Clock, Truck, ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { CALL_PHONES, CONTACT, MAPS_URL, SITE, emailHref, telHref } from "@/lib/constants";
+import { CONTACT, MAPS_URL, SITE, emailHref } from "@/lib/constants";
+import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
 import { ENVIO_PAIS } from "@/lib/entrega";
 import { whatsappGeneral } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -21,18 +22,18 @@ export const metadata: Metadata = {
 function ContactPanel() {
   return (
     <div className="contact-panel">
-      <a href={whatsappGeneral()} target="_blank" rel="noopener" className="contact-main">
+      <WhatsAppOnlyLink className="contact-main">
         <WhatsAppIcon className="h-7 w-7 shrink-0" />
         <span>
-          <span className="contact-label">WhatsApp · canal principal</span>
+          <span className="contact-label">Solo WhatsApp (mensajes, no llamadas)</span>
           <span className="contact-value">{CONTACT.whatsappDisplay}</span>
         </span>
         <ArrowUpRight className="ml-auto h-5 w-5 shrink-0" aria-hidden="true" />
-      </a>
+      </WhatsAppOnlyLink>
       <ul>
         <li>
           <Phone className="h-5 w-5" aria-hidden="true" />
-          <span><span className="contact-label">Teléfonos</span>{CALL_PHONES.map((p) => <a key={p} href={telHref(p)} className="contact-value block">{p}</a>)}</span>
+          <span><span className="contact-label">Llamadas</span><CallLink className="contact-value block">{CONTACT.phone2}</CallLink></span>
         </li>
         <li>
           <Mail className="h-5 w-5" aria-hidden="true" />
@@ -63,7 +64,7 @@ export default function ContactoPage() {
         crumbs={[{ label: "Contacto" }]}
         kicker={`${SITE.legalName} · RNC ${SITE.rnc}`}
         title="Contacto"
-        lead={<p>WhatsApp, teléfono o correo.</p>}
+        lead={<p>WhatsApp para mensajes. El otro número es para llamar. También por correo.</p>}
         quoteHref={whatsappGeneral()}
         secondary={{ href: "#formulario", label: "Escribir" }}
         note={`Atención: ${shortHours()}.`}

@@ -37,8 +37,9 @@ const CONTACT_DETAILS = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "18092844336",
   whatsappDisplay: "+1 (809) 284-4336",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "dynatechventas01@outlook.com",
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+1 (809) 284-4336",
-  /** Segundo teléfono, solo llamadas (confirmado por el dueño, 15-oct-2026). WhatsApp sigue en `whatsapp`. */
+  /** Llamadas. El 809-284-4336 es solo WhatsApp y no se publica como tel:. */
+  phone: "+1 (809) 854-2800",
+  /** Mismo número de llamadas (confirmado por el dueño, 15-oct-2026). */
   phone2: "+1 (809) 854-2800",
   /** Número 2158 confirmado por el dueño el 16-oct-2026. */
   address: "Av. Rómulo Betancourt 2158, Santo Domingo, República Dominicana",
@@ -52,8 +53,8 @@ export const PUBLIC_LOCATION = publicLocation(OPERATIONS.location, CONTACT_DETAI
 export const CONTACT = { ...CONTACT_DETAILS, ...PUBLIC_LOCATION };
 export const MAPS_URL = PUBLIC_LOCATION.mapUrl;
 
-/** Teléfonos de llamadas, en orden: principal y secundario. */
-export const CALL_PHONES = [CONTACT.phone, CONTACT.phone2] as const;
+/** El único número para llamar. El de WhatsApp no entra aquí. */
+export const CALL_PHONES = [CONTACT.phone2] as const;
 
 /** Enlace tel: sin espacios ni signos de formato. */
 export function telHref(phone: string) {
