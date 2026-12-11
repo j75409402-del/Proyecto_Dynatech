@@ -5,13 +5,13 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { buildSearchIndex, filterSearch } from "@/lib/search-index";
 
-export function SiteSearch({ onNavigate }: { onNavigate?: () => void }) {
+export function SiteSearch({ onNavigate, locale = "es" }: { onNavigate?: () => void; locale?: "es" | "en" }) {
   const listId = useId();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  const index = useMemo(() => buildSearchIndex(), []);
-  const results = filterSearch(query, index);
+  const index = useMemo(() => buildSearchIndex(locale), [locale]);
+  const results = filterSearch(query, index, locale);
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
@@ -27,8 +27,8 @@ export function SiteSearch({ onNavigate }: { onNavigate?: () => void }) {
       <input
         type="search"
         value={query}
-        placeholder="Buscar línea o familia"
-        aria-label="Buscar línea o familia"
+        placeholder={locale === "en" ? "Search a line or family" : "Buscar línea o familia"}
+        aria-label={locale === "en" ? "Search a line or family" : "Buscar línea o familia"}
         aria-controls={listId}
         autoComplete="off"
         onChange={(e) => {

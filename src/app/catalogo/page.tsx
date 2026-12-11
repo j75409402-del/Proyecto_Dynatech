@@ -4,6 +4,7 @@ import { CatalogBoard, type CatalogTile } from "@/components/catalog/CatalogBoar
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { QuoteCTA, quoteHref } from "@/components/cta/QuoteCTA";
 import { PhotoCredits } from "@/components/page/PhotoCredits";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { GRUPOS_SUMINISTRO, SOLO_SUMINISTRO, SOLUCIONES, type Solucion, type Subcategoria } from "@/lib/soluciones";
 import { whatsappGeneral, whatsappService } from "@/lib/whatsapp";
 
@@ -14,7 +15,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/catalogo" },
+  alternates: alternatesFor("/catalogo"),
   openGraph: { title, description, url: "/catalogo", images: ["/banners/neumatica-industrial-conectores.webp"] },
 };
 

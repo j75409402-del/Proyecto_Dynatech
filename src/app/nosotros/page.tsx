@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { commercialMetadata } from "@/lib/seo";
 import { CONTACT, MAPS_URL, SITE, emailHref } from "@/lib/constants";
 import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   ...commercialMetadata("Dynatech Ingeniería SRL en República Dominicana", "Conoce a Dynatech Ingeniería SRL: servicios de cilindros neumáticos y suministros industriales bajo cotización.", "/nosotros"),
   title: "Nosotros",
   description: `Conoce a ${SITE.name}: proveedor industrial B2B y taller de cilindros neumáticos en República Dominicana.`,
-  alternates: { canonical: "/nosotros" },
+  alternates: alternatesFor("/nosotros"),
 };
 
 const TALLER = [

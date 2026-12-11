@@ -6,6 +6,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
 import { NAV, SITE, CONTACT } from "@/lib/constants";
+import { isEnglishPath, toEnglish } from "@/lib/i18n/paths";
+import { gruposEn, solucionesEn } from "@/lib/i18n/lines-en";
+import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
 import { GRUPOS_SUMINISTRO, SOLUCIONES } from "@/lib/soluciones";
 import { whatsappGeneral } from "@/lib/whatsapp";
@@ -14,7 +17,8 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  if (href === "/" || href === "/en") return pathname === href;
+  return pathname.startsWith(href);
 }
 
 const SOLUCIONES_HREFS = ["/catalogo", ...SOLUCIONES.map((s) => `/${s.slug}`), ...NAV.cilindros.map((c) => c.href), ...NAV.especialidades.map((e) => e.href)];
@@ -131,17 +135,51 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const solucionesActive = SOLUCIONES_HREFS.some((h) => h !== "/cilindros-neumaticos" && h !== "/servicios" && isActive(pathname, h));
+  const english = isEnglishPath(pathname);
+  const solutions = english ? solucionesEn() : SOLUCIONES;
+  const groups = english ? gruposEn() : GRUPOS_SUMINISTRO;
+  const hrefFor = (path: string) => (english ? toEnglish(path) : path);
+  const cilindrosHref = hrefFor("/cilindros-neumaticos");
+  const mainNav = english
+    ? [
+        { label: "Cylinders", short: "Cylinders", href: "/en/pneumatic-cylinders" },
+        { label: "Services", short: "Services", href: "/en/services" },
+        { label: "About", short: "About", href: "/en/about" },
+        { label: "Contact", short: "Contact", href: "/en/contact" },
+      ]
+    : NAV.main;
+  const tallerNav = english
+    ? [
+        { label: "Cylinder repair", href: "/en/services" },
+        { label: "Custom pneumatic cylinders", href: "/en/pneumatic-cylinders" },
+        { label: "Hydraulic cylinders", href: "/en/hydraulic-cylinders" },
+        { label: "Industrial machine shop", href: "/en/industrial-machine-shop" },
+      ]
+    : NAV.cilindros;
+  const specialtyNav = english
+    ? [
+        { label: "Pneumatic valves", href: "/en/pneumatic-valves" },
+        { label: "Seals and components", href: "/en/seals-and-components" },
+      ]
+    : NAV.especialidades;
+  const ctaLabel = english ? "Quote on WhatsApp" : NAV.cta.label;
+  const quoteHref = english ? whatsappGeneral("en") : whatsappGeneral();
+  const solutionHrefs = english
+    ? ["/en/catalog", ...solutions.map((s) => hrefFor(`/${s.slug}`)), ...tallerNav.map((c) => c.href), ...specialtyNav.map((e) => e.href)]
+    : SOLUCIONES_HREFS;
+  const solucionesActive = solutionHrefs.some((h) => h !== cilindrosHref && h !== hrefFor("/servicios") && isActive(pathname, h));
 
   return (
     <header className="industrial-navbar sticky top-0 z-40 transition-all duration-300">
       <div className="hidden bg-surface py-2 text-white md:block">
         <div className="container-max flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-xs">
-          <span className="min-w-0 text-white/70">{CONTACT.locality}, República Dominicana · Suministro industrial bajo cotización y pedido</span>
+          <span className="min-w-0 text-white/70">{CONTACT.locality}, {english ? "Dominican Republic · Industrial supply by quote and order" : "República Dominicana · Suministro industrial bajo cotización y pedido"}</span>
           <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-            <WhatsAppOnlyLink className="-my-2 inline-flex min-h-10 items-center text-white/85 hover:text-white" />
+            <LanguageSwitch tone="dark" />
             <span aria-hidden="true" className="text-white/40">·</span>
-            <CallLink className="-my-2 inline-flex min-h-10 items-center font-mono text-white/85 hover:text-white" />
+            <WhatsAppOnlyLink locale={english ? "en" : "es"} className="-my-2 inline-flex min-h-10 items-center text-white/85 hover:text-white" />
+            <span aria-hidden="true" className="text-white/40">·</span>
+            <CallLink locale={english ? "en" : "es"} className="-my-2 inline-flex min-h-10 items-center font-mono text-white/85 hover:text-white" />
           </span>
         </div>
       </div>
@@ -158,7 +196,7 @@ export function Navbar() {
           )}
         >
           {/* Brand */}
-          <Link href="/" className="flex items-center gap-2.5 group [perspective:400px] shrink-0">
+          <Link href={english ? "/en" : "/"} className="flex items-center gap-2.5 group [perspective:400px] shrink-0">
             {/* Logo oficial (17-nov-2026): símbolo + DYNATECH / INGENIERÍA SRL en una línea. */}
             <Image
               src="/brand/dynatech-lockup.png"
@@ -171,16 +209,16 @@ export function Navbar() {
           </Link>
 
           {/* Nav desktop */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Principal">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label={english ? "Primary" : "Principal"}>
             <Link
-              href="/cilindros-neumaticos"
-              aria-current={isActive(pathname, "/cilindros-neumaticos") ? "page" : undefined}
+              href={cilindrosHref}
+              aria-current={isActive(pathname, cilindrosHref) ? "page" : undefined}
               className={cn(
                 "inline-flex min-h-11 items-center text-sm font-medium tracking-tight transition-colors whitespace-nowrap",
-                isActive(pathname, "/cilindros-neumaticos") ? "text-signal" : "text-steel-200 hover:text-signal",
+                isActive(pathname, cilindrosHref) ? "text-signal" : "text-steel-200 hover:text-signal",
               )}
             >
-              {NAV.main[0].label}
+              {mainNav[0].label}
             </Link>
             <div
               ref={menuRef}
@@ -207,7 +245,7 @@ export function Navbar() {
                   solucionesActive || menuOpen ? "text-signal" : "text-steel-200 hover:text-signal",
                 )}
               >
-                Productos
+                {english ? "Products" : "Productos"}
                 <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", menuOpen && "rotate-180")} />
               </button>
 
@@ -219,13 +257,13 @@ export function Navbar() {
               >
                 <div className="mega mega-portal">
                   <div className="mega-cats">
-                    {GRUPOS_SUMINISTRO.map((g) => (
+                    {groups.map((g) => (
                       <div key={g.id}>
                         <div className="mega-label">{g.title}</div>
                         <ul className="mega-tiles">
-                          {SOLUCIONES.filter((s) => s.grupo === g.id).map((s) => (
+                          {solutions.filter((s) => s.grupo === g.id).map((s) => (
                             <li key={s.slug}>
-                              <Link href={`/${s.slug}`} onClick={closeProducts} className={cn(isActive(pathname, `/${s.slug}`) && "is-active")}>
+                              <Link href={hrefFor(`/${s.slug}`)} onClick={closeProducts} className={cn(isActive(pathname, hrefFor(`/${s.slug}`)) && "is-active")}>
                                 <span className="mega-copy"><span>{s.name}</span><small>{s.short}</small></span>
                               </Link>
                             </li>
@@ -235,16 +273,16 @@ export function Navbar() {
                     ))}
                   </div>
                   <div className="mega-aside">
-                    <div className="mega-label">Servicios</div>
+                    <div className="mega-label">{english ? "Services" : "Servicios"}</div>
                     <ul>
-                      {NAV.cilindros.map((c) => (
+                      {tallerNav.map((c) => (
                         <li key={c.href}>
                           <Link href={c.href} onClick={closeProducts}>
                             <span>{c.label}</span>
                           </Link>
                         </li>
                       ))}
-                      {NAV.especialidades.map((c) => (
+                      {specialtyNav.map((c) => (
                         <li key={c.href}>
                           <Link href={c.href} onClick={closeProducts}>
                             <span>{c.label}</span>
@@ -252,12 +290,12 @@ export function Navbar() {
                         </li>
                       ))}
                     </ul>
-                    <Link href="/catalogo" onClick={closeProducts}>
-                      Ver catálogo
+                    <Link href={hrefFor("/catalogo")} onClick={closeProducts}>
+                      {english ? "View catalog" : "Ver catálogo"}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
-                    <Link href="/aplicaciones" onClick={closeProducts}>
-                      Aplicaciones
+                    <Link href={hrefFor("/aplicaciones")} onClick={closeProducts}>
+                      {english ? "Applications" : "Aplicaciones"}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -265,7 +303,7 @@ export function Navbar() {
               </div>
             </div>
 
-            {NAV.main.slice(1).map((item) => (
+            {mainNav.slice(1).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -282,25 +320,26 @@ export function Navbar() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <SiteSearch />
+            <SiteSearch locale={english ? "en" : "es"} />
             <a
-              href={whatsappGeneral()}
+              href={quoteHref}
               target="_blank"
               rel="noopener"
               className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap bg-signal px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-signal-hover xl:px-5"
             >
               <WhatsAppIcon className="h-4 w-4" />
-              {NAV.cta.label}
+              {ctaLabel}
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
 
           {/* Menú mobile / tablet */}
+          <LanguageSwitch className="lg:hidden" />
           <button
             ref={menuButtonRef}
             className="lg:hidden grid h-11 w-11 place-items-center text-surface -mr-2"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={open ? (english ? "Close menu" : "Cerrar menú") : (english ? "Open menu" : "Abrir menú")}
             aria-expanded={open}
             aria-controls="mobile-navigation"
           >
@@ -319,23 +358,23 @@ export function Navbar() {
           open ? "max-h-[48rem] opacity-100" : "max-h-0 opacity-0",
         )}
       >
-        <nav className="container-max pb-6 flex flex-col max-h-[calc(100svh-4.5rem)] overflow-y-auto overscroll-contain" aria-label="Menú móvil">
-          <div className="mb-3"><SiteSearch onNavigate={() => setOpen(false)} /></div>
+        <nav className="container-max pb-6 flex flex-col max-h-[calc(100svh-4.5rem)] overflow-y-auto overscroll-contain" aria-label={english ? "Mobile menu" : "Menú móvil"}>
+          <div className="mb-3"><SiteSearch locale={english ? "en" : "es"} onNavigate={() => setOpen(false)} /></div>
           {/* CTA primero: visible sin desplazarse dentro del menú. */}
           <a
-            href={whatsappGeneral()}
+            href={quoteHref}
             target="_blank"
             rel="noopener"
             onClick={() => setOpen(false)}
             className="sticky top-0 z-10 -mx-4 mb-2 flex min-h-14 items-center justify-center gap-2 bg-signal px-4 text-sm font-medium text-white transition-colors hover:bg-signal-hover sm:-mx-6"
           >
             <WhatsAppIcon className="h-5 w-5" />
-            {NAV.cta.label}
+            {ctaLabel}
             <ArrowRight className="h-4 w-4" />
           </a>
-          <p className="mb-2 text-center text-sm text-steel-400">Puedes empezar con una foto de la pieza o de su placa.</p>
-          <div className="eyebrow mt-4 mb-1">Fabricación, reparación y mecanizado</div>
-          {NAV.cilindros.map((item) => (
+          <p className="mb-2 text-center text-sm text-steel-400">{english ? "You can start with a photo of the part or its nameplate." : "Puedes empezar con una foto de la pieza o de su placa."}</p>
+          <div className="eyebrow mt-4 mb-1">{english ? "Fabrication, repair and machine shop" : "Fabricación, reparación y mecanizado"}</div>
+          {tallerNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -349,8 +388,8 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-          <div className="eyebrow mt-5 mb-1">Componentes neumáticos</div>
-          {NAV.especialidades.map((item) => (
+          <div className="eyebrow mt-5 mb-1">{english ? "Pneumatic components" : "Componentes neumáticos"}</div>
+          {specialtyNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -364,27 +403,27 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-          <div className="eyebrow mt-5 mb-1">Suministro industrial</div>
+          <div className="eyebrow mt-5 mb-1">{english ? "Industrial supply" : "Suministro industrial"}</div>
           <Link
-            href="/catalogo"
+            href={hrefFor("/catalogo")}
             onClick={() => setOpen(false)}
-            aria-current={isActive(pathname, "/catalogo") ? "page" : undefined}
+            aria-current={isActive(pathname, hrefFor("/catalogo")) ? "page" : undefined}
             className={cn(
               "flex min-h-11 items-center border-b border-black/5 text-sm font-medium",
-              isActive(pathname, "/catalogo") ? "text-signal" : "text-steel-200 hover:text-signal",
+              isActive(pathname, hrefFor("/catalogo")) ? "text-signal" : "text-steel-200 hover:text-signal",
             )}
           >
-            Catálogo completo
+            {english ? "Full catalog" : "Catálogo completo"}
           </Link>
-          {SOLUCIONES.map((s) => (
+          {solutions.map((s) => (
             <Link
               key={s.slug}
-              href={`/${s.slug}`}
+              href={hrefFor(`/${s.slug}`)}
               onClick={() => setOpen(false)}
-              aria-current={isActive(pathname, `/${s.slug}`) ? "page" : undefined}
+              aria-current={isActive(pathname, hrefFor(`/${s.slug}`)) ? "page" : undefined}
               className={cn(
                 "flex min-h-12 items-center gap-3 border-b border-black/5 text-sm font-medium",
-                isActive(pathname, `/${s.slug}`) ? "text-signal" : "text-steel-200 hover:text-signal",
+                isActive(pathname, hrefFor(`/${s.slug}`)) ? "text-signal" : "text-steel-200 hover:text-signal",
               )}
             >
               <span className="relative h-10 w-10 shrink-0 overflow-hidden border border-black/10">
@@ -393,8 +432,8 @@ export function Navbar() {
               <span>{s.name}<small className="mt-0.5 block text-xs font-normal text-steel-400">{s.short}</small></span>
             </Link>
           ))}
-          <div className="eyebrow mt-5 mb-1">Empresa</div>
-          {NAV.main.slice(2).map((item) => (
+          <div className="eyebrow mt-5 mb-1">{english ? "Company" : "Empresa"}</div>
+          {mainNav.slice(2).map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -408,8 +447,8 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-          <WhatsAppOnlyLink className="mt-5 flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
-          <CallLink className="flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
+          <WhatsAppOnlyLink locale={english ? "en" : "es"} className="mt-5 flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
+          <CallLink locale={english ? "en" : "es"} className="flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
         </nav>
       </div>
     </header>

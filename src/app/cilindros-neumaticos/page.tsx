@@ -2,6 +2,7 @@ import { ServiceAvailabilityNotice } from "@/components/page/ServiceAvailability
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { AREA_SERVED_RD, commercialMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/motion/Reveal";
 import { quoteHref } from "@/components/cta/QuoteCTA";
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   ...commercialMetadata(title, description, "/cilindros-neumaticos"),
   title: { absolute: title },
   description,
-  alternates: { canonical: "/cilindros-neumaticos" },
+  alternates: alternatesFor("/cilindros-neumaticos"),
 };
 
 /**

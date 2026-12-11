@@ -25,6 +25,27 @@ const PAGE_LABEL: Record<string, string> = {
   "/resistencias-electricas": "Resistencias eléctricas",
   "/breakers": "Breakers",
   "/aplicaciones": "Aplicaciones",
+  "/en": "Home",
+  "/en/contact": "Contact",
+  "/en/about": "About",
+  "/en/privacy": "Privacy",
+  "/en/terms": "Terms",
+  "/en/warranty": "Warranty",
+  "/en/returns": "Returns",
+  "/en/services": "Services",
+  "/en/catalog": "Catalog",
+  "/en/pneumatic-cylinders": "Pneumatic cylinders",
+  "/en/hydraulic-cylinders": "Hydraulic cylinders",
+  "/en/industrial-machine-shop": "Industrial machine shop",
+  "/en/pneumatics": "Pneumatics",
+  "/en/pneumatic-valves": "Pneumatic valves",
+  "/en/seals-and-components": "Seals and components",
+  "/en/electrical-control": "Electrical control",
+  "/en/sensors": "Sensors",
+  "/en/instrumentation": "Instrumentation",
+  "/en/electric-heating-elements": "Electric heating elements",
+  "/en/circuit-breakers": "Circuit breakers",
+  "/en/applications": "Applications",
 };
 
 /** Nombre visible de la página de origen. Vacío si no hay ruta. */
@@ -45,13 +66,18 @@ export function siteHost() {
   }
 }
 
-export function buildMailto(opts: { item?: string | null; linea?: string | null; sourcePage?: string | null }) {
+export function buildMailto(opts: { item?: string | null; linea?: string | null; sourcePage?: string | null; lang?: "en" | "es" | null }) {
   const sourcePage = opts.sourcePage || "";
-  const label = sourcePage ? pageLabel(sourcePage) : "Sitio";
+  const english = opts.lang === "en" || sourcePage === "/en" || sourcePage.startsWith("/en/");
+  const label = sourcePage ? pageLabel(sourcePage) : english ? "Site" : "Sitio";
   const host = siteHost();
-  const subject = `Cotización – ${label} (web)`;
-  const body = label === "Sitio"
-    ? `Hola, vengo de ${host} y quiero cotizar:`
-    : `Hola, vengo de la página de ${label} en ${host} y quiero cotizar:`;
+  const subject = english ? `Quote – ${label} (web)` : `Cotización – ${label} (web)`;
+  const body = english
+    ? (label === "Site"
+      ? `Hello, I'm on ${host} and I want a quote:`
+      : `Hello, I'm on the ${label} page at ${host} and I want a quote:`)
+    : (label === "Sitio"
+      ? `Hola, vengo de ${host} y quiero cotizar:`
+      : `Hola, vengo de la página de ${label} en ${host} y quiero cotizar:`);
   return `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

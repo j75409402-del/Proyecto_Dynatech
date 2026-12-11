@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Editorial } from "@/components/home/HomeSections";
 import { QuoteCTA, quoteHref } from "@/components/cta/QuoteCTA";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { SOLUCIONES } from "@/lib/soluciones";
 import { whatsappGeneral } from "@/lib/whatsapp";
 import Image from "next/image";
@@ -10,7 +11,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Aplicaciones",
   description: "Dónde se usan las líneas de suministro industrial de Dynatech. Empresas y zonas francas en República Dominicana.",
-  alternates: { canonical: "/aplicaciones" },
+  alternates: alternatesFor("/aplicaciones"),
 };
 
 /** Una foto por bloque. El hero no se repite abajo. */

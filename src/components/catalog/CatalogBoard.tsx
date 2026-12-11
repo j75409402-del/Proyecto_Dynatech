@@ -23,13 +23,19 @@ export function CatalogBoard({
   tiles,
   current,
   heading,
+  labels,
 }: {
   sides: CatalogSide[];
   tiles: CatalogTile[];
   /** Si viene, el filtro es navegación. Si no, filtra la grilla en la página. */
   current?: string;
   heading?: string;
+  labels?: { filter?: string; categories?: string; all?: string; quote?: string };
 }) {
+  const filter = labels?.filter ?? "Filtrar por categoría";
+  const categories = labels?.categories ?? "Categorías";
+  const all = labels?.all ?? "Todas";
+  const quote = labels?.quote ?? "Cotizar por WhatsApp";
   const [active, setActive] = useState(current ?? "todas");
   const filtering = current === undefined;
   const shown = useMemo(
@@ -39,12 +45,12 @@ export function CatalogBoard({
 
   return (
     <div className="radwell">
-      <aside className="radwell-side" aria-label="Filtrar por categoría">
-        <p>Categorías</p>
+      <aside className="radwell-side" aria-label={filter}>
+        <p>{categories}</p>
         <ul>
           {filtering && (
             <li>
-              <button type="button" aria-pressed={active === "todas"} onClick={() => setActive("todas")}>Todas</button>
+              <button type="button" aria-pressed={active === "todas"} onClick={() => setActive("todas")}>{all}</button>
             </li>
           )}
           {sides.map((s) => (
@@ -73,7 +79,7 @@ export function CatalogBoard({
                 <p>{t.fact}</p>
                 <a href={t.quote} target="_blank" rel="noopener">
                   <WhatsAppIcon className="h-4 w-4" />
-                  Cotizar por WhatsApp
+                  {quote}
                   <span className="sr-only">: {t.title}</span>
                 </a>
               </article>

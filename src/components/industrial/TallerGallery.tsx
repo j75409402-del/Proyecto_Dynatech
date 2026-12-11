@@ -42,16 +42,39 @@ export const TALLER_VIDEOS = [
 
 type Src = (typeof TALLER_FOTOS)[number]["src"];
 
-export function TallerGallery({ video = true, omitir = [] }: { video?: boolean; /** Fotos que ya están en el hero de la página. */ omitir?: Src[] }) {
+const EN_FOTO: Record<Src, { alt: string; caption: string }> = {
+  "/taller/torno-eje-fresadora.jpg": {
+    alt: "A shaft being made on the lathe at the Dynatech shop; the milling machine is in the background",
+    caption: "Shaft fabrication.",
+  },
+  "/taller/torno-pieza-larga-polipasto.jpg": {
+    alt: "A long hydraulic cylinder mounted on the lathe, held with a hoist at the Dynatech shop",
+    caption: "For long parts we use the hoist.",
+  },
+};
+
+const EN_VIDEO = {
+  "/taller/torno-eje-video.mp4": {
+    label: "Real shop video: hydraulic cylinder on the lathe",
+    caption: "Real work, recorded in the shop.",
+  },
+  "/taller/cilindro-hidraulico-fabricado-video.mp4": {
+    label: "Real shop video: hydraulic cylinder fabricated on the lathe",
+    caption: "Hydraulic cylinder fabricated in our shop.",
+  },
+} as const;
+
+export function TallerGallery({ video = true, omitir = [], locale = "es" }: { video?: boolean; /** Fotos que ya están en el hero de la página. */ omitir?: Src[]; locale?: "es" | "en" }) {
+  const english = locale === "en";
   return (
     <div className={`taller-gallery ${TALLER_FOTOS.length - omitir.length + (video ? TALLER_VIDEOS.length : 0) >= 4 ? "cols-4" : ""}`}>
       {TALLER_FOTOS.filter((f) => !omitir.includes(f.src)).map((f) => (
         <figure key={f.src}>
           <div className="taller-gallery-frame">
-            <Image src={f.src} alt={f.alt} width={f.width} height={f.height} sizes="(max-width: 767px) 100vw, 33vw" className="h-full w-full object-cover" />
-            <span className="img-note is-real">Foto real · taller Dynatech</span>
+            <Image src={f.src} alt={english ? EN_FOTO[f.src].alt : f.alt} width={f.width} height={f.height} sizes="(max-width: 767px) 100vw, 33vw" className="h-full w-full object-cover" />
+            <span className="img-note is-real">{english ? "Real photo · Dynatech shop" : "Foto real · taller Dynatech"}</span>
           </div>
-          <figcaption>{f.caption}</figcaption>
+          <figcaption>{english ? EN_FOTO[f.src].caption : f.caption}</figcaption>
         </figure>
       ))}
       {video && TALLER_VIDEOS.map((v) => (
@@ -67,11 +90,11 @@ export function TallerGallery({ video = true, omitir = [] }: { video?: boolean; 
               width={480}
               height={848}
               className="h-full w-full object-cover"
-              aria-label={v.label}
+              aria-label={english ? EN_VIDEO[v.src].label : v.label}
             />
-            <span className="img-note is-real is-top">Video real · taller Dynatech</span>
+            <span className="img-note is-real is-top">{english ? "Real video · Dynatech shop" : "Video real · taller Dynatech"}</span>
           </div>
-          <figcaption>{v.caption}</figcaption>
+          <figcaption>{english ? EN_VIDEO[v.src].caption : v.caption}</figcaption>
         </figure>
       ))}
     </div>

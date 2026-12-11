@@ -4,6 +4,7 @@ import { PageHero } from "@/components/page/PageHero";
 import { shortHours } from "@/components/page/TrustStrip";
 import { Band, SectionHead, OfferGrid, QuoteChecklist, RelatedGrid } from "@/components/page/Blocks";
 import { SITE } from "@/lib/constants";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { AREA_SERVED_RD } from "@/lib/seo";
 import { FaqBlock } from "@/components/page/FaqBlock";
 import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
@@ -18,7 +19,7 @@ const description = "Suplidor de válvulas neumáticas y electroválvulas en San
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: "/valvulas-neumaticas" },
+  alternates: alternatesFor("/valvulas-neumaticas"),
   openGraph: { title, description, url: "/valvulas-neumaticas", images: [sub.image!] },
   twitter: { card: "summary_large_image", title, description, images: [sub.image!] },
 };

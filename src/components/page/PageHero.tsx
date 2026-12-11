@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { QUOTE_WHATSAPP_EN } from "@/lib/i18n/copy";
 import { TrustStrip } from "./TrustStrip";
 
 type Crumb = { label: string; href?: string };
@@ -26,6 +27,7 @@ type Props = {
   visual?: ReactNode;
   caption?: { label?: string; text: string };
   trust?: "cilindros" | "lineas" | false;
+  locale?: "es" | "en";
   /** Tamaño del título: la portada lo usa más grande. */
   size?: "home" | "page";
   titleId?: string;
@@ -38,11 +40,13 @@ type Props = {
  * Oct-2026: un solo CTA «Cotizar por WhatsApp» (antes había un segundo botón «WhatsApp» contiguo
  * que llevaba al mismo canal y parecía otro proceso).
  */
-export function PageHero({ crumbs, kicker, title, lead, quoteHref, quoteLabel = "Cotizar por WhatsApp", secondary, note, image, visual, caption, trust = "lineas", size = "page", titleId = "page-hero-title" }: Props) {
+export function PageHero({ crumbs, kicker, title, lead, quoteHref, quoteLabel = "Cotizar por WhatsApp", secondary, note, image, visual, caption, trust = "lineas", size = "page", titleId = "page-hero-title", locale = "es" }: Props) {
   const SecondaryTag = secondary?.href.startsWith("#") ? "a" : Link;
+  const label = locale === "en" && quoteLabel === "Cotizar por WhatsApp" ? QUOTE_WHATSAPP_EN : quoteLabel;
+  const home = locale === "en" ? { label: "Home", href: "/en" } : undefined;
   return (
     <section className={`home-hero ${size === "page" ? "page-hero" : ""}`} aria-labelledby={titleId}>
-      {crumbs && <div className="container-max page-hero-crumbs"><Breadcrumbs items={crumbs} /></div>}
+      {crumbs && <div className="container-max page-hero-crumbs"><Breadcrumbs items={crumbs} home={home} /></div>}
       <div className="home-hero-grid container-max">
         <div className="home-hero-copy">
           <p className="home-hero-kicker"><span aria-hidden="true" />{kicker}</p>
@@ -50,7 +54,7 @@ export function PageHero({ crumbs, kicker, title, lead, quoteHref, quoteLabel = 
           <div className="home-hero-lead">{lead}</div>
           <div className="home-hero-actions" data-fab-hide="">
             <a href={quoteHref} target="_blank" rel="noopener" className="btn-primary min-h-14 px-6">
-              <WhatsAppIcon className="h-5 w-5" />{quoteLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <WhatsAppIcon className="h-5 w-5" />{label}<ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
           {secondary && (
@@ -69,7 +73,7 @@ export function PageHero({ crumbs, kicker, title, lead, quoteHref, quoteLabel = 
           {caption && <figcaption>{caption.label && <span>{caption.label}</span>}{caption.text}</figcaption>}
         </figure>
       </div>
-      {trust && <TrustStrip variant={trust} />}
+      {trust && <TrustStrip variant={trust} locale={locale} />}
     </section>
   );
 }

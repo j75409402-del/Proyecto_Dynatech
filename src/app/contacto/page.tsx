@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { commercialMetadata } from "@/lib/seo";
 import { Phone, Mail, MapPin, Clock, Truck, ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   ...commercialMetadata("Contacta a Dynatech Ingeniería SRL", "Contacta a Dynatech en Santo Domingo para cotizar servicios y suministros industriales en República Dominicana.", "/contacto"),
   title: "Contacto y cotizaciones industriales en Santo Domingo",
   description: "Contacta a Dynatech Ingeniería SRL en Santo Domingo. Cotiza servicios y suministros industriales para empresas y zonas francas en República Dominicana.",
-  alternates: { canonical: "/contacto" },
+  alternates: alternatesFor("/contacto"),
 };
 
 /** Canales de contacto (datos tal como están en constants.ts). WhatsApp es el canal principal de cotización. */

@@ -1,5 +1,6 @@
 import { locationSchema } from "@/lib/operations";
-import { AREA_SERVED_RD } from "@/lib/seo";
+import { AREA_SERVED_RD, AREA_SERVED_RD_EN } from "@/lib/seo";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { Barlow, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
@@ -14,6 +15,53 @@ import { ANALYTICS_CONSENT_KEY, GA_MEASUREMENT_ID, gaDisableKey } from "@/lib/ga
 import { MobileQuoteFab } from "@/components/layout/MobileQuoteFab";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import "./globals.css";
+
+const organizationJsonLdEn = {
+  "@context": "https://schema.org",
+  ...locationSchema(PUBLIC_LOCATION),
+  "@id": `${SITE.url}/#business`,
+  legalName: SITE.legalName,
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/brand/dynatech-logo.png`,
+  description:
+    "Dynatech Ingeniería SRL is an industrial supplier in the Dominican Republic. Pneumatic cylinders come first: standard cylinders, plus custom fabrication, repair and rebuilds. Also valves, FRL units, fittings and hose; electrical control, sensors, instrumentation and electric heating elements. Original parts by part number. Lathe and milling work in the industrial machine shop, and hydraulic cylinders.",
+  email: CONTACT.email,
+  telephone: CONTACT.phone2,
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: CONTACT.phone2,
+      areaServed: "DO",
+      availableLanguage: ["en", "es"],
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: `https://wa.me/${CONTACT.whatsapp}`,
+      areaServed: "DO",
+      availableLanguage: ["en", "es"],
+    },
+  ],
+  knowsAbout: [
+    "Pneumatic cylinders",
+    "Standard pneumatic cylinders",
+    "Custom pneumatic cylinder fabrication",
+    "Pneumatic cylinder repair",
+    "Pneumatic cylinder rebuilds",
+    "Pneumatic valves",
+    "FRL units",
+    "Industrial pneumatics",
+    "Industrial electrical control",
+    "Industrial sensors",
+    "Industrial instrumentation",
+    "Electric heating elements",
+    "Hydraulic cylinders",
+    "Industrial machine shop",
+  ],
+  areaServed: AREA_SERVED_RD_EN,
+};
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -143,20 +191,22 @@ if (!window[${JSON.stringify(gaDisable)}]) {
 }
 `;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const requestHeaders = await headers();
+  const english = requestHeaders.get("x-locale") === "en";
   return (
     <html
-      lang="es-DO"
+      lang={english ? "en" : "es-DO"}
       className={`${display.variable} ${plexSans.variable} ${plexMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-[#F4F5F6] font-sans text-surface antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(english ? organizationJsonLdEn : organizationJsonLd) }}
         />
         <Script id="ga4-bootstrap" strategy="beforeInteractive">{gaBootstrap}</Script>
         <Script id="ga4-loader" src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
