@@ -8,6 +8,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { getSolucion } from "@/lib/soluciones";
 import { CONTACT, SITE } from "@/lib/constants";
 import { ENVIO_FAQ } from "@/lib/entrega";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { AREA_SERVED_RD } from "@/lib/seo";
 import type { Faq } from "@/components/page/FaqBlock";
 
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [solucion.image] },
-  alternates: { canonical: "/neumatica" },
+  alternates: alternatesFor("/neumatica"),
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/neumatica", images: [solucion.image] },
 };
 

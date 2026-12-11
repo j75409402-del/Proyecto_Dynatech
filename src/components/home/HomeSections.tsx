@@ -100,7 +100,7 @@ export function ServiciosHome() {
 }
 
 export function Editorial({
-  id, flip, kicker, title, text, href, quote, image, alt, linkLabel,
+  id, flip, kicker, title, text, href, quote, image, alt, linkLabel, quoteLabel = "Cotizar por WhatsApp",
 }: {
   id: string;
   flip?: boolean;
@@ -112,6 +112,7 @@ export function Editorial({
   image: string;
   alt: string;
   linkLabel?: string;
+  quoteLabel?: string;
 }) {
   const more = linkLabel ?? "Ver más";
   return (
@@ -125,7 +126,7 @@ export function Editorial({
         <p>{text}</p>
         <div className="hero-actions" data-fab-hide="">
           <a href={quote} target="_blank" rel="noopener" className="btn-primary min-h-12 px-6">
-            <WhatsAppIcon className="h-5 w-5" />Cotizar por WhatsApp
+            <WhatsAppIcon className="h-5 w-5" />{quoteLabel}
           </a>
           <Link href={href} className="edit-more">{more} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>

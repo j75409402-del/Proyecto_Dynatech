@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 import { CategoryCarousel } from "@/components/home/CategoryCarousel";
 import { ENTREGA_LINEA, ENVIO_FAQ, ENVIO_PAIS } from "@/lib/entrega";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { CONTACT } from "@/lib/constants";
 import { LINE_PAGE_LINKS } from "@/lib/line-links";
 import { whatsappCylinderService, whatsappGeneral, whatsappService } from "@/lib/whatsapp";
@@ -19,7 +20,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/" },
+  alternates: alternatesFor("/"),
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,

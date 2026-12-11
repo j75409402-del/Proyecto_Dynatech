@@ -63,6 +63,13 @@ export const SERVICE_BY_PATH: Record<string, QuoteService> = {
   "/neumatica": "componente",
   "/valvulas-neumaticas": "componente",
   "/sellos-y-componentes": "componente",
+  "/en/services": "neumatico-reparar",
+  "/en/hydraulic-cylinders": "hidraulico",
+  "/en/pneumatic-cylinders": "neumatico-fabricar",
+  "/en/industrial-machine-shop": "mecanizado",
+  "/en/pneumatics": "componente",
+  "/en/pneumatic-valves": "componente",
+  "/en/seals-and-components": "componente",
 };
 
 /** Producto/servicio por página de origen (solo rutas comerciales públicas). */
@@ -81,6 +88,20 @@ export const PRODUCT_BY_PATH: Record<string, string> = {
   "/resistencias-electricas": "resistencias_electricas",
   "/contacto": "contacto",
   "/nosotros": "nosotros",
+  "/en": "inicio",
+  "/en/pneumatic-cylinders": "cilindros_neumaticos",
+  "/en/hydraulic-cylinders": "cilindros_hidraulicos",
+  "/en/industrial-machine-shop": "mecanizado",
+  "/en/services": "servicios_cilindros",
+  "/en/seals-and-components": "sellos_y_componentes",
+  "/en/pneumatic-valves": "valvulas_neumaticas",
+  "/en/pneumatics": "neumatica",
+  "/en/electrical-control": "control_electrico",
+  "/en/sensors": "sensores",
+  "/en/instrumentation": "instrumentacion",
+  "/en/electric-heating-elements": "resistencias_electricas",
+  "/en/contact": "contacto",
+  "/en/about": "nosotros",
 };
 
 export const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
@@ -131,6 +152,7 @@ export function mergeUtm(primary: UtmParams, referer: string | null | undefined,
  * ningún evento). Una visita orgánica de Google o sin parámetros no la lleva.
  */
 export const PAID_AD_PHRASE = "Vengo de un anuncio de Google";
+export const PAID_AD_PHRASE_EN = "I came from a Google ad";
 
 export function isPaidGoogleAd(source: string | null | undefined, medium: string | null | undefined): boolean {
   return cleanText(source, 80).toLowerCase() === "google" && cleanText(medium, 80).toLowerCase() === "cpc";
@@ -166,12 +188,13 @@ export function productFor(item: string, linea: string, sourcePage: string, tpl:
   return PRODUCT_BY_PATH[sourcePage] ?? (sourcePage ? slug(sourcePage) : "general");
 }
 
-type QuoteMessageOptions = { tpl: QuoteTemplate; item?: string; linea?: string; sourcePage?: string; svc?: string | null; paidAd?: boolean };
+type QuoteMessageOptions = { tpl: QuoteTemplate; item?: string; linea?: string; sourcePage?: string; svc?: string | null; paidAd?: boolean; lang?: "en" | "es" };
 
 /** Mensaje precargado de WhatsApp; si la visita viene de un anuncio pagado, termina con PAID_AD_PHRASE. */
 export function buildQuoteMessage(opts: QuoteMessageOptions): string {
-  const message = baseQuoteMessage(opts);
-  return opts.paidAd ? `${message}\n\n${PAID_AD_PHRASE}` : message;
+  const message = opts.lang === "en" ? baseQuoteMessageEn(opts) : baseQuoteMessage(opts);
+  const phrase = opts.lang === "en" ? PAID_AD_PHRASE_EN : PAID_AD_PHRASE;
+  return opts.paidAd ? `${message}\n\n${phrase}` : message;
 }
 
 function baseQuoteMessage(opts: QuoteMessageOptions): string {
@@ -197,17 +220,49 @@ function baseQuoteMessage(opts: QuoteMessageOptions): string {
   return `Hola Dynatech, quisiera cotizar. Les envío una foto, el código o el plano.\n\nQué necesito:\nCantidad:${origin}`;
 }
 
+const QUOTE_SERVICES_EN: Record<QuoteService, string> = {
+  "neumatico-reparar": "Hello Dynatech, I want a quote to repair a pneumatic cylinder. I'll send photos of the cylinder and its nameplate.\n\nWhat's wrong (leak, impact, it won't extend…):\nQuantity:",
+  "neumatico-fabricar": "Hello Dynatech, I want a quote to fabricate a pneumatic cylinder. I'll send the drawing, a photo or the sample.\n\nBore x stroke (if I have it):\nQuantity:",
+  hidraulico: "Hello Dynatech, I want a quote for a hydraulic cylinder. I'll send photos of the cylinder or the drawing.\n\nRepair or fabricate?:\nQuantity:",
+  "hidraulico-reparar": "Hello Dynatech, I want a quote to repair a hydraulic cylinder. I'll send photos of the cylinder, its ports and mounts.\n\nWhat's wrong:\nQuantity:",
+  "hidraulico-fabricar": "Hello Dynatech, I want a quote to fabricate a hydraulic cylinder. I'll send the drawing, a photo or the sample.\n\nWhat the machine does:\nQuantity:",
+  mecanizado: "Hello Dynatech, I want a quote for machine-shop work on a part. I'll send the drawing or photos of the sample with a size reference.\n\nMaterial (if I know it):\nQuantity:",
+  componente: "Hello Dynatech, I'm looking for a pneumatic component (valve, fitting, FRL or other). I'll send the part number or a photo of the nameplate.\n\nQuantity:",
+  foto: "Hello Dynatech, I don't have the reference. I'll send photos of the part (and of its nameplate, if it has one) so you can help me identify it.\n\nWhat it does on the machine:\nQuantity:",
+};
+
+function baseQuoteMessageEn(opts: QuoteMessageOptions): string {
+  const item = cleanText(opts.item);
+  const linea = cleanText(opts.linea);
+  const origin = opts.sourcePage ? `\n\n(From ${SITE.url.replace(/^https?:\/\//, "")}${opts.sourcePage === "/" ? "" : opts.sourcePage})` : "";
+  if (isQuoteService(opts.svc)) {
+    const [intro, ...fields] = QUOTE_SERVICES_EN[opts.svc].split("\n\n");
+    return [intro, item ? `About: ${item}` : "", ...fields].filter(Boolean).join("\n\n") + origin;
+  }
+  const cylinderFields = `Fabricate or repair?:\nQuantity:\n\nI'll send photos of the cylinder and its nameplate, or the drawing.`;
+  if (opts.tpl === "cilindro" && !item) {
+    return `Hello Dynatech, I need a quote to repair or fabricate a pneumatic cylinder.\n\n${cylinderFields}${origin}`;
+  }
+  if (item || linea) {
+    const details = item ? [item, linea && linea !== item ? `Line: ${linea}` : ""].filter(Boolean).join(" · ") : linea;
+    const fields = /cilindro|cylinder/i.test(details) ? cylinderFields : `Part number or reference (or I'll send a photo):\nQuantity:`;
+    return `Hello Dynatech, I am requesting a quote for ${details}.\n\n${fields}${origin}`;
+  }
+  return `Hello Dynatech, I would like a quote. I'll send a photo, the part number or the drawing.\n\nWhat I need:\nQuantity:${origin}`;
+}
+
 export function whatsappUrl(message: string): string {
   return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
 /** Enlace interno de cotización (mide y redirige). `from`/UTM los añade el navegador al hacer clic. */
-export function quoteBridgeHref(opts: { tpl?: QuoteTemplate; item?: string; linea?: string; svc?: QuoteService } = {}): string {
+export function quoteBridgeHref(opts: { tpl?: QuoteTemplate; item?: string; linea?: string; svc?: QuoteService; lang?: "en" } = {}): string {
   const params = new URLSearchParams();
   if (opts.svc) params.set("svc", opts.svc);
   if (opts.item) params.set("item", cleanText(opts.item));
   if (opts.linea) params.set("linea", cleanText(opts.linea));
   if (opts.tpl && opts.tpl !== "general" && opts.tpl !== "item") params.set("tpl", opts.tpl);
+  if (opts.lang === "en") params.set("lang", "en");
   const q = params.toString();
   return `/cotizacion${q ? `?${q}` : ""}`;
 }

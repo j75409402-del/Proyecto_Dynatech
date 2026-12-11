@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ENVIO_PAIS } from "@/lib/entrega";
+import { ENVIO_PAIS_EN, QUOTE_WHATSAPP_EN } from "@/lib/i18n/copy";
 import { whatsappGeneral } from "@/lib/whatsapp";
 
 /**
@@ -73,9 +74,18 @@ const SLIDES = [
   },
 ] as const;
 
+const SLIDES_EN = [
+  { href: "/en/pneumatics", title: "Pneumatics", text: "Valves, FRL units, hose and fittings.", cta: "View pneumatics", image: SLIDES[0].image, alt: "Pneumatic hose, fittings, valves and an FRL unit on a metal bench", position: "50% 55%" },
+  { href: "/en/electrical-control", title: "Electrical control", text: "Breakers, contactors, relays and protection.", cta: "View electrical control", image: SLIDES[1].image, alt: "Thermal-magnetic breakers next to contactors and a relay, no brand names", position: "50% 55%" },
+  { href: "/en/sensors", title: "Sensors", text: "Inductive, capacitive, photoelectric and pressure.", cta: "View sensors", image: SLIDES[2].image, alt: "Capacitive sensor with a plastic face, photoelectric and inductive sensors, no brand names", position: "50% 55%" },
+  { href: "/en/instrumentation", title: "Instrumentation", text: "Dry and glycerin-filled gauges, thermometers and meters.", cta: "View instrumentation", image: SLIDES[3].image, alt: "Dry gauge, glycerin-filled gauge and thermometer, full dials, no brand names", position: "50% 50%" },
+  { href: "/en/electric-heating-elements", title: "Electric heating elements", text: "Cartridge heaters, thermocouples and RTDs.", cta: "View heating elements", image: SLIDES[4].image, alt: "Cartridge heaters, a thermocouple and a flanged heater on a bench", position: "50% 55%" },
+  { href: "/en/pneumatic-cylinders", title: "Pneumatic cylinders", text: "Standard supply, plus fabrication, repair and rebuilds.", cta: "View cylinders", image: SLIDES[5].image, alt: "Pneumatic cylinder with its components on the bench", position: "50% 42%" },
+] as const;
+
 const DELAY = 6500;
 
-export function CategoryCarousel() {
+export function CategoryCarousel({ locale = "es" }: { locale?: "es" | "en" }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const indexRef = useRef(0);
   const programmatic = useRef(false);
@@ -146,13 +156,15 @@ export function CategoryCarousel() {
     return () => window.clearInterval(id);
   }, [reduced, held]);
 
-  const slide = SLIDES[index];
+  const english = locale === "en";
+  const slides = english ? SLIDES_EN : SLIDES;
+  const slide = slides[index];
 
   return (
     <section
       className="home-banner"
-      aria-roledescription="carrusel"
-      aria-label="Líneas industriales"
+      aria-roledescription={english ? "carousel" : "carrusel"}
+      aria-label={english ? "Industrial lines" : "Líneas industriales"}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") {
           event.preventDefault();
@@ -167,7 +179,7 @@ export function CategoryCarousel() {
       <div className="home-banner-grid">
         <div className="home-banner-photo">
           <div ref={trackRef} className="home-banner-track">
-            {SLIDES.map((item, i) => (
+            {slides.map((item, i) => (
               <div
                 key={item.href}
                 className="home-banner-slide"
@@ -194,27 +206,27 @@ export function CategoryCarousel() {
         <div className="home-banner-copy">
           <p className="ta-eyebrow">Dynatech · Santo Domingo</p>
           <h1 id="home-hero-title">
-            Proveedor industrial en República Dominicana
-            {slide.href === "/cilindros-neumaticos" && <span>Cilindros neumáticos</span>}
+            {english ? "Industrial supplier in the Dominican Republic" : "Proveedor industrial en República Dominicana"}
+            {(slide.href === "/cilindros-neumaticos" || slide.href === "/en/pneumatic-cylinders") && <span>{english ? "Pneumatic cylinders" : "Cilindros neumáticos"}</span>}
           </h1>
           <div className="home-banner-live" aria-live="polite" aria-atomic="true">
             <p className="home-banner-title">{slide.title}</p>
             <p className="home-banner-text">{slide.text}</p>
           </div>
           <div className="home-banner-actions" data-fab-hide="">
-            <a href={whatsappGeneral()} target="_blank" rel="noopener" className="ta-btn-red">
+            <a href={whatsappGeneral(english ? "en" : undefined)} target="_blank" rel="noopener" className="ta-btn-red">
               <WhatsAppIcon className="h-[18px] w-[18px]" />
-              Cotizar por WhatsApp
+              {english ? QUOTE_WHATSAPP_EN : "Cotizar por WhatsApp"}
             </a>
             <Link href={slide.href} className="ta-btn-line">{slide.cta}</Link>
           </div>
-          <p className="home-banner-note">{ENVIO_PAIS}</p>
+          <p className="home-banner-note">{english ? ENVIO_PAIS_EN : ENVIO_PAIS}</p>
           <div className="home-banner-controls">
-            <button type="button" className="home-banner-arrow" aria-label="Anterior" onClick={() => goTo(index - 1)}>
+            <button type="button" className="home-banner-arrow" aria-label={english ? "Previous" : "Anterior"} onClick={() => goTo(index - 1)}>
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
-            <div className="home-banner-dots" role="group" aria-label="Diapositivas">
-              {SLIDES.map((item, i) => (
+            <div className="home-banner-dots" role="group" aria-label={english ? "Slides" : "Diapositivas"}>
+              {slides.map((item, i) => (
                 <button
                   key={item.href}
                   type="button"
@@ -224,7 +236,7 @@ export function CategoryCarousel() {
                 />
               ))}
             </div>
-            <button type="button" className="home-banner-arrow" aria-label="Siguiente" onClick={() => goTo(index + 1)}>
+            <button type="button" className="home-banner-arrow" aria-label={english ? "Next" : "Siguiente"} onClick={() => goTo(index + 1)}>
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
             {!reduced && (
@@ -235,7 +247,7 @@ export function CategoryCarousel() {
                 onClick={() => setHeld((value) => !value)}
               >
                 {held ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
-                {held ? "Reanudar" : "Pausar"}
+                {held ? (english ? "Resume" : "Reanudar") : (english ? "Pause" : "Pausar")}
               </button>
             )}
           </div>

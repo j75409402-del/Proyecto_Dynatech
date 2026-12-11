@@ -6,19 +6,25 @@ export function LineSupply({
   id,
   items,
   entrega = ENTREGA,
+  kicker = "Suministro",
+  title = "Qué suministramos",
+  linkLabel = "Ver en el catálogo",
 }: {
   id: string;
   items: { label: string; text: string; href: string; linkText?: string }[];
   entrega?: string;
+  kicker?: string;
+  title?: string;
+  linkLabel?: string;
 }) {
   return (
     <Band tone="white" labelledBy={id}>
-      <SectionHead kicker="Suministro" id={id} title="Qué suministramos" />
+      <SectionHead kicker={kicker} id={id} title={title} />
       <ul className="mt-8 grid gap-4 text-base leading-relaxed text-steel-300">
         {items.map((item) => (
           <li key={item.label}>
             <b className="text-surface">{item.label}.</b> {item.text}{" "}
-            <Link href={item.href} className="text-signal">{item.linkText ?? "Ver en el catálogo"}</Link>
+            <Link href={item.href} className="text-signal">{item.linkText ?? linkLabel}</Link>
           </li>
         ))}
       </ul>

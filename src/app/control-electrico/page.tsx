@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SolucionPage } from "@/components/soluciones/SolucionPage";
 import { LineSupply } from "@/components/soluciones/LineSupply";
 import { ENTREGA, ENVIO_FAQ } from "@/lib/entrega";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { getSolucion } from "@/lib/soluciones";
 
 const solucion = getSolucion("control-electrico");
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   twitter: { card: "summary_large_image", title, description, images: [solucion.image] },
-  alternates: { canonical: "/control-electrico" },
+  alternates: alternatesFor("/control-electrico"),
   openGraph: { title, description, url: "/control-electrico", images: [solucion.image] },
 };
 

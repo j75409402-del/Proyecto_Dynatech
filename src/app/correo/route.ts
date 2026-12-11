@@ -24,7 +24,8 @@ export function GET(request: Request) {
   const referer = h.get("referer");
   const sourcePage = cleanPath(p.get("from")) || cleanPath(referer, requestHost) || "";
   const utm = mergeUtm(readUtm(p), referer, requestHost);
-  const mailto = buildMailto({ item, linea, sourcePage });
+  const lang = p.get("lang") === "en" ? "en" : undefined;
+  const mailto = buildMailto({ item, linea, sourcePage, lang });
 
   if (trackingAllowed(h, p)) {
     const click = {

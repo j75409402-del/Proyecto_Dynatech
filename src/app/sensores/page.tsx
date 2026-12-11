@@ -4,6 +4,7 @@ import { LineSupply } from "@/components/soluciones/LineSupply";
 import { Band, SectionHead, OfferGrid } from "@/components/page/Blocks";
 import { quoteHref } from "@/components/cta/QuoteCTA";
 import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { getSolucion } from "@/lib/soluciones";
 
 const COMUNES = [
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   twitter: { card: "summary_large_image", title, description, images: [HERO] },
-  alternates: { canonical: "/sensores" },
+  alternates: alternatesFor("/sensores"),
   openGraph: { title, description, url: "/sensores", images: [{ url: HERO, alt: HERO_ALT }] },
 };
 

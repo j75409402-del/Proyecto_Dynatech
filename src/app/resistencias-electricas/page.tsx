@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SolucionPage } from "@/components/soluciones/SolucionPage";
 import { LineSupply } from "@/components/soluciones/LineSupply";
 import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { getSolucion } from "@/lib/soluciones";
 
 const solucion = getSolucion("resistencias-electricas");
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   twitter: { card: "summary_large_image", title, description, images: [solucion.image] },
-  alternates: { canonical: "/resistencias-electricas" },
+  alternates: alternatesFor("/resistencias-electricas"),
   openGraph: { title, description, url: "/resistencias-electricas", images: [solucion.image] },
 };
 

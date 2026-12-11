@@ -20,6 +20,7 @@ export function TaHero({
   title,
   lead,
   whatsappHref,
+  whatsappLabel = "Cotizar por WhatsApp",
   correoItem,
   notes,
   image,
@@ -34,6 +35,7 @@ export function TaHero({
   title: ReactNode;
   lead: ReactNode;
   whatsappHref: string;
+  whatsappLabel?: string;
   correoItem?: string;
   notes?: string[];
   image: string;
@@ -53,7 +55,7 @@ export function TaHero({
         <div className="ta-ctas" data-fab-hide="">
           <a href={whatsappHref} target="_blank" rel="noopener" className="ta-btn-red">
             <WhatsAppIcon className="h-[18px] w-[18px]" />
-            Cotizar por WhatsApp
+            {whatsappLabel}
           </a>
           <CorreoButton item={correoItem} />
         </div>
@@ -116,15 +118,15 @@ export function TaProductCard({ href, image, alt, title, text, imgClass = "" }: 
 }
 
 /** Cierre «Cómo cotizar» en tres pasos, con WhatsApp y correo. */
-export function TaSteps({ id, steps, whatsappHref, correoItem }: { id: string; steps: { title: string; text: string }[]; whatsappHref: string; correoItem?: string }) {
+export function TaSteps({ id, steps, whatsappHref, correoItem, kicker = "Cómo cotizar", title = "Empieza con una foto", whatsappLabel = "WhatsApp" }: { id: string; steps: { title: string; text: string }[]; whatsappHref: string; correoItem?: string; kicker?: string; title?: string; whatsappLabel?: string }) {
   return (
     <section className="ta-steps" aria-labelledby={id}>
       <div className="container-max ta-steps-grid">
         <div>
-          <p className="ta-eyebrow is-light">Cómo cotizar</p>
-          <h2 id={id} className="ta-h2">Empieza con una foto</h2>
+          <p className="ta-eyebrow is-light">{kicker}</p>
+          <h2 id={id} className="ta-h2">{title}</h2>
           <div className="ta-ctas" data-fab-hide="">
-            <a href={whatsappHref} target="_blank" rel="noopener" className="ta-btn-red"><WhatsAppIcon className="h-[18px] w-[18px]" />WhatsApp<span className="sr-only">: cotizar</span></a>
+            <a href={whatsappHref} target="_blank" rel="noopener" className="ta-btn-red"><WhatsAppIcon className="h-[18px] w-[18px]" />{whatsappLabel}<span className="sr-only">: cotizar</span></a>
             <CorreoButton item={correoItem} className="ta-btn-line is-light" />
           </div>
         </div>
