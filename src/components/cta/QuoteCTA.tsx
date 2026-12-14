@@ -3,6 +3,7 @@ import { CONTACT } from "@/lib/constants";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { whatsappCylinderService } from "@/lib/whatsapp";
 import { quoteBridgeHref } from "@/lib/quote";
+import { HOURS_EN, QUOTE_WHATSAPP_EN, WHATSAPP_ONLY_EN } from "@/lib/i18n/copy";
 import { shortHours } from "@/components/page/TrustStrip";
 
 type Props = {
@@ -17,14 +18,15 @@ type Props = {
   text?: string;
   /** Enlace de WhatsApp con mensaje propio (por defecto, el de cilindros). */
   whatsappHref?: string;
+  locale?: "es" | "en";
 };
 
 /**
  * Cotización por WhatsApp con el elemento y la línea: pasa por /cotizacion, que mide el
  * clic (quote_whatsapp_click) y redirige a WhatsApp Business con el mensaje precargado.
  */
-export function quoteHref(item?: string, tipo?: string) {
-  return quoteBridgeHref({ item, linea: tipo && tipo !== item ? tipo : undefined });
+export function quoteHref(item?: string, tipo?: string, lang?: "en") {
+  return quoteBridgeHref({ item, linea: tipo && tipo !== item ? tipo : undefined, ...(lang === "en" ? { lang: "en" as const } : {}) });
 }
 
 /**
@@ -39,7 +41,10 @@ export function QuoteCTA({
   ctaLabel = "Cotizar por WhatsApp",
   text = "Plano, foto o muestra.",
   whatsappHref,
+  locale = "es",
 }: Props) {
+  const english = locale === "en";
+  const label = english && ctaLabel === "Cotizar por WhatsApp" ? QUOTE_WHATSAPP_EN : ctaLabel;
   return (
     <section className="quote-close">
       <div className="container-max quote-close-grid">
@@ -49,8 +54,8 @@ export function QuoteCTA({
           <p>{text}</p>
         </div>
         <div data-fab-hide="">
-          <a href={whatsappHref ?? (quoteItem ? quoteHref(quoteItem, quoteTipo) : whatsappCylinderService())} target="_blank" rel="noopener" className="btn-primary min-h-12 px-6"><WhatsAppIcon className="h-5 w-5" />{ctaLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-          <p className="quote-close-note">WhatsApp (solo mensajes): {CONTACT.whatsappDisplay}. {shortHours()}.</p>
+          <a href={whatsappHref ?? (quoteItem ? quoteHref(quoteItem, quoteTipo, english ? "en" : undefined) : whatsappCylinderService(english ? "en" : undefined))} target="_blank" rel="noopener" className="btn-primary min-h-12 px-6"><WhatsAppIcon className="h-5 w-5" />{label}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          <p className="quote-close-note">{english ? WHATSAPP_ONLY_EN : "WhatsApp (solo mensajes)"}: {CONTACT.whatsappDisplay}. {english ? shortHours(HOURS_EN) : shortHours()}.</p>
         </div>
       </div>
     </section>

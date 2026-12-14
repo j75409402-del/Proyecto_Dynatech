@@ -7,6 +7,7 @@ import { Band, SectionHead, OfferGrid, QuoteChecklist, RelatedGrid } from "@/com
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 import { CONTACT, SITE } from "@/lib/constants";
 import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { AREA_SERVED_RD } from "@/lib/seo";
 
 const TITLE = "Breakers e interruptores industriales en Santo Domingo";
@@ -37,7 +38,7 @@ const FAQS: Faq[] = [
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/breakers" },
+  alternates: alternatesFor("/breakers"),
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/breakers" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };

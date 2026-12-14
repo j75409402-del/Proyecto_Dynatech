@@ -1,5 +1,6 @@
 import { ServiceAvailabilityNotice } from "@/components/page/ServiceAvailabilityNotice";
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { AREA_SERVED_RD, commercialMetadata } from "@/lib/seo";
 import { ENVIO_FAQ } from "@/lib/entrega";
 import { Reveal } from "@/components/motion/Reveal";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     "cambio de sellos",
     "cilindros neumáticos en República Dominicana",
   ],
-  alternates: { canonical: "/servicios" },
+  alternates: alternatesFor("/servicios"),
 };
 
 /** Oct-2026: se retiraron, pendientes de confirmación del dueño, las respuestas sobre formas de

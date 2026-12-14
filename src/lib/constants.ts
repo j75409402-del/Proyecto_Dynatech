@@ -23,12 +23,13 @@ function queryValue(value: string | undefined) {
  * Enlace interno al correo comercial. `/correo` mide el clic y redirige al mailto
  * con asunto y cuerpo. `from` y las UTM las añade el navegador al hacer clic.
  */
-export function emailHref(context?: { item?: string; linea?: string }) {
+export function emailHref(context?: { item?: string; linea?: string; lang?: "en" }) {
   const params = new URLSearchParams();
   const item = queryValue(context?.item);
   const linea = queryValue(context?.linea);
   if (item) params.set("item", item);
   if (linea) params.set("linea", linea);
+  if (context?.lang === "en") params.set("lang", "en");
   const q = params.toString();
   return q ? `/correo?${q}` : "/correo";
 }

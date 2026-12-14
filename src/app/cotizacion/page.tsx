@@ -41,7 +41,8 @@ export default async function CotizacionPage({ searchParams }: Props) {
   // Clic de anuncio pagado (utm_source=google y utm_medium=cpc): la frase va en el mensaje aunque
   // la analítica esté rechazada; el evento sigue dependiendo solo de trackingAllowed().
   const paidAd = isPaidGoogleAd(utm.utm_source, utm.utm_medium);
-  const message = buildQuoteMessage({ tpl, item, linea, sourcePage, svc, paidAd });
+  const lang = p.get("lang") === "en" ? "en" : "es";
+  const message = buildQuoteMessage({ tpl, item, linea, sourcePage, svc, paidAd, lang });
   const destination = whatsappUrl(message);
 
   if (trackingAllowed(h, p)) {

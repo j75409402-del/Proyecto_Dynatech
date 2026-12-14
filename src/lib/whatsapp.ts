@@ -42,23 +42,23 @@ Quedo pendiente. Gracias.`;
 }
 
 /** Cotización de cilindros: pasa por /cotizacion (medición) y abre WhatsApp. */
-export function whatsappCylinderService(): string {
-  return quoteBridgeHref({ tpl: "cilindro" });
+export function whatsappCylinderService(lang?: "en"): string {
+  return quoteBridgeHref(lang === "en" ? { tpl: "cilindro", lang: "en" } : { tpl: "cilindro" });
 }
 
 /** Cotización por necesidad (reparar, fabricar, mecanizar, componente, foto): mensaje propio y medición por servicio. */
-export function whatsappService(svc: QuoteService, item?: string): string {
-  return quoteBridgeHref({ svc, item });
+export function whatsappService(svc: QuoteService, item?: string, lang?: "en"): string {
+  return quoteBridgeHref(lang === "en" ? { svc, item, lang: "en" } : { svc, item });
 }
 
 /** "Quiero cotizar" genérico: pasa por /cotizacion. */
-export function whatsappGeneral(): string {
-  return quoteBridgeHref();
+export function whatsappGeneral(lang?: "en"): string {
+  return lang === "en" ? quoteBridgeHref({ lang: "en" }) : quoteBridgeHref();
 }
 
 /** Cotizar dentro de una línea industrial (Neumática, Sensores, etc.). */
-export function whatsappSolucion(linea: string): string {
-  return quoteBridgeHref({ linea, tpl: "solucion" });
+export function whatsappSolucion(linea: string, lang?: "en"): string {
+  return quoteBridgeHref(lang === "en" ? { linea, tpl: "solucion", lang: "en" } : { linea, tpl: "solucion" });
 }
 
 /**

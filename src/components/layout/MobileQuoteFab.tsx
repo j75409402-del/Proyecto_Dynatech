@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { QUOTE_WHATSAPP_EN } from "@/lib/i18n/copy";
+import { isEnglishPath } from "@/lib/i18n/paths";
 import { quoteBridgeHref, SERVICE_BY_PATH } from "@/lib/quote";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
@@ -66,8 +68,9 @@ export function MobileQuoteFab() {
   }, [pathname]);
 
   // Mensaje según la página: reparar en /servicios, fabricar en /cilindros-neumaticos, etc.
+  const english = isEnglishPath(pathname);
   const svc = SERVICE_BY_PATH[pathname];
-  const href = svc ? quoteBridgeHref({ svc }) : quoteBridgeHref();
+  const href = quoteBridgeHref({ ...(svc ? { svc } : {}), ...(english ? { lang: "en" as const } : {}) });
   return (
     <a
       href={href}
@@ -76,11 +79,11 @@ export function MobileQuoteFab() {
       aria-hidden={!visible}
       tabIndex={visible ? undefined : -1}
       data-visible={visible}
-      aria-label="Cotizar por WhatsApp"
+      aria-label={english ? QUOTE_WHATSAPP_EN : "Cotizar por WhatsApp"}
       className="mobile-quote-fab md:hidden"
     >
       <WhatsAppIcon className="h-5 w-5 shrink-0" />
-      <span>Cotizar por WhatsApp</span>
+      <span>{english ? QUOTE_WHATSAPP_EN : "Cotizar por WhatsApp"}</span>
     </a>
   );
 }

@@ -6,18 +6,20 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
 import { NAV, SITE, CONTACT } from "@/lib/constants";
+import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
 import { PRIMARY_LINES, SECONDARY_NAV } from "@/lib/line-links";
+import { PRIMARY_LINES_EN, SECONDARY_NAV_EN } from "@/lib/i18n/nav-en";
+import { isEnglishPath } from "@/lib/i18n/paths";
 import { whatsappGeneral } from "@/lib/whatsapp";
 import { SiteSearch } from "@/components/layout/SiteSearch";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
 function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  if (href === "/" || href === "/en") return pathname === href;
+  return pathname.startsWith(href);
 }
-
-const SECONDARY_HREFS = SECONDARY_NAV.map((item) => item.href);
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -30,6 +32,13 @@ export function Navbar() {
   const closeTimer = useRef<number | null>(null);
   const pinned = useRef(false);
   const focusPanel = useRef(false);
+  const english = isEnglishPath(pathname);
+  const primary = english ? PRIMARY_LINES_EN : PRIMARY_LINES;
+  const secondary = english ? SECONDARY_NAV_EN : SECONDARY_NAV;
+  const otrasActive = secondary.some((item) => isActive(pathname, item.href));
+  const ctaLabel = english ? "Quote on WhatsApp" : NAV.cta.label;
+  const quoteHref = english ? whatsappGeneral("en") : whatsappGeneral();
+  const locale = english ? "en" as const : "es" as const;
 
   function clearClose() {
     if (closeTimer.current !== null) {
@@ -83,13 +92,11 @@ export function Navbar() {
     };
   }, []);
 
-  // Menú móvil: Escape lo cierra.
   useEffect(() => {
     if (!open) return;
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setOpen(false);
-        // Accesibilidad: el foco vuelve al botón que abrió el menú.
         menuButtonRef.current?.focus();
       }
     }
@@ -107,7 +114,6 @@ export function Navbar() {
     menuRef.current?.querySelector<HTMLAnchorElement>("#menu-soluciones a")?.focus();
   }, [menuOpen]);
 
-  // Desplegable: Escape, clic fuera, o 300 ms después de salir con el mouse.
   useEffect(() => {
     if (!menuOpen) return;
     function onKey(e: KeyboardEvent) {
@@ -131,17 +137,15 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const otrasActive = SECONDARY_HREFS.some((href) => isActive(pathname, href));
-
   return (
     <header className="industrial-navbar sticky top-0 z-40 transition-all duration-300">
       <div className="hidden bg-surface py-2 text-white md:block">
         <div className="container-max flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-xs">
-          <span className="min-w-0 text-white/70">{CONTACT.locality}, República Dominicana · Suministro industrial bajo cotización y pedido</span>
+          <span className="min-w-0 text-white/70">{CONTACT.locality}, {english ? "Dominican Republic · Industrial supply by quote and order" : "República Dominicana · Suministro industrial bajo cotización y pedido"}</span>
           <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-            <WhatsAppOnlyLink className="-my-2 inline-flex min-h-10 items-center text-white/85 hover:text-white" />
+            <WhatsAppOnlyLink locale={locale} className="-my-2 inline-flex min-h-10 items-center text-white/85 hover:text-white" />
             <span aria-hidden="true" className="text-white/40">·</span>
-            <CallLink className="-my-2 inline-flex min-h-10 items-center font-mono text-white/85 hover:text-white" />
+            <CallLink locale={locale} className="-my-2 inline-flex min-h-10 items-center font-mono text-white/85 hover:text-white" />
           </span>
         </div>
       </div>
@@ -157,9 +161,7 @@ export function Navbar() {
             scrolled ? "h-16" : "h-[72px]",
           )}
         >
-          {/* Brand */}
-          <Link href="/" className="flex items-center gap-2.5 group [perspective:400px] shrink-0">
-            {/* Logo oficial (17-nov-2026): símbolo + DYNATECH / INGENIERÍA SRL en una línea. */}
+          <Link href={english ? "/en" : "/"} className="flex items-center gap-2.5 group [perspective:400px] shrink-0">
             <Image
               src="/brand/dynatech-lockup.png"
               alt={`${SITE.shortName} Ingeniería SRL`}
@@ -196,7 +198,7 @@ export function Navbar() {
                   otrasActive || menuOpen ? "text-signal" : "text-steel-200 hover:text-signal",
                 )}
               >
-                Otras líneas
+                {english ? "Other lines" : "Otras líneas"}
                 <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", menuOpen && "rotate-180")} />
               </button>
 
@@ -208,7 +210,7 @@ export function Navbar() {
               >
                 <div className="mega line-more">
                   <ul>
-                    {SECONDARY_NAV.map((item) => (
+                    {secondary.map((item) => (
                       <li key={item.href}>
                         <Link href={item.href} onClick={closeProducts} className={cn(isActive(pathname, item.href) && "is-active")}>
                           {item.label}
@@ -216,7 +218,7 @@ export function Navbar() {
                       </li>
                     ))}
                     <li>
-                      <Link href="/aplicaciones" onClick={closeProducts}>Aplicaciones</Link>
+                      <Link href={english ? "/en/applications" : "/aplicaciones"} onClick={closeProducts}>{english ? "Applications" : "Aplicaciones"}</Link>
                     </li>
                   </ul>
                 </div>
@@ -225,34 +227,34 @@ export function Navbar() {
           </div>
 
           <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <SiteSearch />
+            <SiteSearch locale={locale} />
             <a
-              href={whatsappGeneral()}
+              href={quoteHref}
               target="_blank"
               rel="noopener"
               className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap bg-signal px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-signal-hover xl:px-5"
             >
               <WhatsAppIcon className="h-4 w-4" />
-              {NAV.cta.label}
+              {ctaLabel}
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          {/* Menú mobile / tablet */}
+          <LanguageSwitch className="lg:hidden" />
           <button
             ref={menuButtonRef}
             className="lg:hidden grid h-11 w-11 place-items-center text-surface -mr-2"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={open ? (english ? "Close menu" : "Cerrar menú") : (english ? "Open menu" : "Abrir menú")}
             aria-expanded={open}
             aria-controls="mobile-navigation"
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
-        <nav className="line-nav hidden border-t border-black/10 lg:block" aria-label="Principal">
+        <nav className="line-nav hidden border-t border-black/10 lg:block" aria-label={english ? "Primary" : "Principal"}>
           <ul className="container-max">
-            {PRIMARY_LINES.map((line) => (
+            {primary.map((line) => (
               <li key={line.href}>
                 <Link
                   href={line.href}
@@ -263,11 +265,11 @@ export function Navbar() {
                 </Link>
               </li>
             ))}
+            <li className="ml-auto"><LanguageSwitch /></li>
           </ul>
         </nav>
       </div>
 
-      {/* Panel mobile */}
       <div
         id="mobile-navigation"
         aria-hidden={!open}
@@ -277,23 +279,22 @@ export function Navbar() {
           open ? "max-h-[48rem] opacity-100" : "max-h-0 opacity-0",
         )}
       >
-        <nav className="container-max pb-6 flex flex-col max-h-[calc(100svh-4.5rem)] overflow-y-auto overscroll-contain" aria-label="Menú móvil">
-          <div className="mb-3"><SiteSearch onNavigate={() => setOpen(false)} /></div>
-          {/* CTA primero: visible sin desplazarse dentro del menú. */}
+        <nav className="container-max pb-6 flex flex-col max-h-[calc(100svh-4.5rem)] overflow-y-auto overscroll-contain" aria-label={english ? "Mobile menu" : "Menú móvil"}>
+          <div className="mb-3"><SiteSearch locale={locale} onNavigate={() => setOpen(false)} /></div>
           <a
-            href={whatsappGeneral()}
+            href={quoteHref}
             target="_blank"
             rel="noopener"
             onClick={() => setOpen(false)}
             className="sticky top-0 z-10 -mx-4 mb-2 flex min-h-14 items-center justify-center gap-2 bg-signal px-4 text-sm font-medium text-white transition-colors hover:bg-signal-hover sm:-mx-6"
           >
             <WhatsAppIcon className="h-5 w-5" />
-            {NAV.cta.label}
+            {ctaLabel}
             <ArrowRight className="h-4 w-4" />
           </a>
-          <p className="mb-2 text-center text-sm text-steel-400">Puedes empezar con una foto de la pieza o de su placa.</p>
-          <div className="eyebrow mt-4 mb-1">Líneas</div>
-          {PRIMARY_LINES.map((item) => (
+          <p className="mb-2 text-center text-sm text-steel-400">{english ? "You can start with a photo of the part or its nameplate." : "Puedes empezar con una foto de la pieza o de su placa."}</p>
+          <div className="eyebrow mt-4 mb-1">{english ? "Lines" : "Líneas"}</div>
+          {primary.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -307,8 +308,8 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-          <div className="eyebrow mt-5 mb-1">Otras páginas</div>
-          {SECONDARY_NAV.map((item) => (
+          <div className="eyebrow mt-5 mb-1">{english ? "Other pages" : "Otras páginas"}</div>
+          {secondary.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -322,8 +323,15 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-          <WhatsAppOnlyLink className="mt-5 flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
-          <CallLink className="flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
+          <Link
+            href={english ? "/en/applications" : "/aplicaciones"}
+            onClick={() => setOpen(false)}
+            className="flex min-h-11 items-center border-b border-black/5 text-sm font-medium text-steel-200 hover:text-signal"
+          >
+            {english ? "Applications" : "Aplicaciones"}
+          </Link>
+          <WhatsAppOnlyLink locale={locale} className="mt-5 flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
+          <CallLink locale={locale} className="flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
         </nav>
       </div>
     </header>

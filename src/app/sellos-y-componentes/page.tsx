@@ -3,6 +3,7 @@ import { CONTACT } from "@/lib/constants";
 import { FaqBlock, landingFaqs } from "@/components/page/FaqBlock";
 import Link from "next/link";
 import { ArrowUpRight, Cog, Ruler } from "lucide-react";
+import { alternatesFor } from "@/lib/i18n/paths";
 import { commercialMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/motion/Reveal";
 import { QuoteCTA, quoteHref } from "@/components/cta/QuoteCTA";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: { absolute: "Proveedor de sellos para cilindros neumáticos en República Dominicana · Dynatech" },
   description:
     "Suplidor de kits de sellos, vástagos y componentes bajo medida para cilindros neumáticos en Santo Domingo. Cotiza con código, foto o muestra.",
-  alternates: { canonical: "/sellos-y-componentes" },
+  alternates: alternatesFor("/sellos-y-componentes"),
 };
 
 /** Se conservan las anclas #kits-de-sellos, #vastagos y #componentes. */

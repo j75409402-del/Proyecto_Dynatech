@@ -23,18 +23,32 @@ const NECESIDADES = [
   { group: "Otro", options: ["Otra consulta"] },
 ] as const;
 
-const contactSchema = z.object({
-  name:    z.string().min(2, "Tu nombre es requerido"),
-  email:   z.string().email("Correo inválido"),
-  phone:   z.string().optional(),
-  company: z.string().optional(),
-  subject: z.string().optional(),
-  message: z.string().min(10, "Cuéntanos un poco más (mínimo 10 caracteres)"),
-});
+type ContactFormData = {
+  name: string;
+  email: string;
+  phone?: string;
+  company?: string;
+  subject?: string;
+  message: string;
+};
 
-type ContactFormData = z.infer<typeof contactSchema>;
-
-export function ContactForm() {
+export function ContactForm({ locale = "es" }: { locale?: "es" | "en" }) {
+  const english = locale === "en";
+  const needs = english
+    ? [
+        { group: "Fabrication, repair and machine shop", options: ["Pneumatic cylinder repair", "Pneumatic cylinder fabrication", "Hydraulic cylinder", "Machine-shop work"] },
+        { group: "Industrial supply", options: ["Pneumatics", "Industrial control", "Automation (sensors)", "Instrumentation", "Heating elements and thermocouples"] },
+        { group: "Other", options: ["Another question"] },
+      ]
+    : NECESIDADES;
+  const schema = z.object({
+    name: z.string().min(2, english ? "Your name is required" : "Tu nombre es requerido"),
+    email: z.string().email(english ? "Invalid email" : "Correo inválido"),
+    phone: z.string().optional(),
+    company: z.string().optional(),
+    subject: z.string().optional(),
+    message: z.string().min(10, english ? "Tell us a bit more (at least 10 characters)" : "Cuéntanos un poco más (mínimo 10 caracteres)"),
+  });
   const [state, setState] = useState<
     { status: "idle" | "submitting" | "success" } |
     { status: "error"; message: string }
@@ -43,7 +57,7 @@ export function ContactForm() {
   const [startedAt] = useState(() => Date.now());
 
   const { register, handleSubmit, getValues, formState: { errors }, reset } = useForm<ContactFormData>({
-    resolver: zodResolver(contactSchema),
+    resolver: zodResolver(schema),
   });
 
   const onSubmit = async (data: ContactFormData, event?: BaseSyntheticEvent) => {
@@ -60,14 +74,14 @@ export function ContactForm() {
           _t: startedAt,
         }),
       });
-      if (!res.ok) throw new Error("No se pudo enviar el mensaje");
+      if (!res.ok) throw new Error(english ? "The message could not be sent" : "No se pudo enviar el mensaje");
       if (!botLike) trackCommercialEvent("generate_lead", "contact_form");
       setState({ status: "success" });
       reset();
     } catch (err) {
       setState({
         status: "error",
-        message: err instanceof Error ? err.message : "Error desconocido",
+        message: err instanceof Error ? err.message : (english ? "Unknown error" : "Error desconocido"),
       });
     }
   };
@@ -76,8 +90,8 @@ export function ContactForm() {
     return (
       <div className="border border-emerald-500/30 bg-emerald-500/5 p-8 text-center">
         <CheckCircle2 className="h-12 w-12 text-emerald-500 mx-auto mb-4" />
-        <h3 className="font-display text-2xl text-surface mb-2">Mensaje enviado</h3>
-        <p className="text-steel-300">Te contactamos pronto.</p>
+        <h3 className="font-display text-2xl text-surface mb-2">{english ? "Message sent" : "Mensaje enviado"}</h3>
+        <p className="text-steel-300">{english ? "We'll be in touch soon." : "Te contactamos pronto."}</p>
       </div>
     );
   }
@@ -86,40 +100,40 @@ export function ContactForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       {/* Campo trampa: invisible para personas, los bots lo llenan. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={HONEYPOT_FIELD}>No llenar este campo</label>
+        <label htmlFor={HONEYPOT_FIELD}>{english ? "Leave this field empty" : "No llenar este campo"}</label>
         <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <Label htmlFor="name">Nombre *</Label>
-          <Input id="name" {...register("name")} placeholder="Tu nombre" />
+          <Label htmlFor="name">{english ? "Name *" : "Nombre *"}</Label>
+          <Input id="name" {...register("name")} placeholder={english ? "Your name" : "Tu nombre"} />
           {errors.name && <FieldError msg={errors.name.message!} />}
         </div>
         <div>
-          <Label htmlFor="company">Empresa</Label>
-          <Input id="company" {...register("company")} placeholder="Opcional" />
+          <Label htmlFor="company">{english ? "Company" : "Empresa"}</Label>
+          <Input id="company" {...register("company")} placeholder={english ? "Optional" : "Opcional"} />
         </div>
         <div>
-          <Label htmlFor="email">Correo *</Label>
+          <Label htmlFor="email">{english ? "Email *" : "Correo *"}</Label>
           <Input id="email" type="email" {...register("email")} placeholder="tu@empresa.do" />
           {errors.email && <FieldError msg={errors.email.message!} />}
         </div>
         <div>
-          <Label htmlFor="phone">Teléfono</Label>
+          <Label htmlFor="phone">{english ? "Phone" : "Teléfono"}</Label>
           <Input id="phone" type="tel" {...register("phone")} placeholder="(809) 555-1234" />
         </div>
       </div>
 
       <div>
-        <Label htmlFor="subject">¿Qué necesitas?</Label>
+        <Label htmlFor="subject">{english ? "What do you need?" : "¿Qué necesitas?"}</Label>
         <select
           id="subject"
           {...register("subject")}
           defaultValue=""
           className="block w-full min-h-11 bg-carbon-800 border border-black/10 px-4 py-2.5 text-base text-surface focus:border-signal focus:ring-1 focus:ring-signal focus:outline-none rounded-xs transition-colors"
         >
-          <option value="">Elige una opción (opcional)</option>
-          {NECESIDADES.map((g) => (
+          <option value="">{english ? "Choose an option (optional)" : "Elige una opción (opcional)"}</option>
+          {needs.map((g) => (
             <optgroup key={g.group} label={g.group}>
               {g.options.map((o) => <option key={o} value={o}>{o}</option>)}
             </optgroup>
@@ -128,8 +142,8 @@ export function ContactForm() {
       </div>
 
       <div>
-        <Label htmlFor="message">Mensaje *</Label>
-        <Textarea id="message" {...register("message")} rows={5} placeholder="Referencia o código, medidas, cantidad y ciudad." />
+        <Label htmlFor="message">{english ? "Message *" : "Mensaje *"}</Label>
+        <Textarea id="message" {...register("message")} rows={5} placeholder={english ? "Reference or part number, measurements, quantity and city." : "Referencia o código, medidas, cantidad y ciudad."} />
         {errors.message && <FieldError msg={errors.message.message!} />}
       </div>
 
@@ -137,16 +151,16 @@ export function ContactForm() {
         <div className="flex items-start gap-3 border border-signal/40 bg-signal/5 p-4">
           <AlertCircle className="h-5 w-5 text-signal shrink-0 mt-0.5" />
           <div>
-            <div className="font-medium text-surface mb-1">No se pudo enviar</div>
-            <div className="text-sm text-steel-300 mb-3">{state.message}. Puedes escribirnos por WhatsApp.</div>
+            <div className="font-medium text-surface mb-1">{english ? "Could not send" : "No se pudo enviar"}</div>
+            <div className="text-sm text-steel-300 mb-3">{state.message}. {english ? "You can message us on WhatsApp." : "Puedes escribirnos por WhatsApp."}</div>
             <a
-              href={whatsappLink(`Hola Dynatech, soy ${getValues("name") || ""}. ${getValues("message") || ""}`.trim())}
+              href={whatsappLink(english ? `Hello Dynatech, this is ${getValues("name") || ""}. ${getValues("message") || ""}`.trim() : `Hola Dynatech, soy ${getValues("name") || ""}. ${getValues("message") || ""}`.trim())}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-medium text-signal hover:underline"
             >
               <WhatsAppIcon className="h-4 w-4" />
-              Enviar por WhatsApp
+              {english ? "Send on WhatsApp" : "Enviar por WhatsApp"}
             </a>
           </div>
         </div>
@@ -158,7 +172,7 @@ export function ContactForm() {
         className="btn-primary w-full sm:w-auto"
       >
         <Send className="h-4 w-4" />
-        {state.status === "submitting" ? "Enviando..." : "Enviar mensaje"}
+        {state.status === "submitting" ? (english ? "Sending..." : "Enviando...") : (english ? "Send message" : "Enviar mensaje")}
       </button>
     </form>
   );

@@ -67,7 +67,7 @@ export type OfferItem = {
 };
 
 /** Tarjetas con imagen real (o panel técnico con icono si no hay foto). */
-export function OfferGrid({ items, columns = 3, compact = false }: { items: OfferItem[]; columns?: 2 | 3 | 4; /** Sin fotos: icono pequeño en lugar del panel 16:10. */ compact?: boolean }) {
+export function OfferGrid({ items, columns = 3, compact = false, quoteLabel = "Solicitar cotización", needLabel = "Necesitamos" }: { items: OfferItem[]; columns?: 2 | 3 | 4; /** Sin fotos: icono pequeño en lugar del panel 16:10. */ compact?: boolean; quoteLabel?: string; needLabel?: string }) {
   return (
     <div className={`offer-grid family-grid cols-${columns}`} data-fab-hide="">
       {items.map((it, i) => (
@@ -91,11 +91,11 @@ export function OfferGrid({ items, columns = 3, compact = false }: { items: Offe
               ) : (
                 <p>{it.desc}</p>
               )}
-              {it.need && <p className="offer-need"><span>Necesitamos</span>{it.need}</p>}
+              {it.need && <p className="offer-need"><span>{needLabel}</span>{it.need}</p>}
               <div className="offer-actions">
                 {it.quote && (
                   <a href={it.quote} target="_blank" rel="noopener" className="offer-quote">
-                    Solicitar cotización<span className="sr-only">: {it.title}</span>
+                    {quoteLabel}<span className="sr-only">: {it.title}</span>
                   </a>
                 )}
                 {it.link && (
@@ -113,7 +113,7 @@ export function OfferGrid({ items, columns = 3, compact = false }: { items: Offe
 }
 
 /** "Qué datos necesitamos para cotizar": lista numerada sobre banda oscura + CTA. */
-export function QuoteChecklist({ kicker = "Para cotizar", title, intro, items, quoteHref, note, aside }: { kicker?: string; title: ReactNode; intro?: ReactNode; items: { title: string; text?: string }[]; quoteHref: string; note?: ReactNode; aside?: ReactNode }) {
+export function QuoteChecklist({ kicker = "Para cotizar", title, intro, items, quoteHref, note, aside, quoteLabel }: { kicker?: string; title: ReactNode; intro?: ReactNode; items: { title: string; text?: string }[]; quoteHref: string; note?: ReactNode; aside?: ReactNode; quoteLabel?: string }) {
   return (
     <Band tone="dark" className="quote-checklist">
       <div className="qc-grid">
@@ -121,7 +121,7 @@ export function QuoteChecklist({ kicker = "Para cotizar", title, intro, items, q
           <p className="section-kicker">{kicker}</p>
           <h2 className="section-title">{title}</h2>
           {intro && <p className="qc-intro">{intro}</p>}
-          <div className="mt-8" data-fab-hide=""><QuoteButton href={quoteHref} /></div>
+          <div className="mt-8" data-fab-hide=""><QuoteButton href={quoteHref} label={quoteLabel} /></div>
           {note && <p className="qc-note">{note}</p>}
           {aside}
         </Reveal>
