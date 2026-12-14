@@ -24,8 +24,8 @@ const DESCRIPTION = "Reparación y reconstrucción de cilindros neumáticos en R
  * #cambio-de-sellos, #personalizados y #preguntas-frecuentes (destino de /faq).
  */
 export const metadata: Metadata = {
-  ...commercialMetadata("Reparación de cilindros neumáticos en RD", DESCRIPTION, "/servicios"),
-  title: "Reparación y fabricación de cilindros neumáticos en RD",
+  ...commercialMetadata("Reparación y reconstrucción de cilindros neumáticos", DESCRIPTION, "/servicios"),
+  title: "Reparación y reconstrucción de cilindros neumáticos",
   description: DESCRIPTION,
   keywords: [
     "reparación de cilindros neumáticos",
@@ -104,8 +104,8 @@ export default function ServiciosPage() {
 
       <PageHero
         crumbs={[{ label: "Servicios" }]}
-        kicker="Taller · Reparación de cilindros"
-        title="Reparación de cilindros"
+        kicker="Taller · Cilindros neumáticos"
+        title="Reparación y reconstrucción de cilindros neumáticos"
         lead={<p>Fugas, desgaste o golpes.</p>}
         quoteHref={whatsappService("neumatico-reparar")}
         secondary={{ href: "#proceso", label: "El proceso" }}

@@ -1170,6 +1170,20 @@ html:has(.cylinder-page), body:has(.cylinder-page) { overflow-x:clip; }
 .mega-copy { display: grid; gap: 1px; min-width: 0; }
 .mega-copy small { color: var(--steel); font-size: 12px; line-height: 1.3; font-weight: 400; }
 .product-menu { position: relative; display: flex; align-items: center; align-self: stretch; }
+.line-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 28px; margin: 0; padding: 6px 0 8px; list-style: none; }
+.line-nav a { display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.line-nav a:hover, .line-nav a.is-active, .line-nav a[aria-current="page"] { color: #C70C1B; }
+.mega.line-more { display: block; width: min(440px, calc(100vw - 32px)); padding: 8px 0; }
+.mega.line-more ul { margin: 0; list-style: none; }
+.mega.line-more a:hover, .mega.line-more a.is-active { color: #C70C1B; }
+#menu-soluciones:has(.line-more) { width: min(440px, calc(100vw - 32px)); left: auto; right: max(16px, calc((100vw - 80rem) / 2 + 2rem)); transform: none; }
+.home-lines { background: #fff; border-bottom: 1px solid #E2E5E8; }
+.home-lines ol { list-style: none; margin: 0; padding: 4px 0 8px; }
+.home-lines a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; border-bottom: 1px solid #E2E5E8; font-size: 15px; font-weight: 600; line-height: 1.35; color: #1E2328; }
+.home-lines li:last-child a { border-bottom: 0; }
+.home-lines a:hover { color: #C70C1B; }
+@media (min-width: 1024px) { .home-lines { display: none; } }
+.ta-hero h1.is-line { font-size: clamp(1.65rem, 2.5vw, 2.25rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 18em; }
 #menu-soluciones {
   position: fixed;
   top: var(--menu-top, 104px);
@@ -2012,7 +2026,8 @@ img.grade { filter: saturate(0.86) contrast(1.04); }
 .home-banner h1 { margin: 12px 0 0; max-width: 16ch; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: clamp(1.85rem, 2.5vw, 2.65rem); line-height: 1.05; letter-spacing: -.02em; color: #1E2328; }
 .home-banner h1 span { display: block; margin-top: 8px; color: #C70C1B; font-size: .62em; letter-spacing: 0; }
 .home-banner-live { margin-top: 22px; min-height: 4.6rem; }
-.home-banner-title { font-family: var(--font-display), sans-serif; font-weight: 600; font-size: 1.35rem; line-height: 1.2; }
+.home-banner-title { display: block; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: 1.35rem; line-height: 1.2; color: inherit; text-decoration: none; }
+.home-banner-title:hover { color: #C70C1B; }
 .home-banner-text { margin-top: 4px; color: #4A535C; font-size: 1rem; line-height: 1.45; }
 .home-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .home-banner-note { margin-top: 14px; color: #4A535C; font-size: 14px; }

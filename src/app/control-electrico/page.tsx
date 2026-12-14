@@ -7,9 +7,8 @@ import { alternatesFor } from "@/lib/i18n/paths";
 import { getSolucion } from "@/lib/soluciones";
 
 const solucion = getSolucion("control-electrico");
-const title = "Proveedor de control eléctrico en República Dominicana · Dynatech";
-const description =
-  "Suplidor de control eléctrico industrial en Santo Domingo: contactores, relés, breakers, fusibles, pulsadores y temporizadores. Solo suministro.";
+const title = solucion.title;
+const description = solucion.metaDescription;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -23,7 +22,7 @@ export default function ControlElectricoPage() {
   return (
     <SolucionPage
       solucion={solucion}
-      headline="¿Buscas un proveedor de control eléctrico en República Dominicana?"
+      headline={title}
       lead={<p>Contactores, relés, <Link href="/breakers">breakers</Link>, fusibles, pulsadores, temporizadores y conectores, bajo cotización.</p>}
       destacado={<LineSupply id="control-suministro" items={[
         { label: "Contactores y relés", text: "Contactores para arranque y control de motores, relés de control y relés térmicos.", href: "/control-electrico#contactores-y-reles" },

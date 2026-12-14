@@ -35,6 +35,10 @@ const nextConfig = {
       { source: "/mapa-del-sitio", destination: "/", permanent: true },
       // 12-nov-2026: el dueño retiró los gabinetes eléctricos. 301 para no dejar un 404 indexado.
       { source: "/gabinetes-electricos", destination: "/control-electrico", statusCode: 301 },
+      // 14-dic-2026: /catalogo es el tablero de familias, no el catálogo de SKUs. Google lo
+      // mostraba como sitelink «Catálogo». Las familias siguen en cada línea y en la portada.
+      { source: "/catalogo", destination: "/", statusCode: 301 },
+      { source: "/en/catalog", destination: "/en", statusCode: 301 },
 
       { source: "/categorias/:slug(cil.*)", destination: cilindros, permanent: true },
       { source: "/productos/:slug(cil.*)", destination: cilindros, permanent: true },

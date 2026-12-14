@@ -27,6 +27,7 @@ export function TaHero({
   imageAlt,
   caption,
   objectPosition = "50% 60%",
+  titleClassName,
   top,
   children,
 }: {
@@ -42,6 +43,7 @@ export function TaHero({
   imageAlt: string;
   caption?: string;
   objectPosition?: string;
+  titleClassName?: string;
   top?: ReactNode;
   children?: ReactNode;
 }) {
@@ -50,7 +52,7 @@ export function TaHero({
       <div className="ta-hero-copy">
         {top}
         <p className="ta-eyebrow">{kicker}</p>
-        <h1 id={id}>{title}</h1>
+        <h1 id={id} className={titleClassName}>{title}</h1>
         <p className="ta-lead">{lead}</p>
         <div className="ta-ctas" data-fab-hide="">
           <a href={whatsappHref} target="_blank" rel="noopener" className="ta-btn-red">

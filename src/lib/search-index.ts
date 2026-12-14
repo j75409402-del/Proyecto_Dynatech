@@ -34,7 +34,6 @@ export function buildSearchIndex(locale: "es" | "en" = "es"): SearchEntry[] {
     hint: "",
   }));
   return [
-    { title: "Catálogo", href: "/catalogo", group: "Líneas", hint: "Todas las categorías" },
     { title: "Breakers", href: "/breakers", group: "Control eléctrico", hint: "Riel DIN, caja moldeada y panel" },
     { title: "Aplicaciones", href: "/aplicaciones", group: "Empresa", hint: "Dónde se usan" },
     ...lines,
@@ -76,7 +75,6 @@ function buildEnglishIndex(): SearchEntry[] {
     { title: "Seals and components", href: "/en/seals-and-components", group: "Services", hint: "Seal kits and rods" },
   ];
   return [
-    { title: "Catalog", href: "/en/catalog", group: "Lines", hint: "All categories" },
     { title: "Circuit breakers", href: "/en/circuit-breakers", group: "Electrical control", hint: "DIN rail, molded case and panel" },
     { title: "Applications", href: "/en/applications", group: "Company", hint: "Where they are used" },
     ...lineEntries,

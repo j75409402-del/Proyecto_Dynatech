@@ -16,7 +16,6 @@ export const ROUTE_PAIRS = [
   ["/nosotros", "/en/about"],
   ["/sellos-y-componentes", "/en/seals-and-components"],
   ["/valvulas-neumaticas", "/en/pneumatic-valves"],
-  ["/catalogo", "/en/catalog"],
   ["/aplicaciones", "/en/applications"],
   ["/breakers", "/en/circuit-breakers"],
   ["/privacidad", "/en/privacy"],

@@ -11,13 +11,13 @@ import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { CylinderRelated } from "@/components/industrial/CylinderRelated";
 import { TaHead, TaHero, TaLink, TaProductCard, TaSteps } from "@/components/taller/TallerA";
-import { CONTACT, SITE } from "@/lib/constants";
+import { CONTACT, LINEA_CILINDROS, SITE } from "@/lib/constants";
 import { ENTREGA_LINEA, ENVIO_FAQ, ENVIO_PAIS } from "@/lib/entrega";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 
-const title = "Cilindro neumático y botellas. Cotiza por WhatsApp";
+const title = LINEA_CILINDROS;
 const description =
-  "Fabricamos, reparamos y reconstruimos cilindros y botellas neumáticas en Santo Domingo. Cotiza por WhatsApp con plano, muestra o las medidas.";
+  "Fabricación y reparación de cilindros neumáticos en Santo Domingo. Los hidráulicos se reparan y fabrican en el mismo taller, como complemento. Plano, muestra o medidas. Cotiza por WhatsApp.";
 
 export const metadata: Metadata = {
   ...commercialMetadata(title, description, "/cilindros-neumaticos"),
@@ -84,12 +84,12 @@ const FAQS: Faq[] = [
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Cilindros neumáticos a la medida",
-  serviceType: "Fabricación y reparación de cilindros neumáticos",
+  name: LINEA_CILINDROS,
+  serviceType: LINEA_CILINDROS,
   provider: { "@id": `${SITE.url}/#business` },
   areaServed: AREA_SERVED_RD,
   url: `${SITE.url}/cilindros-neumaticos`,
-  description: "Fabricación de cilindros neumáticos a la medida (doble y simple efecto, compactos, ISO y especiales, métricos y en pulgadas) y reparación bajo cotización.",
+  description,
 };
 
 /**
@@ -104,14 +104,15 @@ export default function CilindrosNeumaticosPage() {
     <div className="taller-a">
       <ServiceAvailabilityNotice service={"pneumatic-cylinders"} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
-      <div className="ta-crumb"><div className="container-max"><Breadcrumbs items={[{ label: "Cilindros neumáticos" }]} /></div></div>
+      <div className="ta-crumb"><div className="container-max"><Breadcrumbs items={[{ label: title }]} /></div></div>
 
       <div id="cilindro-producto">
         <TaHero
           id="cilindros-hero-title"
           kicker="Fabricación · Reparación · Reconstrucción"
-          title={<>Cilindros neumáticos <span>a la medida.</span></>}
-          lead="Bajo plano, muestra o medidas. En milímetros o pulgadas."
+          title={title}
+          titleClassName="is-line"
+          lead={<>Fabricamos, reparamos y reconstruimos cilindros neumáticos bajo plano, muestra o medidas, en milímetros o pulgadas. Los <Link href="/cilindros-hidraulicos">cilindros hidráulicos</Link> se reparan y fabrican en el mismo taller, como complemento.</>}
           whatsappHref={fabricar}
           correoItem="Cilindro neumático"
           notes={["Aunque el original ya no se consiga", ENVIO_PAIS]}
@@ -166,7 +167,7 @@ export default function CilindrosNeumaticosPage() {
             </ol>
             <div className="ta-ctas" data-fab-hide="">
               <a href={whatsappService("neumatico-reparar")} target="_blank" rel="noopener" className="ta-btn-red"><WhatsAppIcon className="h-[18px] w-[18px]" />Cotizar por WhatsApp<span className="sr-only">: reparación de cilindro neumático</span></a>
-              <TaLink href="/servicios">Ver reparación de cilindros</TaLink>
+              <TaLink href="/servicios">Ver reparación y reconstrucción</TaLink>
             </div>
           </div>
         </div>

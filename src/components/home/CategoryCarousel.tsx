@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { LINEA_CILINDROS } from "@/lib/constants";
 import { ENVIO_PAIS } from "@/lib/entrega";
 import { ENVIO_PAIS_EN, QUOTE_WHATSAPP_EN } from "@/lib/i18n/copy";
 import { whatsappGeneral } from "@/lib/whatsapp";
@@ -19,12 +20,21 @@ import { whatsappGeneral } from "@/lib/whatsapp";
  */
 const SLIDES = [
   {
-    href: "/neumatica",
-    title: "Neumática",
-    text: "Válvulas, unidades FRL, mangueras y fittings.",
-    cta: "Ver neumática",
-    image: "/banners/neumatica-mangueras-fittings.webp",
-    alt: "Mangueras neumáticas, fittings, válvulas y unidad FRL sobre un banco de metal",
+    href: "/cilindros-neumaticos",
+    title: LINEA_CILINDROS,
+    text: "Fabricación, reparación y reconstrucción.",
+    cta: "Ver cilindros",
+    image: "/banners/cilindros-taller-wide.webp",
+    alt: "Cilindro neumático con sus componentes sobre el banco",
+    position: "50% 42%",
+  },
+  {
+    href: "/sensores",
+    title: "Sensores",
+    text: "Inductivos, capacitivos, fotoeléctricos y de presión.",
+    cta: "Ver sensores",
+    image: "/banners/sensores-capacitivo-banner.webp",
+    alt: "Sensor capacitivo de cara plástica, sensor fotoeléctrico e inductivo, sin marcas",
     position: "50% 55%",
   },
   {
@@ -37,12 +47,21 @@ const SLIDES = [
     position: "50% 55%",
   },
   {
-    href: "/sensores",
-    title: "Sensores",
-    text: "Inductivos, capacitivos, fotoeléctricos y de presión.",
-    cta: "Ver sensores",
-    image: "/banners/sensores-capacitivo-banner.webp",
-    alt: "Sensor capacitivo de cara plástica, sensor fotoeléctrico e inductivo, sin marcas",
+    href: "/resistencias-electricas",
+    title: "Resistencias eléctricas",
+    text: "Cartucho, termocuplas y RTD.",
+    cta: "Ver resistencias",
+    image: "/banners/resistencias-electricas-industriales.webp",
+    alt: "Resistencias de cartucho, termocupla y resistencia con brida sobre un banco",
+    position: "50% 55%",
+  },
+  {
+    href: "/neumatica",
+    title: "Neumática",
+    text: "Válvulas, unidades FRL, mangueras y fittings.",
+    cta: "Ver neumática",
+    image: "/banners/neumatica-mangueras-fittings.webp",
+    alt: "Mangueras neumáticas, fittings, válvulas y unidad FRL sobre un banco de metal",
     position: "50% 55%",
   },
   {
@@ -53,24 +72,6 @@ const SLIDES = [
     image: "/banners/instrumentacion-manometros.webp",
     alt: "Manómetro seco, manómetro con glicerina y termómetro, con las carátulas completas y sin marcas",
     position: "50% 50%",
-  },
-  {
-    href: "/resistencias-electricas",
-    title: "Resistencias eléctricas",
-    text: "Cartucho, termocuplas y RTD.",
-    cta: "Ver resistencias",
-    image: "/banners/resistencias-electricas-industriales.webp",
-    alt: "Resistencias de cartucho, termocupla y resistencia con brida sobre un banco",
-    position: "50% 55%",
-  },
-  {
-    href: "/cilindros-neumaticos",
-    title: "Cilindros neumáticos",
-    text: "Fabricación, reparación y reconstrucción.",
-    cta: "Ver cilindros",
-    image: "/banners/cilindros-taller-wide.webp",
-    alt: "Cilindro neumático con sus componentes sobre el banco",
-    position: "50% 42%",
   },
 ] as const;
 
@@ -210,7 +211,7 @@ export function CategoryCarousel({ locale = "es" }: { locale?: "es" | "en" }) {
             {(slide.href === "/cilindros-neumaticos" || slide.href === "/en/pneumatic-cylinders") && <span>{english ? "Pneumatic cylinders" : "Cilindros neumáticos"}</span>}
           </h1>
           <div className="home-banner-live" aria-live="polite" aria-atomic="true">
-            <p className="home-banner-title">{slide.title}</p>
+            <Link href={slide.href} className="home-banner-title">{slide.title}</Link>
             <p className="home-banner-text">{slide.text}</p>
           </div>
           <div className="home-banner-actions" data-fab-hide="">

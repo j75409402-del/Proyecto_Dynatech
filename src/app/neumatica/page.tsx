@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 const DESTACADOS = [
   { href: "/cilindros-neumaticos", title: "Cilindros neumáticos a la medida", desc: "Doble y simple efecto, compactos e ISO, en mm o pulgadas." },
   { href: "/valvulas-neumaticas", title: "Válvulas neumáticas", desc: "Direccionales y solenoides: 2/2, 3/2, 5/2 y 5/3." },
-  { href: "/servicios", title: "Reparación de cilindros", desc: "Reparación y reconstrucción." },
+  { href: "/servicios", title: "Reparación y reconstrucción", desc: "Cambio de sellos, vástagos y componentes." },
   { href: "/sellos-y-componentes", title: "Kits de sellos y vástagos", desc: "Repuestos para mantener tus cilindros." },
 ];
 

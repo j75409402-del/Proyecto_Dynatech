@@ -1,25 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
 import { headers } from "next/headers";
-import { CONTACT, MAPS_URL, NAV, SITE, SOCIAL, emailHref } from "@/lib/constants";
+import { CONTACT, MAPS_URL, SITE, SOCIAL, emailHref } from "@/lib/constants";
 import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
 import { ENVIO_PAIS } from "@/lib/entrega";
 import { ENVIO_PAIS_EN, HOURS_EN, QUOTE_WHATSAPP_EN } from "@/lib/i18n/copy";
-import { solucionesEn } from "@/lib/i18n/lines-en";
-import { toEnglish } from "@/lib/i18n/paths";
-import { SUPPLY_LINE_LINKS, TALLER_LINE_LINKS } from "@/lib/line-links";
+import { PRIMARY_LINES_EN, SECONDARY_NAV_EN } from "@/lib/i18n/nav-en";
+import { PRIMARY_LINES, SECONDARY_NAV, SUPPLY_LINE_LINKS } from "@/lib/line-links";
 import { Reveal } from "@/components/motion/Reveal";
 import { whatsappCylinderService } from "@/lib/whatsapp";
 import { hoursLines } from "@/components/page/TrustStrip";
 
-const solutionLinks = [{ label: "Catálogo completo", href: "/catalogo" }, ...SUPPLY_LINE_LINKS];
+const solutionLinks = [...PRIMARY_LINES, ...SUPPLY_LINE_LINKS];
 
-/** Taller y componentes. Las líneas usan el mismo texto que la portada. */
-const serviceLinks = [
-  { label: "Reparación de cilindros neumáticos", href: "/servicios" },
-  ...TALLER_LINE_LINKS,
-  ...NAV.especialidades,
-];
+/** Taller y componentes, después de las cuatro líneas. Sin la frase corta que Google usaba de sitelink. */
+const serviceLinks = SECONDARY_NAV.filter((link) => link.href !== "/nosotros" && link.href !== "/contacto" && link.href !== "/neumatica" && link.href !== "/instrumentacion");
 
 const companyLinks = [
   { label: "Nosotros",               href: "/nosotros" },
@@ -38,17 +33,10 @@ export async function Footer() {
   const english = requestHeaders.get("x-locale") === "en";
   const locale = english ? "en" as const : "es" as const;
   const products = english
-    ? [{ label: "Full catalog", href: "/en/catalog" }, ...solucionesEn().map((s) => ({ label: s.title, href: toEnglish(`/${s.slug}`) }))]
+    ? [...PRIMARY_LINES_EN, { label: "Pneumatics", href: "/en/pneumatics" }, { label: "Instrumentation", href: "/en/instrumentation" }]
     : solutionLinks;
   const services = english
-    ? [
-        { label: "Pneumatic cylinder repair", href: "/en/services" },
-        { label: "Custom pneumatic cylinders", href: "/en/pneumatic-cylinders" },
-        { label: "Hydraulic cylinder repair", href: "/en/hydraulic-cylinders" },
-        { label: "Industrial machine shop", href: "/en/industrial-machine-shop" },
-        { label: "Pneumatic valves", href: "/en/pneumatic-valves" },
-        { label: "Seals and components", href: "/en/seals-and-components" },
-      ]
+    ? SECONDARY_NAV_EN.filter((link) => !["/en/about", "/en/contact", "/en/pneumatics", "/en/instrumentation"].includes(link.href))
     : serviceLinks;
   const company = english
     ? [

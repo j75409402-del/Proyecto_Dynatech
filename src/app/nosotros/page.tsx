@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 };
 
 const TALLER = [
-  { href: "/servicios", label: "Reparación de cilindros neumáticos" },
-  { href: "/cilindros-neumaticos", label: "Cilindros neumáticos a la medida" },
+  { href: "/cilindros-neumaticos", label: "Fabricación y reparación de cilindros neumáticos e hidráulicos" },
+  { href: "/servicios", label: "Reparación y reconstrucción" },
   { href: "/sellos-y-componentes", label: "Sellos y componentes" },
   { href: "/cilindros-hidraulicos", label: "Cilindros hidráulicos" },
-  { href: "/mecanizado", label: "Mecanizado" },
+  { href: "/mecanizado", label: "Taller industrial" },
 ];
 
 const PROCESO = [

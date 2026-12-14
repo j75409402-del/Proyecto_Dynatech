@@ -6,6 +6,7 @@ import { CategoryCarousel } from "@/components/home/CategoryCarousel";
 import { ENTREGA_LINEA_EN, ENVIO_FAQ_EN, ENVIO_PAIS_EN, HOURS_EN } from "@/lib/i18n/copy";
 import { englishMetadata } from "@/lib/seo";
 import { CONTACT } from "@/lib/constants";
+import { PRIMARY_LINES_EN } from "@/lib/i18n/nav-en";
 import { toEnglish } from "@/lib/i18n/paths";
 import { solucionesEn } from "@/lib/i18n/lines-en";
 import { whatsappCylinderService, whatsappGeneral, whatsappService } from "@/lib/whatsapp";
@@ -25,7 +26,7 @@ const FAQS: Faq[] = [
   { q: "No reference?", a: "Yes. A photo of the part and of its nameplate." },
   { q: "How do I get a quote?", a: "On WhatsApp, with the message ready." },
   { q: "Cylinders?", a: "Pneumatic and hydraulic. We supply standard ones, and we fabricate and repair custom ones." },
-  { q: "Machine shop?", a: "Lathe and milling machine. Drawing or sample." },
+  { q: "Machine shop?", a: "Industrial machine shop: lathe and milling machine. Drawing or sample." },
   { q: "Free zones?", a: "Yes. Private companies and free zones in the country." },
   { q: "What do you supply?", a: "Pneumatic cylinders, valves, FRL units, fittings and hose; electrical control, sensors, instrumentation and heating elements. We also fabricate and repair cylinders, and machine parts on a lathe and a milling machine." },
   { q: "How long does delivery take?", a: ENTREGA_LINEA_EN },
@@ -42,11 +43,11 @@ const TALLER = [
 ] as const;
 
 const LINEAS = [
-  { href: "/en/pneumatics", title: "Pneumatics", text: "Valves, FRL units, fittings and hose.", image: "/products/linea-valvulas-recorte.webp", alt: "Reference image: pneumatic valves" },
-  { href: "/en/electrical-control", title: "Electrical control", text: "Contactors, relays and protection.", image: "/products/linea-contactor-recorte.webp", alt: "Reference image: contactor" },
   { href: "/en/sensors", title: "Sensors", text: "Inductive, photoelectric and pressure.", image: "/products/linea-sensores-recorte.webp", alt: "Reference image: inductive sensors" },
-  { href: "/en/instrumentation", title: "Instrumentation", text: "Pressure and temperature.", image: "/products/linea-instrumentacion-recorte.webp", alt: "Reference image: pressure gauge and temperature probe" },
+  { href: "/en/electrical-control", title: "Electrical control", text: "Contactors, relays and protection.", image: "/products/linea-contactor-recorte.webp", alt: "Reference image: contactor" },
   { href: "/en/electric-heating-elements", title: "Electric heating elements", text: "Cartridge heaters, thermocouples and RTDs.", image: "/products/linea-resistencias-recorte.webp", alt: "Reference image: cartridge heaters" },
+  { href: "/en/pneumatics", title: "Pneumatics", text: "Valves, FRL units, fittings and hose.", image: "/products/linea-valvulas-recorte.webp", alt: "Reference image: pneumatic valves" },
+  { href: "/en/instrumentation", title: "Instrumentation", text: "Pressure and temperature.", image: "/products/linea-instrumentacion-recorte.webp", alt: "Reference image: pressure gauge and temperature probe" },
 ] as const;
 
 const PASOS = [
@@ -65,6 +66,15 @@ const LINE_LINKS = [
 export default function EnglishHomePage() {
   return (
     <div className="taller-a">
+      <nav className="home-lines" aria-label="Main lines">
+        <div className="container-max">
+          <ol>
+            {PRIMARY_LINES_EN.map((line) => (
+              <li key={line.href}><Link href={line.href}>{line.label}</Link></li>
+            ))}
+          </ol>
+        </div>
+      </nav>
       <CategoryCarousel locale="en" />
 
       <section className="ta-sec" aria-labelledby="taller-cilindros">
@@ -105,7 +115,7 @@ export default function EnglishHomePage() {
 
       <section className="ta-sec is-tint" aria-labelledby="suministro-industrial">
         <div className="container-max">
-          <TaHead kicker="Industrial supply" id="suministro-industrial" title="What your plant needs" aside={<TaLink href="/en/catalog">View all products</TaLink>} />
+          <TaHead kicker="Industrial supply" id="suministro-industrial" title="What your plant needs" />
           <ul className="ta-prod">
             {LINEAS.map((l) => <TaProductCard key={l.href} {...l} />)}
           </ul>

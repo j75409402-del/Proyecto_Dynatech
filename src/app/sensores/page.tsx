@@ -25,9 +25,8 @@ const HERO = "/sensores/sensores-inductivos.webp";
 const HERO_ALT = "Sensores inductivos de proximidad industriales en varios tamaños";
 
 const solucion = getSolucion("sensores");
-const title = "Sensores industriales en Santo Domingo · Cotiza";
-const description =
-  "Sensores para mantenimiento y compras de planta en Santo Domingo: inductivos y fotoeléctricos para líneas de producción. Cotiza por WhatsApp.";
+const title = solucion.title;
+const description = solucion.metaDescription;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -42,7 +41,7 @@ export default function SensoresPage() {
     <SolucionPage
       solucion={solucion}
       heroImage={{ src: HERO, alt: HERO_ALT, fit: "cover" }}
-      headline="¿Buscas un proveedor de sensores industriales en República Dominicana?"
+      headline={title}
       lead={<p>Inductivos, fotoeléctricos, capacitivos y más, bajo cotización.</p>}
       destacado={
         <>

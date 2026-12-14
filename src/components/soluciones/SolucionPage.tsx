@@ -107,7 +107,7 @@ export function SolucionPage({ solucion: source, destacado, headline, lead, faqI
         title={headline ?? s.title}
         lead={lead ?? <p>{s.description}</p>}
         quoteHref={neumatica ? lineQuote : quoteHref(s.name, s.name, lang)}
-        secondary={{ href: "#catalogo", label: en ? "View catalog" : "Ver catálogo" }}
+        secondary={{ href: "#catalogo", label: en ? "View families" : "Ver familias" }}
         note={en ? "Part number, photo or drawing." : "Código, foto o plano."}
         image={heroImage ?? { src: s.image, alt: s.imageAlt }}
         trust="lineas"
@@ -118,9 +118,9 @@ export function SolucionPage({ solucion: source, destacado, headline, lead, faqI
 
       <Band tone="light" id="catalogo" labelledBy="catalogo-titulo">
         <SectionHead
-          kicker={en ? "Line catalog" : "Catálogo de la línea"}
+          kicker={en ? "Line families" : "Familias de la línea"}
           id="catalogo-titulo"
-          title={en ? "Catalog" : "Catálogo"}
+          title={en ? "Families" : "Familias"}
         />
         {s.soloSuministro && (
           <p className="scope-note mb-6"><Info className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{en ? `On this line, ${SOLO_SUMINISTRO_EN}` : `En esta línea ${SOLO_SUMINISTRO}`}</span></p>

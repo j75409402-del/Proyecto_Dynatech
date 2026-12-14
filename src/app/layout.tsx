@@ -7,6 +7,8 @@ import Script from "next/script";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SITE, CONTACT, ANALYTICS, CANONICAL_ORIGIN, PUBLIC_LOCATION } from "@/lib/constants";
+import { PRIMARY_LINES_EN } from "@/lib/i18n/nav-en";
+import { PRIMARY_LINES } from "@/lib/line-links";
 import { CommercialTracking } from "@/components/CommercialTracking";
 import { CookielessAnalytics } from "@/components/CookielessAnalytics";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
@@ -92,6 +94,7 @@ const organizationJsonLd = {
     },
   ],
   knowsAbout: [
+    "Fabricación y reparación de cilindros neumáticos e hidráulicos",
     "Cilindros neumáticos",
     "Fabricación de cilindros neumáticos",
     "Reparación de cilindros neumáticos",
@@ -109,6 +112,22 @@ const organizationJsonLd = {
   ],
   areaServed: AREA_SERVED_RD,
 };
+
+/** Copia legible de la barra principal. Google no promete sitelinks a partir de este marcado. */
+function siteNavJsonLd(english: boolean) {
+  const lines = english ? PRIMARY_LINES_EN : PRIMARY_LINES;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: english ? "Main lines" : "Líneas principales",
+    itemListElement: lines.map((line, index) => ({
+      "@type": "SiteNavigationElement",
+      position: index + 1,
+      name: line.label,
+      url: `${CANONICAL_ORIGIN}${line.href}`,
+    })),
+  };
+}
 
 const display = Barlow({
   subsets: ["latin"],
@@ -207,6 +226,10 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(english ? organizationJsonLdEn : organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavJsonLd(english)) }}
         />
         <Script id="ga4-bootstrap" strategy="beforeInteractive">{gaBootstrap}</Script>
         <Script id="ga4-loader" src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
