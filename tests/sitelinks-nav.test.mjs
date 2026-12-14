@@ -30,9 +30,18 @@ assertOrder(primary, [
   'href: "/sensores", label: "Sensores"',
   'label: "Control eléctrico"',
   'label: "Resistencias eléctricas"',
+  'href: "/mecanizado", label: "Mecanizado de piezas"',
 ]);
 assert.equal(primary.includes("instrumentacion"), false);
+assert.equal(primary.includes("/valvulas-neumaticas"), false);
+assert.equal(primary.includes("/sellos-y-componentes"), false);
 assert.equal(primary.includes('label: "Sensores"'), true);
+
+const secondary = links.slice(links.indexOf("export const SECONDARY_NAV = ["), links.indexOf("export const TALLER_LINE_LINKS"));
+assert.equal(secondary.includes("/valvulas-neumaticas"), false);
+assert.equal(secondary.includes("/sellos-y-componentes"), false);
+assert.equal(secondary.includes("/mecanizado"), false);
+assert.equal(secondary.includes("Taller industrial"), false);
 
 const primaryEn = english.slice(english.indexOf("export const PRIMARY_LINES_EN = ["), english.indexOf("] as const;"));
 assertOrder(primaryEn, [
@@ -41,8 +50,16 @@ assertOrder(primaryEn, [
   'href: "/en/sensors", label: "Sensors"',
   'label: "Electrical control"',
   'label: "Electric heating elements"',
+  'href: "/en/industrial-machine-shop", label: "Parts machining"',
 ]);
 assert.equal(primaryEn.includes("instrumentation"), false);
+assert.equal(primaryEn.includes("/en/pneumatic-valves"), false);
+assert.equal(primaryEn.includes("/en/seals-and-components"), false);
+
+const secondaryEn = english.slice(english.indexOf("export const SECONDARY_NAV_EN = ["), english.indexOf("] as const;", english.indexOf("export const SECONDARY_NAV_EN")));
+assert.equal(secondaryEn.includes("/en/pneumatic-valves"), false);
+assert.equal(secondaryEn.includes("/en/seals-and-components"), false);
+assert.equal(secondaryEn.includes("/en/industrial-machine-shop"), false);
 assert.ok(navbar.includes("PRIMARY_LINES"));
 assert.ok(home.includes("PRIMARY_LINES"));
 assert.equal(navbar.includes("Catálogo completo"), false);

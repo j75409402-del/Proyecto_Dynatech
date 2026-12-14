@@ -119,7 +119,11 @@ try {
   assert.equal(await mobileNav.getByRole('link', { name: 'Sensores', exact: true }).getAttribute('href'), '/sensores');
   assert.ok(await mobileNav.getByRole('link', { name: 'Control eléctrico', exact: true }).isVisible());
   assert.ok(await mobileNav.getByRole('link', { name: 'Resistencias eléctricas', exact: true }).isVisible());
-  assert.equal(await mobileNav.getByRole('link', { name: 'Mecanizado de piezas', exact: true }).count(), 0);
+  assert.ok(await mobileNav.getByRole('link', { name: 'Mecanizado de piezas', exact: true }).isVisible());
+  assert.equal(await mobileNav.getByRole('link', { name: 'Mecanizado de piezas', exact: true }).getAttribute('href'), '/mecanizado');
+  assert.equal(await mobileNav.getByRole('link', { name: 'Válvulas neumáticas', exact: true }).count(), 0);
+  assert.equal(await mobileNav.getByRole('link', { name: 'Sellos y componentes', exact: true }).count(), 0);
+  assert.equal(await mobileNav.getByRole('link', { name: 'Taller industrial', exact: true }).count(), 0);
   assert.equal(await mobileNav.getByRole('link', { name: 'Catálogo completo', exact: true }).count(), 0);
   assert.equal(await mobileNav.getByRole('link', { name: 'Cotizar por WhatsApp', exact: true }).count(), 0);
   assert.ok(await mobileNav.getByRole('link', { name: /Solo WhatsApp \(mensajes, no llamadas\)/ }).isVisible());

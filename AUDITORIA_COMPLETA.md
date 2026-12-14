@@ -1,3 +1,4 @@
+> 14-dic-2026 — Menú: Mecanizado de piezas en Líneas (`/mecanizado`). Válvulas y sellos salen del menú; las páginas siguen. Sin CNC. NO VERIFICADO en producción.
 > 14-dic-2026 — Barra: Neumática (`/neumatica`) y Pneumatics (`/en/pneumatics`) entran después de cilindros. Sensores no cambia. Instrumentación se queda fuera de la barra. NO VERIFICADO en producción.
 > 14-dic-2026 — Inglés alineado con los sitelinks: las mismas cuatro líneas en `/en`, interruptor ES|EN en la barra nueva, `/en/catalog` → 301 `/en`, H1 del taller en inglés «Industrial machine shop». El español queda como el merge de #31. NO VERIFICADO en producción.
 > 14-dic-2026 — Señales para sitelinks: cuatro líneas en la barra y en la portada (cilindros primero). `/catalogo` → 301 `/`. `/mecanizado` se queda como taller industrial. Sitemap sin `/catalogo` (18 URL). NO VERIFICADO en producción.
