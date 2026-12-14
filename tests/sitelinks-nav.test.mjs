@@ -1,4 +1,4 @@
-// Barra, portada y sitemap: las cuatro líneas, en ese orden. /catalogo redirige.
+// Barra y portada: cilindros, neumática, sensores, control, resistencias. /catalogo redirige.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
@@ -7,24 +7,42 @@ async function source(path) {
 }
 
 const links = await source("src/lib/line-links.ts");
+const english = await source("src/lib/i18n/nav-en.ts");
 const navbar = await source("src/components/layout/Navbar.tsx");
 const home = await source("src/app/page.tsx");
 const sitemap = await source("src/app/sitemap.ts");
 const redirects = await source("next.config.mjs");
 const mecanizado = await source("src/lib/servicios.ts");
 
-const order = [
+function assertOrder(sourceText, pieces) {
+  let cursor = 0;
+  for (const piece of pieces) {
+    const at = sourceText.indexOf(piece, cursor);
+    assert.ok(at > cursor, piece);
+    cursor = at;
+  }
+}
+
+const primary = links.slice(links.indexOf("export const PRIMARY_LINES = ["), links.indexOf("] as const;"));
+assertOrder(primary, [
   'href: "/cilindros-neumaticos"',
-  'label: "Sensores"',
+  'href: "/neumatica", label: "Neumática"',
+  'href: "/sensores", label: "Sensores"',
   'label: "Control eléctrico"',
   'label: "Resistencias eléctricas"',
-];
-let cursor = 0;
-for (const piece of order) {
-  const at = links.indexOf(piece, cursor);
-  assert.ok(at > cursor, piece);
-  cursor = at;
-}
+]);
+assert.equal(primary.includes("instrumentacion"), false);
+assert.equal(primary.includes('label: "Sensores"'), true);
+
+const primaryEn = english.slice(english.indexOf("export const PRIMARY_LINES_EN = ["), english.indexOf("] as const;"));
+assertOrder(primaryEn, [
+  'href: "/en/pneumatic-cylinders"',
+  'href: "/en/pneumatics", label: "Pneumatics"',
+  'href: "/en/sensors", label: "Sensors"',
+  'label: "Electrical control"',
+  'label: "Electric heating elements"',
+]);
+assert.equal(primaryEn.includes("instrumentation"), false);
 assert.ok(navbar.includes("PRIMARY_LINES"));
 assert.ok(home.includes("PRIMARY_LINES"));
 assert.equal(navbar.includes("Catálogo completo"), false);
@@ -35,4 +53,4 @@ assert.ok(redirects.includes('{ source: "/catalogo", destination: "/", statusCod
 assert.ok(mecanizado.includes('h1: "Taller industrial"'));
 assert.equal(mecanizado.includes('h1: "Mecanizado de piezas"'), false);
 
-console.log("OK: cuatro líneas en la barra y la portada; /catalogo redirige");
+console.log("OK: neumática en la barra, después de cilindros; /catalogo redirige");

@@ -3,20 +3,21 @@ import { SOLUCIONES } from "@/lib/soluciones";
 
 export { LINEA_CILINDROS };
 
-/** Orden de prioridad comercial: cilindros, sensores, control eléctrico, resistencias. */
+/** Orden de la barra: cilindros, neumática, sensores, control eléctrico, resistencias. */
 export const PRIMARY_LINES = [
   { href: "/cilindros-neumaticos", label: LINEA_CILINDROS },
+  { href: "/neumatica", label: "Neumática" },
   { href: "/sensores", label: "Sensores" },
   { href: "/control-electrico", label: "Control eléctrico" },
   { href: "/resistencias-electricas", label: "Resistencias eléctricas" },
 ] as const;
 
 /**
- * Siguen en el sitio, fuera de la barra principal, para no competir como sitelink.
+ * Siguen en el sitio, fuera de la barra principal.
  * El taller industrial es /mecanizado: no hay otra página de taller.
+ * Instrumentación tiene página (/instrumentacion) y se queda aquí, no en la barra.
  */
 export const SECONDARY_NAV = [
-  { href: "/neumatica", label: "Neumática" },
   { href: "/instrumentacion", label: "Instrumentación" },
   { href: "/cilindros-hidraulicos", label: "Cilindros hidráulicos" },
   { href: "/mecanizado", label: "Taller industrial" },
@@ -35,7 +36,7 @@ export const TALLER_LINE_LINKS = [
 
 const PRIMARY_HREFS = new Set<string>(PRIMARY_LINES.map((line) => line.href));
 
-/** Neumática e instrumentación: siguen publicadas, con el nombre corto. */
+/** Líneas con página que no están en la barra (hoy, instrumentación). */
 export const SUPPLY_LINE_LINKS = SOLUCIONES
   .filter((s) => !PRIMARY_HREFS.has(`/${s.slug}`))
   .map((s) => ({ href: `/${s.slug}`, label: s.name }));

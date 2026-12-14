@@ -113,7 +113,10 @@ try {
   await page.getByRole('button', { name: 'Abrir menú', exact: true }).click();
   const mobileNav = page.getByRole('navigation', { name: 'Menú móvil', exact: true });
   assert.ok(await mobileNav.getByRole('link', { name: 'Fabricación y reparación de cilindros neumáticos e hidráulicos', exact: true }).isVisible());
+  assert.ok(await mobileNav.getByRole('link', { name: 'Neumática', exact: true }).isVisible());
+  assert.equal(await mobileNav.getByRole('link', { name: 'Neumática', exact: true }).getAttribute('href'), '/neumatica');
   assert.ok(await mobileNav.getByRole('link', { name: 'Sensores', exact: true }).isVisible());
+  assert.equal(await mobileNav.getByRole('link', { name: 'Sensores', exact: true }).getAttribute('href'), '/sensores');
   assert.ok(await mobileNav.getByRole('link', { name: 'Control eléctrico', exact: true }).isVisible());
   assert.ok(await mobileNav.getByRole('link', { name: 'Resistencias eléctricas', exact: true }).isVisible());
   assert.equal(await mobileNav.getByRole('link', { name: 'Mecanizado de piezas', exact: true }).count(), 0);
