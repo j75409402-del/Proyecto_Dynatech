@@ -1,21 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CONTACT, MAPS_URL, NAV, SITE, SOCIAL, emailHref } from "@/lib/constants";
+import { CONTACT, MAPS_URL, SITE, SOCIAL, emailHref } from "@/lib/constants";
 import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
 import { ENVIO_PAIS } from "@/lib/entrega";
-import { SUPPLY_LINE_LINKS, TALLER_LINE_LINKS } from "@/lib/line-links";
+import { PRIMARY_LINES, SECONDARY_NAV, SUPPLY_LINE_LINKS } from "@/lib/line-links";
 import { Reveal } from "@/components/motion/Reveal";
 import { whatsappCylinderService } from "@/lib/whatsapp";
 import { hoursLines } from "@/components/page/TrustStrip";
 
-const solutionLinks = [{ label: "Catálogo completo", href: "/catalogo" }, ...SUPPLY_LINE_LINKS];
+const solutionLinks = [...PRIMARY_LINES, ...SUPPLY_LINE_LINKS];
 
-/** Taller y componentes. Las líneas usan el mismo texto que la portada. */
-const serviceLinks = [
-  { label: "Reparación de cilindros neumáticos", href: "/servicios" },
-  ...TALLER_LINE_LINKS,
-  ...NAV.especialidades,
-];
+/** Taller y componentes, después de las cuatro líneas. Sin la frase corta que Google usaba de sitelink. */
+const serviceLinks = SECONDARY_NAV.filter((link) => link.href !== "/nosotros" && link.href !== "/contacto" && link.href !== "/neumatica" && link.href !== "/instrumentacion");
 
 const companyLinks = [
   { label: "Nosotros",               href: "/nosotros" },

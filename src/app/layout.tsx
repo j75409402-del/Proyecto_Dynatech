@@ -6,6 +6,7 @@ import Script from "next/script";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SITE, CONTACT, ANALYTICS, CANONICAL_ORIGIN, PUBLIC_LOCATION } from "@/lib/constants";
+import { PRIMARY_LINES } from "@/lib/line-links";
 import { CommercialTracking } from "@/components/CommercialTracking";
 import { CookielessAnalytics } from "@/components/CookielessAnalytics";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
@@ -44,6 +45,7 @@ const organizationJsonLd = {
     },
   ],
   knowsAbout: [
+    "Fabricación y reparación de cilindros neumáticos e hidráulicos",
     "Cilindros neumáticos",
     "Fabricación de cilindros neumáticos",
     "Reparación de cilindros neumáticos",
@@ -60,6 +62,19 @@ const organizationJsonLd = {
     "Mecanizado en torno y fresadora",
   ],
   areaServed: AREA_SERVED_RD,
+};
+
+/** Copia legible de la barra principal. Google no promete sitelinks a partir de este marcado. */
+const siteNavJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Líneas principales",
+  itemListElement: PRIMARY_LINES.map((line, index) => ({
+    "@type": "SiteNavigationElement",
+    position: index + 1,
+    name: line.label,
+    url: `${CANONICAL_ORIGIN}${line.href}`,
+  })),
 };
 
 const display = Barlow({
@@ -157,6 +172,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavJsonLd) }}
         />
         <Script id="ga4-bootstrap" strategy="beforeInteractive">{gaBootstrap}</Script>
         <Script id="ga4-loader" src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />

@@ -18,7 +18,7 @@ import { whatsappLink } from "@/lib/whatsapp";
  * Se guarda en el mismo campo `subject` (contrato de /api/contacto sin cambios). Opcional.
  */
 const NECESIDADES = [
-  { group: "Fabricación, reparación y mecanizado", options: ["Reparación de cilindro neumático", "Fabricación de cilindro neumático", "Cilindro hidráulico", "Mecanizado de piezas"] },
+  { group: "Fabricación, reparación y taller", options: ["Reparación de cilindro neumático", "Fabricación de cilindro neumático", "Cilindro hidráulico", "Taller industrial"] },
   { group: "Suministro industrial", options: ["Neumática", "Control industrial", "Automatización (sensores)", "Instrumentación", "Resistencias y termocuplas"] },
   { group: "Otro", options: ["Otra consulta"] },
 ] as const;

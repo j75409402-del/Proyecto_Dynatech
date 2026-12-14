@@ -48,8 +48,8 @@ export function IndustrialServicePage({ service: s }: { service: Service }) {
   const related: RelatedItem[] = [
     ...SERVICIOS_ADICIONALES.filter((o) => o.slug !== s.slug).map((o) => o.slug === "cilindros-hidraulicos"
       ? { href: `/${o.slug}`, title: o.name, desc: "Fabricación y reparación de cilindros hidráulicos.", image: "/products/cilindro-hidraulico.webp", imageAlt: "Cilindro hidráulico de doble efecto", label: `Ver ${o.name.toLowerCase()}` }
-      : { href: `/${o.slug}`, title: o.name, desc: "Piezas bajo plano o muestra.", icon: Cog, label: `Ver ${o.name.toLowerCase()}` }),
-    { href: "/servicios", title: "Reparación de cilindros neumáticos", desc: "Cambio de sellos, vástagos y componentes.", image: "/cilindros/taller-reparando.jpg", imageAlt: "Cilindro neumático en el banco del taller, con sellos y vástago a un lado", label: "Ver reparación de cilindros" },
+      : { href: `/${o.slug}`, title: "Taller industrial", desc: "Torno y fresadora. Plano o muestra.", icon: Cog, label: "Ver taller industrial" }),
+    { href: "/servicios", title: "Reparación y reconstrucción", desc: "Cambio de sellos, vástagos y componentes.", image: "/cilindros/taller-reparando.jpg", imageAlt: "Cilindro neumático en el banco del taller, con sellos y vástago a un lado", label: "Ver reparación y reconstrucción" },
     { href: "/sellos-y-componentes", title: "Sellos y componentes", desc: "Kits de sellos, vástagos y componentes bajo medida.", image: "/products/kit-sello-cilindro-neumatico.jpg", label: "Ver sellos y componentes" },
   ];
   return (
@@ -57,8 +57,8 @@ export function IndustrialServicePage({ service: s }: { service: Service }) {
       <ServiceAvailabilityNotice service={hidraulico ? "hydraulic-cylinders" : "machining"} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
-        crumbs={[{ label: "Servicios", href: "/servicios" }, { label: s.name }]}
-        kicker={hidraulico ? "Taller · Hidráulica" : "Taller · Mecanizado"}
+        crumbs={[{ label: "Servicios", href: "/servicios" }, { label: s.h1 }]}
+        kicker={hidraulico ? "Taller · Hidráulica" : "Taller industrial"}
         title={s.h1}
         lead={<p>{s.intro}</p>}
         quoteHref={mainQuote}

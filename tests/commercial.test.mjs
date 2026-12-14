@@ -14,7 +14,7 @@ await mkdir('docs/seo-verificacion', { recursive: true });
 try {
   const sitemap = await (await page.request.get(`${base}/sitemap.xml`)).text();
   const routes = [...sitemap.matchAll(/<loc>https:\/\/www\.dynatech\.com\.do([^<]*)<\/loc>/g)].map(m => m[1] || '/');
-  assert.equal(routes.length, 19); // sin /garantias ni /devoluciones (noindex); sin /gabinetes-electricos (301)
+  assert.equal(routes.length, 18); // sin /garantias ni /devoluciones (noindex); sin /gabinetes-electricos ni /catalogo (301)
   assert.equal(sitemap.toLowerCase().includes('gabinete'), false);
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -112,8 +112,12 @@ try {
   await page.goto(base + '/');
   await page.getByRole('button', { name: 'Abrir menú', exact: true }).click();
   const mobileNav = page.getByRole('navigation', { name: 'Menú móvil', exact: true });
-  assert.ok(await mobileNav.getByRole('link', { name: 'Reparación de cilindros', exact: true }).isVisible());
-  assert.ok(await mobileNav.getByRole('link', { name: 'Mecanizado de piezas', exact: true }).isVisible());
+  assert.ok(await mobileNav.getByRole('link', { name: 'Fabricación y reparación de cilindros neumáticos e hidráulicos', exact: true }).isVisible());
+  assert.ok(await mobileNav.getByRole('link', { name: 'Sensores', exact: true }).isVisible());
+  assert.ok(await mobileNav.getByRole('link', { name: 'Control eléctrico', exact: true }).isVisible());
+  assert.ok(await mobileNav.getByRole('link', { name: 'Resistencias eléctricas', exact: true }).isVisible());
+  assert.equal(await mobileNav.getByRole('link', { name: 'Mecanizado de piezas', exact: true }).count(), 0);
+  assert.equal(await mobileNav.getByRole('link', { name: 'Catálogo completo', exact: true }).count(), 0);
   assert.equal(await mobileNav.getByRole('link', { name: 'Cotizar por WhatsApp', exact: true }).count(), 0);
   assert.ok(await mobileNav.getByRole('link', { name: /Solo WhatsApp \(mensajes, no llamadas\)/ }).isVisible());
   assert.ok(await mobileNav.getByRole('link', { name: /Llamadas:/ }).isVisible());

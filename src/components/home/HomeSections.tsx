@@ -68,7 +68,7 @@ export function MecanizadoBand() {
     <PhotoBand
       id="mecanizado-band-title"
       kicker="Taller"
-      title="Mecanizado de piezas"
+      title="Taller industrial"
       text="Torno y fresadora. Plano o muestra."
       href="/mecanizado"
       quote={whatsappService("mecanizado")}
@@ -80,8 +80,8 @@ export function MecanizadoBand() {
 
 export function ServiciosHome() {
   const items = [
-    { title: "Reparación de cilindros", text: "Fugas, desgaste o golpes.", href: "/servicios", quote: whatsappService("neumatico-reparar") },
-    { title: "Mecanizado de piezas", text: "Torno y fresadora.", href: "/mecanizado", quote: whatsappService("mecanizado") },
+    { title: "Reparación y reconstrucción", text: "Fugas, desgaste o golpes.", href: "/servicios", quote: whatsappService("neumatico-reparar") },
+    { title: "Taller industrial", text: "Torno y fresadora.", href: "/mecanizado", quote: whatsappService("mecanizado") },
   ] as const;
   return (
     <Band tone="white" labelledBy="servicios-home">
@@ -188,8 +188,8 @@ export function HomeHero() {
             <WhatsAppIcon className="h-5 w-5" />
             Cotizar por WhatsApp
           </a>
-          <Link href="/catalogo" className="hero-secondary">
-            Ver catálogo
+          <Link href="/cilindros-neumaticos" className="hero-secondary">
+            Fabricación y reparación de cilindros neumáticos e hidráulicos
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -296,7 +296,7 @@ const OFERTAS = [
     alt: "Cilindros neumáticos industriales",
   },
   {
-    title: "Mecanizado de piezas",
+    title: "Taller industrial",
     text: "Torno y fresadora.",
     href: "/mecanizado",
     quote: whatsappService("mecanizado"),
@@ -362,7 +362,7 @@ export function LineIndex() {
       <div className="line-foot">
         <p><Link href="/cilindros-hidraulicos">Cilindros hidráulicos</Link> · Reparación y fabricación.</p>
         <p>Control, automatización e instrumentación: {SOLO_SUMINISTRO}</p>
-        <Link href="/catalogo">Ver catálogo <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        <Link href="/sensores">Sensores <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </div>
       <ul className="audience" aria-label="A quién atendemos">
         {AUDIENCIA.map((a) => (

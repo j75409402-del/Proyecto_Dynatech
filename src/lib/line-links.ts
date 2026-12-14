@@ -1,15 +1,47 @@
+import { LINEA_CILINDROS } from "@/lib/constants";
 import { SOLUCIONES } from "@/lib/soluciones";
 
-/** Anclas descriptivas. Los textos salen de los títulos ya publicados en cada página. */
-export const TALLER_LINE_LINKS = [
-  { href: "/cilindros-neumaticos", label: "Cilindros neumáticos a la medida" },
-  { href: "/cilindros-hidraulicos", label: "Reparación de cilindros hidráulicos" },
-  { href: "/mecanizado", label: "Mecanizado en torno y fresadora" },
+export { LINEA_CILINDROS };
+
+/** Orden de prioridad comercial: cilindros, sensores, control eléctrico, resistencias. */
+export const PRIMARY_LINES = [
+  { href: "/cilindros-neumaticos", label: LINEA_CILINDROS },
+  { href: "/sensores", label: "Sensores" },
+  { href: "/control-electrico", label: "Control eléctrico" },
+  { href: "/resistencias-electricas", label: "Resistencias eléctricas" },
 ] as const;
 
-export const SUPPLY_LINE_LINKS = SOLUCIONES.map((s) => ({
-  href: `/${s.slug}`,
-  label: s.title,
-}));
+/**
+ * Siguen en el sitio, fuera de la barra principal, para no competir como sitelink.
+ * El taller industrial es /mecanizado: no hay otra página de taller.
+ */
+export const SECONDARY_NAV = [
+  { href: "/neumatica", label: "Neumática" },
+  { href: "/instrumentacion", label: "Instrumentación" },
+  { href: "/cilindros-hidraulicos", label: "Cilindros hidráulicos" },
+  { href: "/mecanizado", label: "Taller industrial" },
+  { href: "/servicios", label: "Reparación y reconstrucción" },
+  { href: "/valvulas-neumaticas", label: "Válvulas neumáticas" },
+  { href: "/sellos-y-componentes", label: "Sellos y componentes" },
+  { href: "/nosotros", label: "Nosotros" },
+  { href: "/contacto", label: "Contacto" },
+] as const;
 
-export const LINE_PAGE_LINKS = [...TALLER_LINE_LINKS, ...SUPPLY_LINE_LINKS];
+export const TALLER_LINE_LINKS = [
+  { href: "/cilindros-neumaticos", label: LINEA_CILINDROS },
+  { href: "/cilindros-hidraulicos", label: "Cilindros hidráulicos" },
+  { href: "/mecanizado", label: "Taller industrial" },
+] as const;
+
+const PRIMARY_HREFS = new Set<string>(PRIMARY_LINES.map((line) => line.href));
+
+/** Neumática e instrumentación: siguen publicadas, con el nombre corto. */
+export const SUPPLY_LINE_LINKS = SOLUCIONES
+  .filter((s) => !PRIMARY_HREFS.has(`/${s.slug}`))
+  .map((s) => ({ href: `/${s.slug}`, label: s.name }));
+
+export const LINE_PAGE_LINKS = [
+  ...PRIMARY_LINES,
+  ...TALLER_LINE_LINKS.filter((line) => !PRIMARY_HREFS.has(line.href)),
+  ...SUPPLY_LINE_LINKS,
+];

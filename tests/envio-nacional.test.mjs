@@ -15,8 +15,8 @@ async function source(path) {
 }
 
 const cilindros = await source("src/app/cilindros-neumaticos/page.tsx");
-assert.ok(cilindros.includes('const title = "Cilindro neumático y botellas. Cotiza por WhatsApp"'));
-assert.ok(cilindros.includes("Fabricamos, reparamos y reconstruimos cilindros y botellas neumáticas en Santo Domingo. Cotiza por WhatsApp con plano, muestra o las medidas."));
+assert.ok(cilindros.includes('const title = LINEA_CILINDROS'));
+assert.ok(cilindros.includes("Fabricación y reparación de cilindros neumáticos en Santo Domingo. Los hidráulicos se reparan y fabrican en el mismo taller, como complemento. Plano, muestra o medidas. Cotiza por WhatsApp."));
 assert.ok(cilindros.includes("notes={[\"Aunque el original ya no se consiga\", ENVIO_PAIS]}"));
 assert.ok(cilindros.includes("ENVIO_FAQ"));
 assert.ok(cilindros.includes("areaServed: AREA_SERVED_RD"));
