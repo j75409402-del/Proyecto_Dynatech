@@ -5,7 +5,7 @@ import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 import { CategoryCarousel } from "@/components/home/CategoryCarousel";
 import { ENTREGA_LINEA, ENVIO_FAQ, ENVIO_PAIS } from "@/lib/entrega";
 import { CONTACT } from "@/lib/constants";
-import { LINE_PAGE_LINKS } from "@/lib/line-links";
+import { LINE_PAGE_LINKS, PRIMARY_LINES } from "@/lib/line-links";
 import { whatsappCylinderService, whatsappGeneral, whatsappService } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { Reveal } from "@/components/motion/Reveal";
@@ -39,7 +39,7 @@ const FAQS: Faq[] = [
   { q: "¿Sin referencia?", a: "Sí. Foto de la pieza y de su placa." },
   { q: "¿Cómo cotizo?", a: "Por WhatsApp, con el mensaje listo." },
   { q: "¿Cilindros?", a: "Neumáticos e hidráulicos. Fabricamos y reparamos." },
-  { q: "¿Mecanizado?", a: "Torno y fresadora. Plano o muestra." },
+  { q: "¿Mecanizado?", a: "Taller industrial: torno y fresadora. Plano o muestra." },
   { q: "¿Zonas francas?", a: "Sí. Empresas privadas y zonas francas en el país." },
   { q: "¿Qué suministran?", a: "Cilindros neumáticos, válvulas, unidades FRL, conexiones y mangueras; control eléctrico, sensores, instrumentación y resistencias. También fabricamos y reparamos cilindros, y mecanizamos en torno y fresadora." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
@@ -57,11 +57,11 @@ const TALLER = [
 ] as const;
 
 const LINEAS = [
-  { href: "/neumatica", title: "Neumática", text: "Válvulas, FRL, conexiones y mangueras.", image: "/products/linea-valvulas-recorte.webp", alt: "Imagen de referencia: válvulas neumáticas" },
-  { href: "/control-electrico", title: "Control eléctrico", text: "Contactores, relés y protecciones.", image: "/products/linea-contactor-recorte.webp", alt: "Imagen de referencia: contactor" },
   { href: "/sensores", title: "Sensores", text: "Inductivos, fotoeléctricos y de presión.", image: "/products/linea-sensores-recorte.webp", alt: "Imagen de referencia: sensores inductivos" },
-  { href: "/instrumentacion", title: "Instrumentación", text: "Presión y temperatura.", image: "/products/linea-instrumentacion-recorte.webp", alt: "Imagen de referencia: manómetro y sonda de temperatura" },
+  { href: "/control-electrico", title: "Control eléctrico", text: "Contactores, relés y protecciones.", image: "/products/linea-contactor-recorte.webp", alt: "Imagen de referencia: contactor" },
   { href: "/resistencias-electricas", title: "Resistencias eléctricas", text: "Cartucho, termocuplas y RTD.", image: "/products/linea-resistencias-recorte.webp", alt: "Imagen de referencia: resistencias de cartucho" },
+  { href: "/neumatica", title: "Neumática", text: "Válvulas, FRL, conexiones y mangueras.", image: "/products/linea-valvulas-recorte.webp", alt: "Imagen de referencia: válvulas neumáticas" },
+  { href: "/instrumentacion", title: "Instrumentación", text: "Presión y temperatura.", image: "/products/linea-instrumentacion-recorte.webp", alt: "Imagen de referencia: manómetro y sonda de temperatura" },
 ] as const;
 
 const PASOS = [
@@ -73,11 +73,21 @@ const PASOS = [
 export default function HomePage() {
   return (
     <div className="taller-a">
+      <nav className="home-lines" aria-label="Líneas principales">
+        <div className="container-max">
+          <ol>
+            {PRIMARY_LINES.map((line) => (
+              <li key={line.href}><Link href={line.href}>{line.label}</Link></li>
+            ))}
+          </ol>
+        </div>
+      </nav>
       <CategoryCarousel />
 
       <section className="ta-sec" aria-labelledby="taller-cilindros">
         <div className="container-max">
-          <TaHead kicker="Taller" id="taller-cilindros" title="Cilindros neumáticos" aside={<p>Fabricación, reparación y reconstrucción. A la medida, bajo plano o muestra, en milímetros o pulgadas.</p>} />
+          <TaHead kicker="Taller" id="taller-cilindros" title="Cilindros neumáticos" aside={<p>Fabricación, reparación y reconstrucción. A la medida, bajo plano o muestra, en milímetros o pulgadas. Los hidráulicos van en el mismo taller, como complemento.</p>} />
+          <p className="home-sellos"><TaLink href="/cilindros-neumaticos">{PRIMARY_LINES[0].label}</TaLink></p>
           <ul className="ta-svc">
             {TALLER.map((c) => (
               <li key={c.href} className="ta-card">
@@ -113,7 +123,7 @@ export default function HomePage() {
 
       <section className="ta-sec is-tint" aria-labelledby="suministro-industrial">
         <div className="container-max">
-          <TaHead kicker="Suministro industrial" id="suministro-industrial" title="Lo que tu planta necesita" aside={<TaLink href="/catalogo">Ver todos los productos</TaLink>} />
+          <TaHead kicker="Suministro industrial" id="suministro-industrial" title="Lo que tu planta necesita" />
           <ul className="ta-prod">
             {LINEAS.map((l) => <TaProductCard key={l.href} {...l} />)}
           </ul>
@@ -139,14 +149,14 @@ export default function HomePage() {
             <span className="ta-cx-img"><Image src="/taller/torno-eje-fresadora.jpg" alt="Fabricación de un eje en el torno del taller de Dynatech; al fondo, la fresadora" fill sizes="(max-width: 767px) 100vw, 240px" className="object-cover" style={{ objectPosition: "50% 45%" }} /></span>
             <div className="ta-cx-body">
               <p className="ta-eyebrow">Complemento</p>
-              <h2>Mecanizado</h2>
+              <h2>Taller industrial</h2>
               <ul>
                 <li><b>Torno</b> · ejes, bujes, pasadores</li>
                 <li><b>Fresadora</b> · placas, soportes, bridas</li>
               </ul>
               <div className="ta-cx-links">
                 <a href={whatsappService("mecanizado")} target="_blank" rel="noopener" className="ta-link">Cotizar por WhatsApp<span className="sr-only">: mecanizado</span> <span aria-hidden="true">→</span></a>
-                <TaLink href="/mecanizado">Ver mecanizado</TaLink>
+                <TaLink href="/mecanizado">Ver taller industrial</TaLink>
               </div>
             </div>
           </Reveal>

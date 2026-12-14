@@ -8,10 +8,11 @@ import { SOLUCIONES } from "@/lib/soluciones";
  * - /garantias y /devoluciones: borrador legal corto, con noindex.
  * - /cotizacion, /cotizacion/correo y /correo: redirecciones.
  * - /gabinetes-electricos: 301 a /control-electrico (línea retirada; no indexar).
+ * - /catalogo: 301 a / (tablero de familias; el sitelink «Catálogo» no debe seguir).
  * - /admin: bloqueado en robots.ts.
- * /catalogo se queda: tablero de familias con descripción y cotización.
+ * /mecanizado sigue: es la página de taller industrial (torno y fresadora). No hay otra URL de taller.
  */
-const UPDATED = new Date("2026-11-04");
+const UPDATED = new Date("2026-12-14");
 
 function entry(
   path: string,
@@ -31,14 +32,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", 1),
     entry("/cilindros-neumaticos", 1),
-    ...SERVICIOS_ADICIONALES.map((s) => entry(`/${s.slug}`, 0.8)),
-    ...SOLUCIONES.map((s) => entry(`/${s.slug}`, 0.7)),
+    entry("/sensores", 0.9),
+    entry("/control-electrico", 0.9),
+    entry("/resistencias-electricas", 0.9),
+    ...SERVICIOS_ADICIONALES.map((s) => entry(`/${s.slug}`, 0.6)),
+    ...SOLUCIONES.filter((s) => !["sensores", "control-electrico", "resistencias-electricas"].includes(s.slug)).map((s) => entry(`/${s.slug}`, 0.7)),
     entry("/breakers", 0.8),
     entry("/valvulas-neumaticas", 0.8),
-    entry("/servicios", 0.9),
-    entry("/sellos-y-componentes", 0.9),
-    entry("/catalogo", 0.8),
-    entry("/aplicaciones", 0.6),
+    entry("/servicios", 0.6),
+    entry("/sellos-y-componentes", 0.7),
+    entry("/aplicaciones", 0.5),
     entry("/nosotros", 0.5, "yearly"),
     entry("/contacto", 0.5, "yearly"),
     entry("/privacidad", 0.2, "yearly"),

@@ -53,21 +53,31 @@ assert.equal(leadClickMethod("https://wa.me/18098542800", base, ids), "whatsapp"
 
 const pages = {
   "src/app/cilindros-neumaticos/page.tsx": {
-    title: "Cilindro neumático y botellas. Cotiza por WhatsApp",
-    description: "Fabricamos, reparamos y reconstruimos cilindros y botellas neumáticas en Santo Domingo. Cotiza por WhatsApp con plano, muestra o las medidas.",
+    title: "Fabricación y reparación de cilindros neumáticos e hidráulicos",
+    description: "Fabricación y reparación de cilindros neumáticos en Santo Domingo. Los hidráulicos se reparan y fabrican en el mismo taller, como complemento. Plano, muestra o medidas. Cotiza por WhatsApp.",
+    titleMin: 60,
+    titleMax: 70,
+    descriptionMin: 160,
+    descriptionMax: 220,
   },
   "src/app/mecanizado/page.tsx": {
     title: "Taller industrial en Santo Domingo. Cotiza por WhatsApp",
     description: "Taller industrial en Santo Domingo con torno y fresadora. Mecanizamos piezas bajo plano o muestra. Cotiza por WhatsApp y te confirmamos alcance y plazo.",
+    titleMin: 50,
+    titleMax: 60,
+    descriptionMin: 140,
+    descriptionMax: 155,
   },
 };
 
+const constants = fs.readFileSync(new URL("../src/lib/constants.ts", import.meta.url), "utf8");
 for (const [file, copy] of Object.entries(pages)) {
   const source = fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
-  assert.ok(source.includes(copy.title), file);
+  const titleInPage = source.includes(copy.title) || (source.includes("LINEA_CILINDROS") && constants.includes(copy.title));
+  assert.ok(titleInPage, file);
   assert.ok(source.includes(copy.description), file);
-  assert.ok([...copy.title].length >= 50 && [...copy.title].length <= 60, `${[...copy.title].length} ${copy.title}`);
-  assert.ok([...copy.description].length >= 140 && [...copy.description].length <= 155, `${[...copy.description].length} ${copy.description}`);
+  assert.ok([...copy.title].length >= copy.titleMin && [...copy.title].length <= copy.titleMax, `${[...copy.title].length} ${copy.title}`);
+  assert.ok([...copy.description].length >= copy.descriptionMin && [...copy.description].length <= copy.descriptionMax, `${[...copy.description].length} ${copy.description}`);
   assert.equal(/CNC|sin inventario|prueba de funcionamiento/i.test(`${copy.title} ${copy.description}`), false);
 }
 

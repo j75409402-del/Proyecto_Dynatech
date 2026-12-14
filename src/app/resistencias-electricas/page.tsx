@@ -5,9 +5,8 @@ import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
 import { getSolucion } from "@/lib/soluciones";
 
 const solucion = getSolucion("resistencias-electricas");
-const title = "Proveedor de resistencias eléctricas en República Dominicana · Dynatech";
-const description =
-  "Suplidor industrial en Santo Domingo: resistencias de cartucho, de banda y tubulares; termocuplas tipo J y K, y sondas RTD PT100. A la medida se consiguen o se mandan a fabricar.";
+const title = solucion.title;
+const description = solucion.metaDescription;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -21,7 +20,7 @@ export default function ResistenciasElectricasPage() {
   return (
     <SolucionPage
       solucion={solucion}
-      headline="¿Buscas un proveedor de resistencias eléctricas en República Dominicana?"
+      headline={title}
       lead={<p>Resistencias de cartucho, de banda y tubulares, termocuplas J y K y sondas RTD PT100, bajo cotización.</p>}
       destacado={<LineSupply id="resistencias-suministro" entrega={ENTREGA_LINEA} items={[
         { label: "Resistencias de cartucho", text: "Para calentamiento de cilindros en máquinas de inyección de plástico.", href: "/resistencias-electricas#cartucho" },

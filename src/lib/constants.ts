@@ -74,20 +74,22 @@ export const SOCIAL = {
   linkedin: "https://linkedin.com/company/dynatech-do",
 } as const;
 
+/** Title, H1 y ancla de /cilindros-neumaticos. El hidráulico es complemento, en la misma frase. */
+export const LINEA_CILINDROS =
+  "Fabricación y reparación de cilindros neumáticos e hidráulicos";
+
 export const NAV = {
-  /** Va después del desplegable "Soluciones" (que se arma desde src/lib/soluciones.ts). */
+  /** Fuera de la barra principal: no deben competir con las cuatro líneas. */
   main: [
-    { label: "Cilindros", short: "Cilindros", href: "/cilindros-neumaticos" },
-    { label: "Servicios",            short: "Servicios", href: "/servicios" },
-    { label: "Nosotros",             short: "Nosotros",  href: "/nosotros" },
-    { label: "Contacto",             short: "Contacto",  href: "/contacto" },
+    { label: "Nosotros", short: "Nosotros", href: "/nosotros" },
+    { label: "Contacto", short: "Contacto", href: "/contacto" },
   ],
-  /** Taller (oct-2026: lo que más se quiere vender hoy, agrupado por necesidad). */
+  /** Taller. La frase de cilindros coincide con el title y el H1 de /cilindros-neumaticos. */
   cilindros: [
-    { label: "Reparación de cilindros", href: "/servicios" },
-    { label: "Cilindros neumáticos a la medida", href: "/cilindros-neumaticos" },
+    { label: LINEA_CILINDROS, href: "/cilindros-neumaticos" },
+    { label: "Reparación y reconstrucción", href: "/servicios" },
     { label: "Cilindros hidráulicos", href: "/cilindros-hidraulicos" },
-    { label: "Mecanizado de piezas", href: "/mecanizado" },
+    { label: "Taller industrial", href: "/mecanizado" },
   ],
   /** Componentes neumáticos con página propia (menú y pie). */
   especialidades: [

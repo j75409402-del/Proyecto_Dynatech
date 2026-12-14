@@ -9,10 +9,10 @@ import { RelatedGrid, type RelatedItem } from "@/components/page/Blocks";
  */
 const PAGES: RelatedItem[] = [
   { href: "/cilindros-neumaticos", title: "Cilindros neumáticos a la medida", desc: "Tipos de cilindro y fabricación bajo plano, muestra o medidas.", image: "/products/cilindros-neumaticos.jpg", label: "Ver tipos de cilindro" },
-  { href: "/servicios", title: "Reparación de cilindros", desc: "Cambio de sellos, vástagos y componentes.", image: "/cilindros/taller-reparando.jpg", imageAlt: "Cilindro neumático en el banco del taller, con sellos y vástago a un lado", label: "Ver reparación de cilindros" },
+  { href: "/servicios", title: "Reparación y reconstrucción", desc: "Cambio de sellos, vástagos y componentes.", image: "/cilindros/taller-reparando.jpg", imageAlt: "Cilindro neumático en el banco del taller, con sellos y vástago a un lado", label: "Ver reparación y reconstrucción" },
   { href: "/sellos-y-componentes", title: "Sellos y componentes", desc: "Kits de sellos, vástagos y piezas para tu cilindro.", image: "/products/kit-sello-cilindro-neumatico.jpg", label: "Ver sellos y componentes" },
   { href: "/cilindros-hidraulicos", title: "Cilindros hidráulicos", desc: "Fabricación y reparación de cilindros hidráulicos.", image: "/products/cilindro-hidraulico.webp", imageAlt: "Cilindro hidráulico de doble efecto", label: "Ver cilindros hidráulicos" },
-  { href: "/mecanizado", title: "Mecanizado", desc: "Piezas bajo plano o muestra.", icon: Cog, label: "Ver mecanizado" },
+  { href: "/mecanizado", title: "Taller industrial", desc: "Torno y fresadora. Plano o muestra.", icon: Cog, label: "Ver taller industrial" },
 ];
 
 export function CylinderRelated({ current, limit = 3 }: { current: string; limit?: number }) {

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
 import { NAV, SITE, CONTACT } from "@/lib/constants";
 import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
-import { GRUPOS_SUMINISTRO, SOLUCIONES } from "@/lib/soluciones";
+import { PRIMARY_LINES, SECONDARY_NAV } from "@/lib/line-links";
 import { whatsappGeneral } from "@/lib/whatsapp";
 import { SiteSearch } from "@/components/layout/SiteSearch";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -17,7 +17,7 @@ function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-const SOLUCIONES_HREFS = ["/catalogo", ...SOLUCIONES.map((s) => `/${s.slug}`), ...NAV.cilindros.map((c) => c.href), ...NAV.especialidades.map((e) => e.href)];
+const SECONDARY_HREFS = SECONDARY_NAV.map((item) => item.href);
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -131,7 +131,7 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const solucionesActive = SOLUCIONES_HREFS.some((h) => h !== "/cilindros-neumaticos" && h !== "/servicios" && isActive(pathname, h));
+  const otrasActive = SECONDARY_HREFS.some((href) => isActive(pathname, href));
 
   return (
     <header className="industrial-navbar sticky top-0 z-40 transition-all duration-300">
@@ -170,18 +170,7 @@ export function Navbar() {
             />
           </Link>
 
-          {/* Nav desktop */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Principal">
-            <Link
-              href="/cilindros-neumaticos"
-              aria-current={isActive(pathname, "/cilindros-neumaticos") ? "page" : undefined}
-              className={cn(
-                "inline-flex min-h-11 items-center text-sm font-medium tracking-tight transition-colors whitespace-nowrap",
-                isActive(pathname, "/cilindros-neumaticos") ? "text-signal" : "text-steel-200 hover:text-signal",
-              )}
-            >
-              {NAV.main[0].label}
-            </Link>
+          <div className="ml-auto hidden lg:flex items-center gap-3 shrink-0">
             <div
               ref={menuRef}
               className="product-menu"
@@ -204,10 +193,10 @@ export function Navbar() {
                 aria-controls="menu-soluciones"
                 className={cn(
                   "flex min-h-11 items-center gap-1.5 text-sm font-medium tracking-tight transition-colors whitespace-nowrap",
-                  solucionesActive || menuOpen ? "text-signal" : "text-steel-200 hover:text-signal",
+                  otrasActive || menuOpen ? "text-signal" : "text-steel-200 hover:text-signal",
                 )}
               >
-                Productos
+                Otras líneas
                 <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", menuOpen && "rotate-180")} />
               </button>
 
@@ -217,69 +206,23 @@ export function Navbar() {
                 inert={!menuOpen}
                 aria-hidden={!menuOpen}
               >
-                <div className="mega mega-portal">
-                  <div className="mega-cats">
-                    {GRUPOS_SUMINISTRO.map((g) => (
-                      <div key={g.id}>
-                        <div className="mega-label">{g.title}</div>
-                        <ul className="mega-tiles">
-                          {SOLUCIONES.filter((s) => s.grupo === g.id).map((s) => (
-                            <li key={s.slug}>
-                              <Link href={`/${s.slug}`} onClick={closeProducts} className={cn(isActive(pathname, `/${s.slug}`) && "is-active")}>
-                                <span className="mega-copy"><span>{s.name}</span><small>{s.short}</small></span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                <div className="mega line-more">
+                  <ul>
+                    {SECONDARY_NAV.map((item) => (
+                      <li key={item.href}>
+                        <Link href={item.href} onClick={closeProducts} className={cn(isActive(pathname, item.href) && "is-active")}>
+                          {item.label}
+                        </Link>
+                      </li>
                     ))}
-                  </div>
-                  <div className="mega-aside">
-                    <div className="mega-label">Servicios</div>
-                    <ul>
-                      {NAV.cilindros.map((c) => (
-                        <li key={c.href}>
-                          <Link href={c.href} onClick={closeProducts}>
-                            <span>{c.label}</span>
-                          </Link>
-                        </li>
-                      ))}
-                      {NAV.especialidades.map((c) => (
-                        <li key={c.href}>
-                          <Link href={c.href} onClick={closeProducts}>
-                            <span>{c.label}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link href="/catalogo" onClick={closeProducts}>
-                      Ver catálogo
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                    <Link href="/aplicaciones" onClick={closeProducts}>
-                      Aplicaciones
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
+                    <li>
+                      <Link href="/aplicaciones" onClick={closeProducts}>Aplicaciones</Link>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
-
-            {NAV.main.slice(1).map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                className={cn(
-                  "inline-flex min-h-11 items-center text-sm font-medium tracking-tight transition-colors whitespace-nowrap",
-                  isActive(pathname, item.href) ? "text-signal" : "text-steel-200 hover:text-signal",
-                )}
-              >
-                <span className="xl:hidden">{item.short}</span>
-                <span className="hidden xl:inline">{item.label}</span>
-              </Link>
-            ))}
-          </nav>
+          </div>
 
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <SiteSearch />
@@ -307,6 +250,21 @@ export function Navbar() {
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
+        <nav className="line-nav hidden border-t border-black/10 lg:block" aria-label="Principal">
+          <ul className="container-max">
+            {PRIMARY_LINES.map((line) => (
+              <li key={line.href}>
+                <Link
+                  href={line.href}
+                  aria-current={isActive(pathname, line.href) ? "page" : undefined}
+                  className={cn(isActive(pathname, line.href) && "is-active")}
+                >
+                  {line.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
       {/* Panel mobile */}
@@ -334,67 +292,23 @@ export function Navbar() {
             <ArrowRight className="h-4 w-4" />
           </a>
           <p className="mb-2 text-center text-sm text-steel-400">Puedes empezar con una foto de la pieza o de su placa.</p>
-          <div className="eyebrow mt-4 mb-1">Fabricación, reparación y mecanizado</div>
-          {NAV.cilindros.map((item) => (
+          <div className="eyebrow mt-4 mb-1">Líneas</div>
+          {PRIMARY_LINES.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
               aria-current={isActive(pathname, item.href) ? "page" : undefined}
               className={cn(
-                "flex min-h-11 items-center border-b border-black/5 text-sm font-medium",
+                "flex min-h-11 items-center border-b border-black/5 py-2 text-sm font-medium leading-snug",
                 isActive(pathname, item.href) ? "text-signal" : "text-steel-200 hover:text-signal",
               )}
             >
               {item.label}
             </Link>
           ))}
-          <div className="eyebrow mt-5 mb-1">Componentes neumáticos</div>
-          {NAV.especialidades.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              aria-current={isActive(pathname, item.href) ? "page" : undefined}
-              className={cn(
-                "flex min-h-11 items-center border-b border-black/5 text-sm font-medium",
-                isActive(pathname, item.href) ? "text-signal" : "text-steel-200 hover:text-signal",
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <div className="eyebrow mt-5 mb-1">Suministro industrial</div>
-          <Link
-            href="/catalogo"
-            onClick={() => setOpen(false)}
-            aria-current={isActive(pathname, "/catalogo") ? "page" : undefined}
-            className={cn(
-              "flex min-h-11 items-center border-b border-black/5 text-sm font-medium",
-              isActive(pathname, "/catalogo") ? "text-signal" : "text-steel-200 hover:text-signal",
-            )}
-          >
-            Catálogo completo
-          </Link>
-          {SOLUCIONES.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/${s.slug}`}
-              onClick={() => setOpen(false)}
-              aria-current={isActive(pathname, `/${s.slug}`) ? "page" : undefined}
-              className={cn(
-                "flex min-h-12 items-center gap-3 border-b border-black/5 text-sm font-medium",
-                isActive(pathname, `/${s.slug}`) ? "text-signal" : "text-steel-200 hover:text-signal",
-              )}
-            >
-              <span className="relative h-10 w-10 shrink-0 overflow-hidden border border-black/10">
-                <Image src={s.image} alt="" fill sizes="40px" className="object-cover" />
-              </span>
-              <span>{s.name}<small className="mt-0.5 block text-xs font-normal text-steel-400">{s.short}</small></span>
-            </Link>
-          ))}
-          <div className="eyebrow mt-5 mb-1">Empresa</div>
-          {NAV.main.slice(2).map((item) => (
+          <div className="eyebrow mt-5 mb-1">Otras páginas</div>
+          {SECONDARY_NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
