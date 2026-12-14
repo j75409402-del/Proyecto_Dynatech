@@ -80,7 +80,7 @@ export const LINEA_CILINDROS =
   "Fabricación y reparación de cilindros neumáticos e hidráulicos";
 
 export const NAV = {
-  /** Fuera de la barra principal: no deben competir con las cuatro líneas. */
+  /** Fuera de la barra de líneas. */
   main: [
     { label: "Nosotros", short: "Nosotros", href: "/nosotros" },
     { label: "Contacto", short: "Contacto", href: "/contacto" },

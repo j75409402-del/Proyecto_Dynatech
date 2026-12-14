@@ -13,8 +13,8 @@ import { hoursLines } from "@/components/page/TrustStrip";
 
 const solutionLinks = [...PRIMARY_LINES, ...SUPPLY_LINE_LINKS];
 
-/** Taller y componentes, después de las cuatro líneas. Sin la frase corta que Google usaba de sitelink. */
-const serviceLinks = SECONDARY_NAV.filter((link) => link.href !== "/nosotros" && link.href !== "/contacto" && link.href !== "/neumatica" && link.href !== "/instrumentacion");
+/** Taller y componentes, después de las líneas de la barra. */
+const serviceLinks = SECONDARY_NAV.filter((link) => link.href !== "/nosotros" && link.href !== "/contacto" && link.href !== "/instrumentacion");
 
 const companyLinks = [
   { label: "Nosotros",               href: "/nosotros" },
@@ -33,10 +33,10 @@ export async function Footer() {
   const english = requestHeaders.get("x-locale") === "en";
   const locale = english ? "en" as const : "es" as const;
   const products = english
-    ? [...PRIMARY_LINES_EN, { label: "Pneumatics", href: "/en/pneumatics" }, { label: "Instrumentation", href: "/en/instrumentation" }]
+    ? [...PRIMARY_LINES_EN, { label: "Instrumentation", href: "/en/instrumentation" }]
     : solutionLinks;
   const services = english
-    ? SECONDARY_NAV_EN.filter((link) => !["/en/about", "/en/contact", "/en/pneumatics", "/en/instrumentation"].includes(link.href))
+    ? SECONDARY_NAV_EN.filter((link) => !["/en/about", "/en/contact", "/en/instrumentation"].includes(link.href))
     : serviceLinks;
   const company = english
     ? [
