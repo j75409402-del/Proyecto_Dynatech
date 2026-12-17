@@ -1,3 +1,4 @@
+> 17-dic-2026: correo comercial público = `cotizaciones.dynatech@outlook.com` (`CONTACT.email`). WhatsApp +1 (809) 284-4336 y llamadas +1 (809) 854-2800 no cambian. `LEAD_NOTIFY_EMAIL` en Vercel no se modificó.
 > 4-oct-2026: flujo principal de cotización = WhatsApp (AP-004). Ver `docs/WHATSAPP_COTIZACION.md`. Formulario por correo legado; no restaurarlo como CTA sin pedido del dueño.
 
 # HANDOFF — Dynatech Web (1-oct-2026)

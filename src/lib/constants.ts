@@ -37,7 +37,7 @@ export function emailHref(context?: { item?: string; linea?: string; lang?: "en"
 const CONTACT_DETAILS = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "18092844336",
   whatsappDisplay: "+1 (809) 284-4336",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "dynatechventas01@outlook.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "cotizaciones.dynatech@outlook.com",
   /** Llamadas. El 809-284-4336 es solo WhatsApp y no se publica como tel:. */
   phone: "+1 (809) 854-2800",
   /** Mismo número de llamadas (confirmado por el dueño, 15-oct-2026). */
