@@ -25,7 +25,7 @@ const HERO = "/sensores/sensores-inductivos.webp";
 const HERO_ALT = "Sensores inductivos de proximidad industriales en varios tamaños";
 
 const solucion = getSolucion("sensores");
-const title = solucion.title;
+const title = "Sensores industriales en Santo Domingo · Dynatech";
 const description = solucion.metaDescription;
 
 export const metadata: Metadata = {
@@ -40,13 +40,14 @@ export default function SensoresPage() {
   return (
     <SolucionPage
       solucion={solucion}
+      schemaName={title}
       heroImage={{ src: HERO, alt: HERO_ALT, fit: "cover" }}
-      headline={title}
-      lead={<p>Inductivos, fotoeléctricos, capacitivos y más, bajo cotización.</p>}
+      headline="Sensores industriales en Santo Domingo"
+      lead={<p>Inductivos, capacitivos y fotoeléctricos, finales de carrera y de proximidad, para plantas en República Dominicana. Cotiza enviando el código o una foto de la etiqueta por WhatsApp o <a href="/correo" className="font-semibold text-signal underline decoration-signal underline-offset-4">correo</a>.</p>}
       destacado={
         <>
           <Band tone="white" id="sensores-comunes" labelledBy="sensores-comunes-titulo">
-            <SectionHead kicker="Los más comunes" id="sensores-comunes-titulo" title="Sensores industriales" intro="El modelo se confirma con el código o la foto de la etiqueta." />
+            <SectionHead kicker="Los más comunes" id="sensores-comunes-titulo" title="Sensores industriales" intro="Inductivos, capacitivos, fotoeléctricos, finales de carrera y de proximidad. El modelo se confirma con el código o la foto de la etiqueta." />
             <OfferGrid columns={3} items={COMUNES.map((s) => ({ ...s, quote: quoteHref(s.title, "Sensores") }))} />
           </Band>
           <Band tone="light" labelledBy="fotoelectricos-lineas-titulo">
@@ -67,6 +68,7 @@ export default function SensoresPage() {
         </>
       }
       faqItems={[
+        { q: "¿Dónde comprar sensores industriales en Santo Domingo?", a: "En Dynatech Ingeniería SRL. Sensores inductivos, capacitivos y fotoeléctricos, finales de carrera y de proximidad, más presión. Cotiza con el código o una foto de la etiqueta por WhatsApp o correo." },
         { q: "¿Dónde compro sensores inductivos y fotoeléctricos en Santo Domingo?", a: "Puedes comprar sensores inductivos y fotoeléctricos en Santo Domingo en Dynatech Ingeniería SRL. Los fotoeléctricos para líneas de producción incluyen difusos, de barrera y retrorreflectivos." },
         { q: "¿Qué sensores suministran?", a: "Inductivos de M8 a M30, PNP o NPN, NO/NC y conector M12; capacitivos; fotoeléctricos difusos, de barrera, retrorreflectivos y de fibra óptica; finales de carrera; ultrasónicos; magnéticos para cilindro; switches y transmisores de presión; termocuplas J y K y RTD PT100." },
         { q: "¿Instalan o programan?", a: "No. En sensores solo suministramos. Sin instalación, programación, mantenimiento ni puesta en marcha." },

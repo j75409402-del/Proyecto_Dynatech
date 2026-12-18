@@ -21,6 +21,8 @@ type Props = {
   destacado?: ReactNode;
   /** Sustituye el H1 de la plantilla sin cambiar el nombre de la línea en el menú. */
   headline?: ReactNode;
+  /** Nombre del Service en JSON-LD cuando el H1 no es el título de búsqueda. */
+  schemaName?: string;
   /** Sustituye el párrafo del hero. */
   lead?: ReactNode;
   /** Sustituye las preguntas genéricas de la plantilla. */
@@ -34,7 +36,7 @@ type Props = {
  * Plantilla de línea: hero → familias en grilla (anclas #<subcategoría>) → datos → aplicaciones.
  * Sin SKUs, precios, inventario ni marcas representadas.
  */
-export function SolucionPage({ solucion: source, destacado, headline, lead, faqItems, heroImage, locale = "es" }: Props) {
+export function SolucionPage({ solucion: source, destacado, headline, lead, faqItems, heroImage, schemaName, locale = "es" }: Props) {
   const en = locale === "en";
   const s = en ? solucionEn(source.slug) : source;
   const catalog = en ? solucionesEn() : SOLUCIONES;
@@ -50,9 +52,9 @@ export function SolucionPage({ solucion: source, destacado, headline, lead, faqI
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: s.title,
+    name: schemaName ?? s.title,
     serviceType: s.name,
-    description: s.description,
+    description: s.metaDescription,
     url: `${SITE.url}${pagePath}`,
     provider: { "@id": `${SITE.url}/#business` },
     areaServed: en ? AREA_SERVED_RD_EN : AREA_SERVED_RD,

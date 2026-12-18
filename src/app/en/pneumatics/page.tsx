@@ -13,11 +13,12 @@ import type { Faq } from "@/components/page/FaqBlock";
 
 const solucion = getSolucion("neumatica");
 
-const TITLE = "Pneumatics supplier in the Dominican Republic · Dynatech";
+const TITLE = "Industrial pneumatics in Santo Domingo · Dynatech";
 const DESCRIPTION =
-  "Industrial pneumatics supplier in Santo Domingo: cylinders, valves and solenoid valves, FRL units, fittings and hose. Original parts by part number.";
+  "Solenoid valves, pneumatic valves, FRL units, fittings and hose in Santo Domingo. Quote with a part number or a label photo on WhatsApp or by email.";
 
 const FAQS: Faq[] = [
+  { q: "Where do I buy pneumatics in Santo Domingo?", a: "From Dynatech Ingeniería SRL. Solenoid valves, pneumatic valves, FRL units, fittings and hose, from Santo Domingo for the whole Dominican Republic. Quote by sending the part number or a photo of the label on WhatsApp or by email." },
   { q: "Does Dynatech sell solenoid valves in the DR?", a: "Yes. Solenoid and directional valves, 2/2, 3/2, 5/2 and 5/3, by quote from Santo Domingo." },
   { q: "Can you get original spare parts by part number in the DR?", a: "Yes. We supply original parts by part number. We quote the exact code you send." },
   { q: "Do you have equivalents?", a: "We quote the original part by part number. If it is not available, we offer another first-quality option." },
@@ -50,7 +51,7 @@ const localBusinessJsonLd = {
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "16:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "12:00" },
   ],
-  knowsAbout: ["Industrial pneumatics", "Pneumatic cylinders", "Solenoid valves", "FRL units", "Pneumatic cylinder repair"],
+  knowsAbout: ["Industrial pneumatics", "Pneumatic cylinders", "Air cylinders", "Solenoid valves", "FRL units", "Pneumatic fittings", "Pneumatic hose", "Pneumatic cylinder repair"],
 };
 
 export const metadata: Metadata = {
@@ -121,8 +122,9 @@ export default function EnglishPneumaticsPage() {
       <SolucionPage
         locale="en"
         solucion={solucion}
+        schemaName={TITLE}
         headline="Looking for a pneumatics supplier in the Dominican Republic?"
-        lead={<p>Cylinders, valves, FRL units, fittings and hose, for private companies and free zones.</p>}
+        lead={<p>Cylinders, solenoid valves, FRL units, fittings and hose, for private companies and free zones in Santo Domingo. Quote by sending the part number or a photo of the label on WhatsApp or <a href="/correo?lang=en" className="font-semibold text-signal underline decoration-signal underline-offset-4">email</a>.</p>}
         destacado={<><SupplyList /><Destacado /></>}
         faqItems={FAQS}
       />

@@ -12,8 +12,8 @@ import { whatsappService } from "@/lib/whatsapp";
 
 const neumatica = getSolucion("neumatica");
 const sub = neumatica.subcategorias.find((item) => item.id === "valvulas")!;
-const title = "Solenoid valve supplier in the Dominican Republic · Dynatech";
-const description = "Supplier of pneumatic valves and solenoid valves in Santo Domingo: 3/2, 5/2 and 5/3. 24 VDC and 110 VAC coils. Original parts by part number.";
+const title = "Solenoid valves in Santo Domingo · Dynatech";
+const description = "Solenoid valves and pneumatic valves in Santo Domingo: 2/2, 3/2, 5/2 and 5/3. 24 VDC and 110 VAC coils. Quote with a part number or a label photo on WhatsApp or by email.";
 
 export const metadata: Metadata = englishMetadata(title, description, "/valvulas-neumaticas", sub.image);
 
@@ -37,7 +37,7 @@ export default function Page() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Pneumatic valve supply by quote",
+    name: title,
     description,
     url: `${SITE.url}/en/pneumatic-valves`,
     provider: { "@id": `${SITE.url}/#business` },
@@ -50,8 +50,8 @@ export default function Page() {
         locale="en"
         crumbs={[{ label: "Pneumatics", href: "/en/pneumatics" }, { label: "Pneumatic valves" }]}
         kicker="Industrial pneumatics · Valves"
-        title="Supplier of pneumatic valves and solenoid valves"
-        lead={<p>3/2, 5/2 and 5/3 valves and 24 VDC and 110 VAC solenoid valves, by quote.</p>}
+        title="Solenoid valves and pneumatic valves in Santo Domingo"
+        lead={<p>2/2, 3/2, 5/2 and 5/3 valves and 24 VDC and 110 VAC solenoid valves. Quote by sending the part number or a photo of the label on WhatsApp or <a href="/correo?lang=en" className="font-semibold text-signal underline decoration-signal underline-offset-4">email</a>.</p>}
         quoteHref={quote}
         secondary={{ href: "#tipos", label: "View the line catalog" }}
         note="Send the part number or a photo of the label. If you do not have it, a photo of the valve and its ports is enough to start."
@@ -64,6 +64,7 @@ export default function Page() {
       </Band>
       <QuoteChecklist kicker="02 · To quote" title="What to send to quote a valve" intro="Send the details you have. You do not need to fill in the ones you do not know." items={information} quoteHref={quote} quoteLabel="Quote on WhatsApp" note={`WhatsApp hours: ${shortHours(HOURS_EN)}.`} />
       <FaqBlock items={[
+        { q: "Where do I buy solenoid valves in Santo Domingo?", a: "From Dynatech Ingeniería SRL. Solenoid valves and 2/2, 3/2, 5/2 and 5/3 pneumatic valves, with 24 VDC and 110 VAC coils. Quote with the part number or a photo of the label on WhatsApp or by email." },
         { q: "Is Dynatech a solenoid valve supplier in the DR?", a: "Yes. We supply solenoid valves and 3/2, 5/2 and 5/3 pneumatic valves, with 24 VDC and 110 VAC coils, by quote from Santo Domingo." },
         { q: "Can you quote original valves by part number?", a: "Yes. We quote the original part by part number. If it is not available, we offer another first-quality option." },
         { q: "How long does delivery take?", a: ENTREGA_LINEA_EN },

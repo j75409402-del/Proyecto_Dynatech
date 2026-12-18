@@ -10,9 +10,9 @@ import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
 import { alternatesFor } from "@/lib/i18n/paths";
 import { AREA_SERVED_RD } from "@/lib/seo";
 
-const TITLE = "Breakers e interruptores industriales en Santo Domingo";
+const TITLE = "Breakers industriales y tipo DIN en Santo Domingo";
 const DESCRIPTION =
-  "Suplidor industrial en Santo Domingo: breakers de riel DIN, caja moldeada (MCCB) y panel, en cualquier número de polos y amperaje. Schneider Electric, ABB, Siemens y Eaton. Suministramos productos originales por código.";
+  "Breakers industriales y breaker tipo DIN en Santo Domingo: riel DIN, caja moldeada y panel. Cotiza con código o foto de la etiqueta por WhatsApp o correo.";
 
 const QUOTE = quoteHref("Breakers", "Control eléctrico");
 
@@ -27,7 +27,8 @@ const TIPOS = [
 ];
 
 const FAQS: Faq[] = [
-  { q: "¿Dónde comprar breakers industriales en Santo Domingo?", a: `En Dynatech Ingeniería SRL, ${CONTACT.streetAddress}, Santo Domingo. Bajo cotización por código, plano o foto por WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay}.` },
+  { q: "¿Dónde comprar breakers industriales en Santo Domingo?", a: `En Dynatech Ingeniería SRL, ${CONTACT.streetAddress}, Santo Domingo. Breakers industriales y breaker tipo DIN, bajo cotización por código o foto de la etiqueta por WhatsApp o correo.` },
+  { q: "¿Venden breaker tipo DIN?", a: "Sí. Breaker tipo DIN de 1, 2 y 3 polos, y cualquier otro número de polos y amperaje, bajo cotización. También caja moldeada y tipo panel." },
   { q: "¿Venden breakers de caja moldeada para tableros industriales?", a: "Sí. Riel DIN, caja moldeada (MCCB) y panel, en cualquier número de polos y amperaje, bajo cotización. Indica amperaje, polos, tensión y kA." },
   { q: "¿Puedo cotizar un breaker solo con una foto?", a: "Sí. Con la foto de la etiqueta cotizamos el mismo modelo o un equivalente." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
@@ -60,7 +61,7 @@ export default function BreakersPage() {
         crumbs={[{ label: "Control eléctrico", href: "/control-electrico" }, { label: "Breakers" }]}
         kicker="Suministro industrial · Control eléctrico"
         title={TITLE}
-        lead={<p>Breakers de riel DIN, de caja moldeada (MCCB) y de panel, bajo cotización.</p>}
+        lead={<p>Breakers industriales y breaker tipo DIN, de caja moldeada (MCCB) y de panel. Cotiza con el código o una foto de la etiqueta por WhatsApp o <a href="/correo" className="font-semibold text-signal underline decoration-signal underline-offset-4">correo</a>.</p>}
         quoteHref={QUOTE}
         secondary={{ href: "#tipos", label: "Ver tipos" }}
         note={`WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay}. En esta línea solo suministramos.`}
@@ -77,7 +78,7 @@ export default function BreakersPage() {
       />
 
       <Band tone="white" id="tipos" labelledBy="breakers-tipos">
-        <SectionHead kicker="Suministro" id="breakers-tipos" title="Qué suministramos" intro="Riel DIN de 1, 2 y 3 polos, caja moldeada y panel. También cualquier otro número de polos y amperaje." />
+        <SectionHead kicker="Suministro" id="breakers-tipos" title="Breaker tipo DIN y breakers industriales" intro="Riel DIN de 1, 2 y 3 polos, caja moldeada y panel. También cualquier otro número de polos y amperaje." />
         <OfferGrid columns={3} items={TIPOS.filter((t) => t.id !== "mccb").map((t) => ({ ...t, quote: QUOTE }))} />
         <h2 id="mccb" className="section-title mt-12">Breakers de caja moldeada (MCCB)</h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-steel-300">Para tableros de distribución y principales, bajo cotización.</p>

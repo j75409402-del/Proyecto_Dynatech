@@ -109,7 +109,7 @@ export const SOLUCIONES: Solucion[] = [
     short: "Válvulas, FRL, conexiones y mangueras.",
     description: "Componentes de aire comprimido. Código o foto.",
     metaDescription:
-      "Neumática industrial en República Dominicana: válvulas, conectores, conexiones, unidades FRL, mangueras, cilindros y accesorios bajo cotización.",
+      "Electroválvulas, válvulas, unidades FRL, conexiones y mangueras en Santo Domingo. Cotiza con código o foto por WhatsApp o correo.",
     image: "/studio/linea-neumatica.jpg",
     imageWidth: 1024,
     imageHeight: 1024,
@@ -225,7 +225,7 @@ export const SOLUCIONES: Solucion[] = [
     short: "Contactores, relés y protecciones.",
     description: "Componentes de tablero. Referencia o foto.",
     metaDescription:
-      "Control eléctrico industrial en Santo Domingo: contactores, relés, breakers, fusibles, pulsadores y temporizadores. Solo suministro, bajo cotización.",
+      "Controles industriales en Santo Domingo: contactor con relé térmico, breakers y pulsadores. Cotiza con código o foto por WhatsApp o correo.",
     image: "/studio/linea-control.jpg",
     imageWidth: 1024,
     imageHeight: 1024,
@@ -314,7 +314,7 @@ export const SOLUCIONES: Solucion[] = [
     short: "Inductivos, fotoeléctricos y de presión.",
     description: "Detección de piezas y posición. Solo suministro.",
     metaDescription:
-      "Sensores industriales en Santo Domingo: inductivos, fotoeléctricos, capacitivos, de presión y de temperatura. Solo suministro, bajo cotización.",
+      "Sensores industriales inductivos, capacitivos y fotoeléctricos, finales de carrera y de proximidad. Cotiza con código o foto por WhatsApp o correo.",
     image: "/studio/linea-sensores.jpg",
     imageWidth: 1024,
     imageHeight: 1024,
@@ -395,7 +395,7 @@ export const SOLUCIONES: Solucion[] = [
     short: "Presión y temperatura.",
     description: "Manómetros, transmisores y termómetros.",
     metaDescription:
-      "Instrumentación industrial en República Dominicana: manómetros, transmisores e interruptores de presión, termómetros y termopozos.",
+      "Instrumentación industrial en Santo Domingo, República Dominicana: manómetros, transmisores y termómetros. Cotiza con código o foto por WhatsApp o correo.",
     image: "/studio/linea-instrumentacion.jpg",
     imageWidth: 1024,
     imageHeight: 1024,
@@ -446,7 +446,7 @@ export const SOLUCIONES: Solucion[] = [
     short: "Cartucho, termocuplas y RTD.",
     description: "Calentamiento y medición. También bajo especificación.",
     metaDescription:
-      "Resistencias eléctricas industriales en Santo Domingo: de cartucho, de banda y tubulares; termocuplas tipo J y K, y sondas RTD PT100. A la medida se consiguen o se mandan a fabricar.",
+      "Fabricación de resistencias industriales en Santo Domingo: cartucho, bandas de calor y tubulares. Cotiza por WhatsApp o correo.",
     image: "/studio/linea-resistencias.jpg",
     imageWidth: 1024,
     imageHeight: 1024,

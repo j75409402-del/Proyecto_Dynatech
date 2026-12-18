@@ -14,9 +14,9 @@ import { CONTACT, SITE } from "@/lib/constants";
 import { ENTREGA_LINEA_EN, ENVIO_FAQ_EN, ENVIO_PAIS_EN, HOURS_EN } from "@/lib/i18n/copy";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 
-const title = "Pneumatic cylinders. Standard supply, custom fabrication, repair and rebuilds";
+const title = "Pneumatic and air cylinders in Santo Domingo";
 const description =
-  "Dynatech supplies standard pneumatic cylinders and also fabricates, repairs and rebuilds custom cylinders in Santo Domingo. Quote on WhatsApp with a drawing, a sample or the measurements.";
+  "Pneumatic cylinders and air cylinders in Santo Domingo: standard supply, custom fabrication, repair and rebuilds. Quote with a part number or a photo on WhatsApp or by email.";
 
 export const metadata: Metadata = englishMetadata(title, description, "/cilindros-neumaticos");
 
@@ -56,6 +56,7 @@ const EMBARCACIONES =
 
 const FAQS: Faq[] = [
   { q: "Where can I buy pneumatic cylinders in Santo Domingo?", a: "You can buy pneumatic cylinders in Santo Domingo from Dynatech Ingeniería SRL. We supply the common standard types — ISO, tie-rod, compact, mini round and guided — and we also fabricate custom cylinders." },
+  { q: "Do you supply air cylinders?", a: "Yes. Air cylinders are pneumatic cylinders: double-acting and single-acting, compact, ISO, tie-rod, mini and guided. Quote with a part number or a photo on WhatsApp or by email." },
   { q: "Do you supply standard cylinders and custom ones?", a: "Yes. We supply standard pneumatic cylinders, the basic ones plants use every day, and we also fabricate, repair and rebuild cylinders made to order from a drawing, a sample or your measurements." },
   { q: "What do I need to send?", a: "Any of these is enough to start: a drawing, a sample, measurements, photos or the part number. Minimum: bore x stroke, or a photo of the cylinder and its nameplate." },
   { q: "Do you fabricate in millimeters and inches?", a: "Yes. We fabricate the cylinder from your drawing, a sample or your measurements, in millimeters or inches." },
@@ -72,12 +73,12 @@ const FAQS: Faq[] = [
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Standard and custom pneumatic cylinders",
+  name: title,
   serviceType: "Supply, fabrication, repair and rebuild of pneumatic cylinders",
   provider: { "@id": `${SITE.url}/#business` },
   areaServed: AREA_SERVED_RD_EN,
   url: `${SITE.url}/en/pneumatic-cylinders`,
-  description: "Supply of standard pneumatic cylinders and custom fabrication, repair and rebuilds (double-acting and single-acting, compact, ISO and specials, metric and inch), by quote.",
+  description,
 };
 
 export default function EnglishPneumaticCylindersPage() {
@@ -117,7 +118,7 @@ export default function EnglishPneumaticCylindersPage() {
               ))}
             </ul>
           </div>
-          <p className="ta-intro">You can buy pneumatic cylinders in Santo Domingo from Dynatech Ingeniería SRL. We supply the common standard types — ISO, tie-rod, compact, mini round and guided — and we also fabricate from your drawing, a sample or your measurements. Original parts are supplied by part number.</p>
+          <p className="ta-intro">You can buy pneumatic cylinders in Santo Domingo from Dynatech Ingeniería SRL. We supply the common standard types — ISO, tie-rod, compact, mini round and guided — and we also fabricate from your drawing, a sample or your measurements. Original parts are supplied by part number. They are also called air cylinders. Quote by sending the part number or a photo of the label on WhatsApp or <a href="/correo?lang=en">email</a>, from Santo Domingo, Dominican Republic. If the cylinder is damaged, see <Link href="/en/services">pneumatic cylinder repair</Link>.</p>
         </div>
       </section>
 

@@ -12,11 +12,14 @@ import { Band, SectionHead, OfferGrid, QuoteButton } from "@/components/page/Blo
 import { CylinderRelated } from "@/components/industrial/CylinderRelated";
 import { ENTREGA_LINEA } from "@/lib/entrega";
 
+const title = "Sellos para cilindros en Santo Domingo · Dynatech";
+const description =
+  "Sellos para cilindros neumáticos en Santo Domingo: kits de 32 a 100 mm, vástagos y componentes. Cotiza con código o foto por WhatsApp o correo.";
+
 export const metadata: Metadata = {
-  ...commercialMetadata("Sellos y componentes para cilindros neumáticos", "Cotiza kits de sellos, vástagos y componentes bajo medida para cilindros neumáticos en República Dominicana.", "/sellos-y-componentes"),
-  title: { absolute: "Proveedor de sellos para cilindros neumáticos en República Dominicana · Dynatech" },
-  description:
-    "Suplidor de kits de sellos, vástagos y componentes bajo medida para cilindros neumáticos en Santo Domingo. Cotiza con código, foto o muestra.",
+  ...commercialMetadata(title, description, "/sellos-y-componentes"),
+  title: { absolute: title },
+  description,
   alternates: alternatesFor("/sellos-y-componentes"),
 };
 
@@ -65,7 +68,7 @@ export default function SellosYComponentesPage() {
         crumbs={[{ label: "Sellos y componentes" }]}
         kicker="Repuestos para cilindros neumáticos"
         title={<>Kits de sellos y componentes <span className="text-signal">para cilindros neumáticos</span></>}
-        lead={<p>Kits de sellos de 32 a 100 mm, vástagos cromados y componentes bajo medida.</p>}
+        lead={<p>Sellos para cilindros en Santo Domingo: kits de 32 a 100 mm, vástagos cromados y componentes bajo medida. Cotiza con código o foto por WhatsApp o <a href="/correo" className="font-semibold text-signal underline decoration-signal underline-offset-4">correo</a>.</p>}
         quoteHref={quoteHref("Kits de sellos")}
         secondary={{ href: "#medidas", label: "Ver qué medidas enviar" }}
         note="Indica si tus medidas son en mm o en pulgadas, y la cantidad."
@@ -99,7 +102,7 @@ export default function SellosYComponentesPage() {
 
       <CylinderRelated current="/sellos-y-componentes" />
 
-      <FaqBlock items={[{ q: "¿Dónde consigo kits de sellos para cilindros neumáticos?", a: "En Dynatech Ingeniería SRL, en Santo Domingo. Kits de sellos para cilindros neumáticos de 32 a 100 mm. Envía el diámetro de la camisa, el del vástago y la marca." }, ...landingFaqs({ name: "Sellos y componentes", datos: MEDIDAS.map((m) => `${m.pieza}: ${m.minimo.charAt(0).toLowerCase()}${m.minimo.slice(1).replace(/\.$/, "")}`), address: CONTACT.address, hours: CONTACT.hours }), { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA }]} kicker="Preguntas frecuentes" title="Sobre sellos y componentes" tone="light" />
+      <FaqBlock items={[{ q: "¿Dónde comprar sellos para cilindros en Santo Domingo?", a: "En Dynatech Ingeniería SRL. Kits de sellos para cilindros neumáticos de 32 a 100 mm, vástagos y componentes. Cotiza con código o foto por WhatsApp o correo." }, { q: "¿Dónde consigo kits de sellos para cilindros neumáticos?", a: "En Dynatech Ingeniería SRL, en Santo Domingo. Kits de sellos para cilindros neumáticos de 32 a 100 mm. Envía el diámetro de la camisa, el del vástago y la marca." }, ...landingFaqs({ name: "Sellos y componentes", datos: MEDIDAS.map((m) => `${m.pieza}: ${m.minimo.charAt(0).toLowerCase()}${m.minimo.slice(1).replace(/\.$/, "")}`), address: CONTACT.address, hours: CONTACT.hours }), { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA }]} kicker="Preguntas frecuentes" title="Sobre sellos y componentes" tone="light" />
 
       <QuoteCTA
         eyebrow="Sellos · Vástagos · Componentes"

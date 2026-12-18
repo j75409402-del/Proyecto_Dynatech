@@ -9,8 +9,8 @@ import { CONTACT, SITE } from "@/lib/constants";
 import { ENTREGA_LINEA_EN, ENVIO_FAQ_EN, HOURS_EN, WHATSAPP_ONLY_EN } from "@/lib/i18n/copy";
 import { AREA_SERVED_RD_EN, englishMetadata } from "@/lib/seo";
 
-const TITLE = "Industrial breakers and switches in Santo Domingo";
-const DESCRIPTION = "Industrial supplier in Santo Domingo: DIN-rail, molded-case (MCCB) and panel breakers, in any number of poles and any amperage. We supply original products by part number.";
+const TITLE = "Industrial and DIN-rail breakers in Santo Domingo";
+const DESCRIPTION = "Industrial breakers and DIN-rail breakers in Santo Domingo: DIN rail, molded case and panel. Quote with a part number or a photo of the label on WhatsApp or by email.";
 const QUOTE = quoteHref("Breakers", "Electrical control", "en");
 
 const TIPOS = [
@@ -22,7 +22,8 @@ const TIPOS = [
 ];
 
 const FAQS: Faq[] = [
-  { q: "Where do I buy industrial breakers in Santo Domingo?", a: `From Dynatech Ingeniería SRL, ${CONTACT.streetAddress}, Santo Domingo. By quote from a part number, a drawing or a photo on WhatsApp (messages only) ${CONTACT.whatsappDisplay}.` },
+  { q: "Where do I buy industrial breakers in Santo Domingo?", a: `From Dynatech Ingeniería SRL, ${CONTACT.streetAddress}, Santo Domingo. Industrial and DIN-rail breakers, by quote from a part number or a photo of the label on WhatsApp or by email.` },
+  { q: "Do you sell DIN-rail breakers?", a: "Yes. DIN-rail breakers in 1, 2 and 3 poles, and any other number of poles and any amperage, by quote. Molded-case and panel types as well." },
   { q: "Do you sell molded-case breakers for industrial panels?", a: "Yes. DIN rail, molded case (MCCB) and panel, in any number of poles and any amperage, by quote. Tell us the amperage, poles, voltage and kA." },
   { q: "Can I quote a breaker from a photo only?", a: "Yes. With a photo of the label we quote the same model or an equivalent." },
   { q: "How long does delivery take?", a: ENTREGA_LINEA_EN },
@@ -42,7 +43,7 @@ export default function Page() {
         crumbs={[{ label: "Electrical control", href: "/en/electrical-control" }, { label: "Circuit breakers" }]}
         kicker="Industrial supply · Electrical control"
         title={TITLE}
-        lead={<p>DIN-rail, molded-case (MCCB) and panel breakers, by quote.</p>}
+        lead={<p>Industrial breakers and DIN-rail breakers, molded-case (MCCB) and panel. Quote with the part number or a photo of the label on WhatsApp or <a href="/correo?lang=en" className="font-semibold text-signal underline decoration-signal underline-offset-4">email</a>.</p>}
         quoteHref={QUOTE}
         secondary={{ href: "#tipos", label: "View types" }}
         note={`${WHATSAPP_ONLY_EN} ${CONTACT.whatsappDisplay}. On this line we only supply.`}

@@ -53,20 +53,20 @@ assert.equal(leadClickMethod("https://wa.me/18098542800", base, ids), "whatsapp"
 
 const pages = {
   "src/app/cilindros-neumaticos/page.tsx": {
-    title: "Fabricación y reparación de cilindros neumáticos e hidráulicos",
-    description: "Fabricación y reparación de cilindros neumáticos en Santo Domingo. Los hidráulicos se reparan y fabrican en el mismo taller, como complemento. Plano, muestra o medidas. Cotiza por WhatsApp.",
-    titleMin: 60,
-    titleMax: 70,
-    descriptionMin: 160,
-    descriptionMax: 220,
-  },
-  "src/app/mecanizado/page.tsx": {
-    title: "Taller industrial en Santo Domingo. Cotiza por WhatsApp",
-    description: "Taller industrial en Santo Domingo con torno y fresadora. Mecanizamos piezas bajo plano o muestra. Cotiza por WhatsApp y te confirmamos alcance y plazo.",
-    titleMin: 50,
+    title: "Cilindros y botellas neumáticas en Santo Domingo",
+    description: "Cilindros neumáticos, botellas neumáticas y cilindro de aire en Santo Domingo. Fabricación y reparación. Cotiza con código o foto por WhatsApp o correo.",
+    titleMin: 40,
     titleMax: 60,
     descriptionMin: 140,
-    descriptionMax: 155,
+    descriptionMax: 180,
+  },
+  "src/app/mecanizado/page.tsx": {
+    title: "Torno y fresadora en Santo Domingo · Dynatech",
+    description: "Torno y fresadora en Santo Domingo. Mecanizamos piezas bajo plano o muestra. Cotiza con el plano o fotos por WhatsApp o correo.",
+    titleMin: 40,
+    titleMax: 55,
+    descriptionMin: 110,
+    descriptionMax: 160,
   },
 };
 

@@ -7,7 +7,7 @@ const constants = await readFile(new URL("../src/lib/constants.ts", import.meta.
 
 const title = "Fabricación y reparación de cilindros neumáticos e hidráulicos";
 const description =
-  "Fabricación y reparación de cilindros neumáticos en Santo Domingo. Los hidráulicos se reparan y fabrican en el mismo taller, como complemento. Plano, muestra o medidas. Cotiza por WhatsApp.";
+  "Cilindros neumáticos, botellas neumáticas y cilindro de aire en Santo Domingo. Fabricación y reparación. Cotiza con código o foto por WhatsApp o correo.";
 const heading = "Reparación de cilindros neumáticos para embarcaciones";
 const paragraph =
   "En Dynatech reparamos y reconstruimos cilindros neumáticos de botes y embarcaciones en nuestro taller de Santo Domingo. Evaluamos cada cilindro y reemplazamos sellos y componentes desgastados para que vuelva a funcionar correctamente. Si la pieza no se puede recuperar, fabricamos una nueva con las mismas especificaciones. Envíenos una foto o las medidas del cilindro por WhatsApp y le confirmamos el alcance y el plazo.";
