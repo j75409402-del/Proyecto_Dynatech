@@ -15,7 +15,8 @@ import { ArrowUpRight, Cog } from "lucide-react";
 import { SERVICIOS } from "@/lib/servicios";
 import { whatsappService } from "@/lib/whatsapp";
 
-const DESCRIPTION = "Reparación y reconstrucción de cilindros neumáticos en RD: cambio de sellos, vástagos y componentes.";
+const TITLE = "Reparación de cilindros neumáticos en Santo Domingo";
+const DESCRIPTION = "Reparación y reconstrucción de cilindros neumáticos en Santo Domingo: cambio de sellos, vástagos y componentes. Cotiza con foto o código por WhatsApp o correo.";
 
 /**
  * /servicios = REPARACIÓN y reconstrucción de cilindros neumáticos (mapa de intención WEB-010).
@@ -24,8 +25,8 @@ const DESCRIPTION = "Reparación y reconstrucción de cilindros neumáticos en R
  * #cambio-de-sellos, #personalizados y #preguntas-frecuentes (destino de /faq).
  */
 export const metadata: Metadata = {
-  ...commercialMetadata("Reparación y reconstrucción de cilindros neumáticos", DESCRIPTION, "/servicios"),
-  title: "Reparación y reconstrucción de cilindros neumáticos",
+  ...commercialMetadata(TITLE, DESCRIPTION, "/servicios"),
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "reparación de cilindros neumáticos",
@@ -40,6 +41,10 @@ export const metadata: Metadata = {
  * pago (transferencia) y compatibilidad «sin importar el fabricante».
  * Envíos a todo el país: confirmados por el dueño el 3-dic-2026. */
 const FAQS = [
+  {
+    q: "¿Dónde reparan cilindros neumáticos en Santo Domingo?",
+    a: "En el taller de Dynatech Ingeniería SRL, en Santo Domingo. Reparamos y reconstruimos: cambio de sellos, vástagos y componentes. Cotiza con una foto del cilindro o el código por WhatsApp o correo.",
+  },
   {
     q: "¿Cuánto tiempo toma reparar un cilindro neumático?",
     a: "Depende de la disponibilidad de repuestos y la complejidad del daño. Tras la inspección técnica te damos un tiempo estimado junto con la cotización.",
@@ -62,7 +67,8 @@ const FAQS = [
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  serviceType: "Fabricación, reparación y reconstrucción de cilindros neumáticos",
+  name: TITLE,
+  serviceType: "Reparación y reconstrucción de cilindros neumáticos",
   provider: { "@id": `${SITE.url}/#business` },
   areaServed: AREA_SERVED_RD,
   description: DESCRIPTION,
@@ -105,8 +111,8 @@ export default function ServiciosPage() {
       <PageHero
         crumbs={[{ label: "Servicios" }]}
         kicker="Taller · Cilindros neumáticos"
-        title="Reparación y reconstrucción de cilindros neumáticos"
-        lead={<p>Fugas, desgaste o golpes.</p>}
+        title="Reparación de cilindros neumáticos en Santo Domingo"
+        lead={<p>Fugas, desgaste o golpes. Cotiza con una foto del cilindro o el código por WhatsApp o <a href="/correo" className="font-semibold text-signal underline decoration-signal underline-offset-4">correo</a>.</p>}
         quoteHref={whatsappService("neumatico-reparar")}
         secondary={{ href: "#proceso", label: "El proceso" }}
         note={<>Foto y placa. <Link href="/cilindros-hidraulicos" className="underline underline-offset-4">Hidráulicos</Link></>}

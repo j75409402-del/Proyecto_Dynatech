@@ -18,7 +18,7 @@ type Service = (typeof SERVICIOS_ADICIONALES)[number];
 const HIDRAULICO_FAQS: Faq[] = [
   { q: "¿Es mejor reparar o comprar nuevo un cilindro hidráulico?", a: "Si la camisa y el vástago están sanos o se pueden recuperar, reparar suele convenir. Si la camisa está rayada o deformada, o el vástago no tiene arreglo, conviene cambiarlo. Dynatech hace el diagnóstico y cotiza las dos opciones. También hay cilindros hidráulicos listos." },
   { q: "¿Quién repara cilindros hidráulicos en República Dominicana?", a: `Dynatech Ingeniería SRL, en ${CONTACT.streetAddress}, Santo Domingo, repara, reconstruye y fabrica cilindros hidráulicos a la medida. También suministra cilindros listos. ${ENVIO_PAIS}.` },
-  { q: "¿Qué necesito para cotizar la reparación de un cilindro hidráulico?", a: `Foto del cilindro y de la falla, foto de la placa, medidas (camisa, vástago, carrera y montaje) y plano si lo tienes. WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay}.` },
+  { q: "¿Qué necesito para cotizar la reparación de un cilindro hidráulico?", a: `Foto del cilindro y de la falla, foto de la placa, medidas (camisa, vástago, carrera y montaje) y plano si lo tienes. Por WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay} o por correo.` },
   { q: "¿Hacen el cambio de sellos de cilindros hidráulicos?", a: "Sí. Cambiamos el kit de sellos según las medidas del cilindro." },
   { q: "¿Fabrican un cilindro hidráulico si ya no existe el original?", a: "Sí. Lo fabricamos a la medida a partir de un plano, una muestra o las medidas. El vástago se recupera o se fabrica nuevo, según el daño." },
   { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },
@@ -140,7 +140,7 @@ export function IndustrialServicePage({ service: s }: { service: Service }) {
         </Reveal>
       </Band>
 
-      <FaqBlock items={hidraulico ? HIDRAULICO_FAQS : [...landingFaqs({ name: s.name, datos: s.information, referencePhotos: false, address: CONTACT.address, hours: CONTACT.hours }), { q: "¿Cuánto tarda la entrega?", a: ENTREGA }]} kicker={`${n(4)} · Preguntas frecuentes`} title={`Sobre ${s.name.toLowerCase()}`} tone="light" />
+      <FaqBlock items={hidraulico ? HIDRAULICO_FAQS : [{ q: "¿Tienen torno y fresadora en Santo Domingo?", a: "Sí. El taller de Dynatech Ingeniería SRL, en Santo Domingo, mecaniza con torno y fresadora bajo plano o muestra. Cotiza enviando el plano o fotos de la pieza por WhatsApp o correo." }, ...landingFaqs({ name: s.name, datos: s.information, referencePhotos: false, address: CONTACT.address, hours: CONTACT.hours }), { q: "¿Cuánto tarda la entrega?", a: ENTREGA }]} kicker={`${n(4)} · Preguntas frecuentes`} title={`Sobre ${s.name.toLowerCase()}`} tone="light" />
 
       <RelatedGrid kicker="Relacionado" title="Otros servicios del taller" id="servicio-relacionado" items={related} />
 

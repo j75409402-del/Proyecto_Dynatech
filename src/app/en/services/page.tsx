@@ -14,14 +14,15 @@ import Link from "next/link";
 import { ArrowUpRight, Cog, Factory, FileText, RotateCcw, Settings2, ShieldCheck, Wrench } from "lucide-react";
 import { whatsappService } from "@/lib/whatsapp";
 
-const DESCRIPTION = "Repair and rebuild of pneumatic cylinders in the DR: seal replacement, rods and components.";
+const DESCRIPTION = "Pneumatic cylinder repair and rebuild in Santo Domingo: seal replacement, rods and components. Quote with a photo or a part number on WhatsApp or by email.";
 
 export const metadata: Metadata = {
-  ...englishMetadata("Pneumatic cylinder repair and fabrication in the DR", DESCRIPTION, "/servicios"),
+  ...englishMetadata("Pneumatic cylinder repair in Santo Domingo", DESCRIPTION, "/servicios"),
   keywords: ["pneumatic cylinder repair", "pneumatic cylinder rebuild", "seal replacement", "pneumatic cylinders in the Dominican Republic"],
 };
 
 const FAQS = [
+  { q: "Where do you repair pneumatic cylinders in Santo Domingo?", a: "At the Dynatech Ingeniería SRL shop in Santo Domingo. We repair and rebuild: seal replacement, rods and components. Quote with a photo of the cylinder or the part number on WhatsApp or by email." },
   { q: "How long does a pneumatic cylinder repair take?", a: "It depends on spare-part availability and how complex the damage is. After the technical inspection we give you an estimated time together with the quote." },
   { q: "Do you repair cylinders that are no longer made, or very old ones?", a: "Yes. When the original spare is not available, we fabricate the component (rod, barrel, cap or piston) to measure from the original cylinder or from a drawing." },
   { q: "Can I send only the drawing, without the physical cylinder?", a: "Yes. We fabricate from a drawing. Send the technical specifications and we will quote the complete fabrication." },
@@ -32,7 +33,8 @@ const FAQS = [
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  serviceType: "Fabrication, repair and rebuild of pneumatic cylinders",
+  name: "Pneumatic cylinder repair in Santo Domingo",
+  serviceType: "Repair and rebuild of pneumatic cylinders",
   provider: { "@id": `${SITE.url}/#business` },
   areaServed: AREA_SERVED_RD_EN,
   description: DESCRIPTION,
@@ -75,8 +77,8 @@ export default function EnglishServicesPage() {
         locale="en"
         crumbs={[{ label: "Services" }]}
         kicker="Shop · Cylinder repair"
-        title="Cylinder repair"
-        lead={<p>Leaks, wear or impact damage.</p>}
+        title="Pneumatic cylinder repair in Santo Domingo"
+        lead={<p>Leaks, wear or impact damage. Quote with a photo of the cylinder or the part number on WhatsApp or <a href="/correo?lang=en" className="font-semibold text-signal underline decoration-signal underline-offset-4">email</a>.</p>}
         quoteHref={quote}
         secondary={{ href: "#proceso", label: "The process" }}
         note={<><>Photo and nameplate. </><Link href="/en/hydraulic-cylinders" className="underline underline-offset-4">Hydraulic</Link></>}

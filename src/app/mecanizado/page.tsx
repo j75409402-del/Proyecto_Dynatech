@@ -4,9 +4,9 @@ import { SERVICIOS_ADICIONALES } from "@/lib/servicios";
 import { commercialMetadata } from "@/lib/seo";
 
 const service = SERVICIOS_ADICIONALES[1];
-const title = "Taller industrial en Santo Domingo. Cotiza por WhatsApp";
+const title = "Torno y fresadora en Santo Domingo · Dynatech";
 const description =
-  "Taller industrial en Santo Domingo con torno y fresadora. Mecanizamos piezas bajo plano o muestra. Cotiza por WhatsApp y te confirmamos alcance y plazo.";
+  "Torno y fresadora en Santo Domingo. Mecanizamos piezas bajo plano o muestra. Cotiza con el plano o fotos por WhatsApp o correo.";
 export const metadata: Metadata = {
   ...commercialMetadata(title, description, `/${service.slug}`),
   title: { absolute: title },

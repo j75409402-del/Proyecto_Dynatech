@@ -6,8 +6,8 @@ import { englishMetadata } from "@/lib/seo";
 import { getSolucion } from "@/lib/soluciones";
 
 const solucion = getSolucion("instrumentacion");
-const title = "Industrial instrumentation supplier in the Dominican Republic · Dynatech";
-const description = "Industrial instrumentation supplier in Santo Domingo: pressure gauges, pressure transmitters, thermometers and thermowells. Supply only.";
+const title = "Industrial instrumentation in Santo Domingo · Dynatech";
+const description = "Industrial instrumentation in Santo Domingo, Dominican Republic: gauges, transmitters and thermometers. Quote with a part number or a label photo on WhatsApp or by email.";
 
 export const metadata: Metadata = englishMetadata(title, description, "/instrumentacion", solucion.image);
 
@@ -16,8 +16,9 @@ export default function Page() {
     <SolucionPage
       locale="en"
       solucion={solucion}
+      schemaName={title}
       headline="Looking for an instrumentation supplier in the Dominican Republic?"
-      lead={<p>Pressure gauges, switches and transmitters, thermometers and thermowells, by quote.</p>}
+      lead={<p>Pressure gauges, switches and transmitters, thermometers and thermowells, for plants in the Dominican Republic. Quote by sending the part number or a photo of the label on WhatsApp or <a href="/correo?lang=en" className="font-semibold text-signal underline decoration-signal underline-offset-4">email</a>.</p>}
       destacado={<LineSupply id="instrumentacion-suministro" entrega={ENTREGA_LINEA_EN} kicker="Supply" title="What we supply" linkLabel="View in the catalog" items={[
         { label: "Pressure", text: "Bourdon-tube gauges, pressure switches and transmitters.", href: "/en/instrumentation#presion" },
         { label: "Temperature", text: "Thermometers, pocket thermometers and thermowells.", href: "/en/instrumentation#temperatura" },

@@ -16,12 +16,13 @@ import { ENTREGA_LINEA, ENVIO_FAQ, ENVIO_PAIS } from "@/lib/entrega";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 
 const title = LINEA_CILINDROS;
+const seoTitle = "Cilindros y botellas neumáticas en Santo Domingo";
 const description =
-  "Fabricación y reparación de cilindros neumáticos en Santo Domingo. Los hidráulicos se reparan y fabrican en el mismo taller, como complemento. Plano, muestra o medidas. Cotiza por WhatsApp.";
+  "Cilindros neumáticos, botellas neumáticas y cilindro de aire en Santo Domingo. Fabricación y reparación. Cotiza con código o foto por WhatsApp o correo.";
 
 export const metadata: Metadata = {
-  ...commercialMetadata(title, description, "/cilindros-neumaticos"),
-  title: { absolute: title },
+  ...commercialMetadata(seoTitle, description, "/cilindros-neumaticos"),
+  title: { absolute: seoTitle },
   description,
   alternates: alternatesFor("/cilindros-neumaticos"),
 };
@@ -69,6 +70,7 @@ const EMBARCACIONES =
 /** Solo hechos ya publicados en esta página y en /servicios (WEB-020). */
 const FAQS: Faq[] = [
   { q: "¿Dónde comprar cilindros neumáticos en Santo Domingo?", a: "Puedes comprar cilindros neumáticos en Santo Domingo en Dynatech Ingeniería SRL. Trabajamos ISO, de tirantes, compactos, mini redondos y guiados." },
+  { q: "¿Dónde comprar botellas neumáticas en Santo Domingo?", a: "En Dynatech Ingeniería SRL. Las botellas neumáticas son cilindros neumáticos, también llamados cilindro de aire: doble y simple efecto, compactos, ISO, de tirantes, mini y guiados. Cotiza con código o foto por WhatsApp o correo." },
   { q: "¿Qué datos necesito enviar?", a: "Con cualquiera de estos datos podemos empezar: plano, muestra, medidas, fotos o el código. Lo mínimo: diámetro x carrera o una foto del cilindro y su placa." },
   { q: "¿Fabrican en milímetros y en pulgadas?", a: "Sí. Fabricamos el cilindro a partir de tu plano, una muestra o tus medidas, en milímetros o en pulgadas." },
   { q: "¿Pueden fabricarlo si el original ya no se consigue?", a: "Sí. Fabricamos cilindros completos a medida, incluso cuando el original ya no está disponible." },
@@ -84,7 +86,7 @@ const FAQS: Faq[] = [
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: LINEA_CILINDROS,
+  name: seoTitle,
   serviceType: LINEA_CILINDROS,
   provider: { "@id": `${SITE.url}/#business` },
   areaServed: AREA_SERVED_RD,
@@ -134,7 +136,7 @@ export default function CilindrosNeumaticosPage() {
               ))}
             </ul>
           </div>
-          <p className="ta-intro">Puedes comprar cilindros neumáticos en Santo Domingo en Dynatech Ingeniería SRL. Trabajamos ISO, de tirantes, compactos, mini redondos y guiados. Fabricamos a partir de tu plano, una muestra o tus medidas, y también suministramos piezas originales Festo y SMC por código.</p>
+          <p className="ta-intro">Puedes comprar cilindros neumáticos en Santo Domingo en Dynatech Ingeniería SRL. Trabajamos ISO, de tirantes, compactos, mini redondos y guiados. Fabricamos a partir de tu plano, una muestra o tus medidas, y también suministramos piezas originales Festo y SMC por código. En el país también se buscan como botellas neumáticas o cilindro de aire. Cotiza enviando el código o una foto de la etiqueta por WhatsApp o <a href="/correo">correo</a>, desde Santo Domingo, República Dominicana. Si el cilindro está dañado, mira la <Link href="/servicios">reparación de cilindros neumáticos</Link>.</p>
         </div>
       </section>
 

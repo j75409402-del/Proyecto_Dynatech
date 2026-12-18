@@ -33,8 +33,8 @@ export function EnglishShop({ kind }: { kind: "hydraulic" | "shop" }) {
     name: hydraulic ? "Hydraulic cylinder fabrication and repair in the Dominican Republic" : "Industrial machine shop in the Dominican Republic",
     serviceType: name,
     description: hydraulic
-      ? "Repair and fabrication of hydraulic cylinders in the Dominican Republic. Send photos, a drawing or a sample on WhatsApp and we will quote it."
-      : "Machine-shop work with a lathe and a milling machine from a drawing or a sample in Santo Domingo, Dominican Republic. Send the drawing or photos of the part on WhatsApp and we will quote it.",
+      ? "Repair and fabrication of hydraulic cylinders in Santo Domingo, Dominican Republic. Drawing, photo or sample. Quote on WhatsApp or by email."
+      : "Lathe and milling machine in Santo Domingo. We machine parts from a drawing or a sample. Quote with the drawing or photos on WhatsApp or by email.",
     url: `${SITE.url}${path}`,
     provider: { "@id": `${SITE.url}/#business` },
     areaServed: AREA_SERVED_RD_EN,
@@ -47,7 +47,8 @@ export function EnglishShop({ kind }: { kind: "hydraulic" | "shop" }) {
     { href: "/en/seals-and-components", title: "Seals and components", desc: "Seal kits, rods and custom components.", image: "/products/kit-sello-cilindro-neumatico.jpg", label: "View seals and components" },
   ];
   const machineFaqs: Faq[] = [
-    { q: "How do I quote machine-shop work?", a: "On WhatsApp. Attach a photo, a part number or a drawing." },
+    { q: "Do you have a lathe and a milling machine in Santo Domingo?", a: "Yes. The Dynatech Ingeniería SRL shop in Santo Domingo machines parts on a lathe and a milling machine from a drawing or a sample. Quote by sending the drawing or photos of the part on WhatsApp or by email." },
+    { q: "How do I quote machine-shop work?", a: "On WhatsApp or by email. Attach a photo, a part number or a drawing." },
     { q: "What details?", a: "A drawing, or photos of the part with a size reference; measurements and units; material if you know it; quantity; city and the date you need them." },
     { q: "Free zones?", a: "Yes. Private companies and free zones." },
     ENVIO_FAQ_EN,
@@ -63,7 +64,7 @@ export function EnglishShop({ kind }: { kind: "hydraulic" | "shop" }) {
         crumbs={[{ label: "Services", href: "/en/services" }, { label: name }]}
         kicker={hydraulic ? "Shop · Hydraulics" : "Shop · Machine shop"}
         title={name}
-        lead={<p>{hydraulic ? "Dynatech Ingeniería SRL fabricates and repairs hydraulic cylinders in the Dominican Republic. Drawing, photo or sample." : "Dynatech Ingeniería SRL machines parts in the Dominican Republic on a lathe and a milling machine. Drawing or sample."}</p>}
+        lead={<p>{hydraulic ? "Dynatech Ingeniería SRL fabricates and repairs hydraulic cylinders in Santo Domingo, Dominican Republic. Drawing, photo or sample. Quote on WhatsApp or by email." : "Lathe and milling machine in Santo Domingo. Dynatech Ingeniería SRL machines parts from a drawing or a sample. Quote on WhatsApp or by email."}</p>}
         quoteHref={mainQuote}
         secondary={{ href: "#datos", label: "What to send" }}
         note={hydraulic ? "Photos of the cylinder or the drawing." : "A drawing, or photos with a size reference."}

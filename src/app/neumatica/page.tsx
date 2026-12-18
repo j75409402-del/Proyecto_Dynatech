@@ -14,15 +14,15 @@ import type { Faq } from "@/components/page/FaqBlock";
 
 const solucion = getSolucion("neumatica");
 
-const TITLE = "Proveedor de neumática en República Dominicana · Dynatech";
-const DESCRIPTION =
-  "Suplidor de neumática industrial en Santo Domingo: cilindros, válvulas y electroválvulas, FRL, conexiones y mangueras. Originales Festo y SMC por código.";
+const TITLE = "Neumática industrial en Santo Domingo · Dynatech";
+const DESCRIPTION = solucion.metaDescription;
 
 /** Confirmado por el dueño: sin cifras de plazo ni país de origen. */
 const ENTREGA =
   "Entrega inmediata cuando hay existencia, o importación cuando no; disponibilidad y plazo se confirman en la cotización.";
 
 const FAQS: Faq[] = [
+  { q: "¿Dónde comprar neumática en Santo Domingo?", a: "En Dynatech Ingeniería SRL. Electroválvulas, válvulas neumáticas, unidades FRL, conexiones y mangueras, desde Santo Domingo para toda República Dominicana. Cotiza enviando el código o una foto de la etiqueta por WhatsApp o correo." },
   { q: "¿Dynatech vende electroválvulas en RD?", a: "Sí. Válvulas solenoides y direccionales 2/2, 3/2, 5/2 y 5/3, bajo cotización desde Santo Domingo." },
   { q: "¿Consiguen repuestos originales Festo o SMC en RD?", a: "Sí. Suministramos piezas originales Festo y SMC por código. Cotizamos exactamente el código que nos envías." },
   { q: "¿Tienen equivalentes a Festo o SMC?", a: "Cotizamos la pieza original por código. Si no está disponible, ofrecemos otra marca de primera calidad." },
@@ -55,7 +55,7 @@ const localBusinessJsonLd = {
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "12:00" },
   ],
-  knowsAbout: ["Neumática industrial", "Cilindros neumáticos", "Válvulas solenoides", "Unidades FRL", "Reparación de cilindros neumáticos", "Piezas originales Festo", "Piezas originales SMC"],
+  knowsAbout: ["Neumática industrial", "Cilindros neumáticos", "Botellas neumáticas", "Electroválvulas", "Válvulas solenoides", "Unidades FRL", "Conexiones neumáticas", "Mangueras neumáticas", "Reparación de cilindros neumáticos", "Piezas originales Festo", "Piezas originales SMC"],
 };
 
 export const metadata: Metadata = {
@@ -145,8 +145,9 @@ export default function NeumaticaPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }} />
       <SolucionPage
         solucion={solucion}
+        schemaName={TITLE}
         headline="¿Buscas un proveedor de neumática en República Dominicana?"
-        lead={<p>Cilindros, válvulas, unidades FRL, conexiones y mangueras, para empresas privadas y zonas francas.</p>}
+        lead={<p>Cilindros, electroválvulas, unidades FRL, conexiones y mangueras, para empresas privadas y zonas francas en Santo Domingo. Cotiza enviando el código o una foto de la etiqueta por WhatsApp o <a href="/correo" className="font-semibold text-signal underline decoration-signal underline-offset-4">correo</a>.</p>}
         destacado={<><NeumaticaTexto /><CilindrosDestacado /></>}
         faqItems={FAQS}
       />

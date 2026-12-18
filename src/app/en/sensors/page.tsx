@@ -24,8 +24,8 @@ const COMUNES = [
 const HERO = "/sensores/sensores-inductivos.webp";
 const HERO_ALT = "Industrial inductive proximity sensors in several sizes";
 const solucion = getSolucion("sensores");
-const title = "Industrial sensors in Santo Domingo · Quote";
-const description = "Sensors for plant maintenance and purchasing in Santo Domingo: inductive and photoelectric sensors for production lines. Quote on WhatsApp.";
+const title = "Industrial sensors in Santo Domingo · Dynatech";
+const description = "Industrial inductive, capacitive and photoelectric sensors, limit switches and proximity sensors in Santo Domingo. Quote with a part number or a label photo on WhatsApp or by email.";
 
 export const metadata: Metadata = {
   ...englishMetadata(title, description, "/sensores", HERO),
@@ -37,9 +37,10 @@ export default function Page() {
     <SolucionPage
       locale="en"
       solucion={solucion}
+      schemaName={title}
       heroImage={{ src: HERO, alt: HERO_ALT, fit: "cover" }}
       headline="Looking for an industrial sensor supplier in the Dominican Republic?"
-      lead={<p>Inductive, photoelectric, capacitive and more, by quote.</p>}
+      lead={<p>Inductive, capacitive and photoelectric sensors, limit switches and proximity sensors, for plants in the Dominican Republic. Quote by sending the part number or a photo of the label on WhatsApp or <a href="/correo?lang=en" className="font-semibold text-signal underline decoration-signal underline-offset-4">email</a>.</p>}
       destacado={
         <>
           <Band tone="white" id="sensores-comunes" labelledBy="sensores-comunes-titulo">
@@ -64,6 +65,7 @@ export default function Page() {
         </>
       }
       faqItems={[
+        { q: "Where do I buy industrial sensors in Santo Domingo?", a: "From Dynatech Ingeniería SRL. Inductive, capacitive and photoelectric sensors, limit switches and proximity sensors, plus pressure. Quote with the part number or a photo of the label on WhatsApp or by email." },
         { q: "Where do I buy inductive and photoelectric sensors in Santo Domingo?", a: "You can buy inductive and photoelectric sensors in Santo Domingo from Dynatech Ingeniería SRL. Photoelectric sensors for production lines include diffuse, through-beam and retro-reflective." },
         { q: "Which sensors do you supply?", a: "Inductive from M8 to M30, PNP or NPN, NO/NC and M12 connector; capacitive; diffuse, through-beam, retro-reflective and fiber-optic photoelectric; limit switches; ultrasonic; magnetic cylinder sensors; pressure switches and transmitters; J and K thermocouples and PT100 RTDs." },
         { q: "Do you install or program?", a: "No. For sensors we only supply. No installation, programming, maintenance or commissioning." },

@@ -11,8 +11,8 @@ import { Band, SectionHead, OfferGrid, QuoteButton } from "@/components/page/Blo
 import { CylinderRelated } from "@/components/industrial/CylinderRelated";
 import { ENTREGA_LINEA_EN, ENVIO_FAQ_EN, HOURS_EN } from "@/lib/i18n/copy";
 
-const title = "Seal supplier for pneumatic cylinders in the Dominican Republic · Dynatech";
-const description = "Supplier of seal kits, rods and custom components for pneumatic cylinders in Santo Domingo. Quote with a part number, a photo or a sample.";
+const title = "Cylinder seals in Santo Domingo · Dynatech";
+const description = "Seals for pneumatic cylinders in Santo Domingo: kits from 32 to 100 mm, rods and components. Quote with a part number or a photo on WhatsApp or by email.";
 
 export const metadata: Metadata = englishMetadata(title, description, "/sellos-y-componentes");
 
@@ -38,7 +38,7 @@ export default function Page() {
         crumbs={[{ label: "Seals and components" }]}
         kicker="Spare parts for pneumatic cylinders"
         title={<>Seal kits and components <span className="text-signal">for pneumatic cylinders</span></>}
-        lead={<p>Seal kits from 32 to 100 mm, chrome rods and custom components.</p>}
+        lead={<p>Seals for pneumatic cylinders in Santo Domingo: kits from 32 to 100 mm, chrome rods and custom components. Quote with a part number or a photo on WhatsApp or <a href="/correo?lang=en" className="font-semibold text-signal underline decoration-signal underline-offset-4">email</a>.</p>}
         quoteHref={quoteHref("Seal kits", undefined, "en")}
         secondary={{ href: "#medidas", label: "See which measurements to send" }}
         note="Say whether your measurements are in mm or inches, and the quantity."

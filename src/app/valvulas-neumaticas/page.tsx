@@ -13,8 +13,8 @@ import { whatsappService } from "@/lib/whatsapp";
 
 const neumatica = getSolucion("neumatica");
 const sub = neumatica.subcategorias.find((item) => item.id === "valvulas")!;
-const title = "Suplidor de electroválvulas en República Dominicana · Dynatech";
-const description = "Suplidor de válvulas neumáticas y electroválvulas en Santo Domingo: 3/2, 5/2 y 5/3. Bobinas de 24 VDC y 110 VAC. Originales Festo y SMC por código.";
+const title = "Electroválvulas en Santo Domingo · Dynatech";
+const description = "Electroválvulas y válvulas neumáticas en Santo Domingo: 2/2, 3/2, 5/2 y 5/3. Bobinas 24 VDC y 110 VAC. Cotiza con código o foto por WhatsApp o correo.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -43,7 +43,7 @@ export default function ValvulasNeumaticasPage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Suministro de válvulas neumáticas bajo cotización",
+    name: title,
     description,
     url: `${SITE.url}/valvulas-neumaticas`,
     provider: { "@id": `${SITE.url}/#business` },
@@ -55,8 +55,8 @@ export default function ValvulasNeumaticasPage() {
       <PageHero
         crumbs={[{ label: "Neumática", href: "/neumatica" }, { label: "Válvulas neumáticas" }]}
         kicker="Neumática industrial · Válvulas"
-        title="Suplidor de válvulas neumáticas y electroválvulas"
-        lead={<p>Válvulas 3/2, 5/2 y 5/3 y electroválvulas de 24 VDC y 110 VAC, bajo cotización.</p>}
+        title="Electroválvulas y válvulas neumáticas en Santo Domingo"
+        lead={<p>Válvulas 2/2, 3/2, 5/2 y 5/3 y electroválvulas de 24 VDC y 110 VAC. Cotiza enviando el código o una foto de la etiqueta por WhatsApp o <a href="/correo" className="font-semibold text-signal underline decoration-signal underline-offset-4">correo</a>.</p>}
         quoteHref={whatsappService("componente", sub.title)}
         secondary={{ href: "#tipos", label: "Ver catálogo de la línea" }}
         note="Envía el código o una foto de la etiqueta. Si no lo tienes, una foto de la válvula y sus conexiones basta para empezar."
@@ -84,6 +84,7 @@ export default function ValvulasNeumaticasPage() {
       />
 
       <FaqBlock items={[
+        { q: "¿Dónde comprar electroválvulas en Santo Domingo?", a: "En Dynatech Ingeniería SRL. Electroválvulas y válvulas neumáticas 2/2, 3/2, 5/2 y 5/3, con bobinas de 24 VDC y 110 VAC. Cotiza con el código o una foto de la etiqueta por WhatsApp o correo." },
         { q: "¿Dynatech es suplidor de electroválvulas en RD?", a: "Sí. Somos suplidor de electroválvulas y válvulas neumáticas 3/2, 5/2 y 5/3, con bobinas de 24 VDC y 110 VAC, bajo cotización desde Santo Domingo." },
         { q: "¿Consiguen válvulas originales Festo o SMC?", a: "Sí. Cotizamos la pieza original por código. Si no está disponible, ofrecemos otra marca de primera calidad." },
         { q: "¿Cuánto tarda la entrega?", a: ENTREGA_LINEA },

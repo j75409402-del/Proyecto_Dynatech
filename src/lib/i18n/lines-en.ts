@@ -56,7 +56,7 @@ const LINES: Record<string, LineText> = {
     short: "Valves, FRL units, fittings and hose.",
     description: "Compressed-air components. Part number or photo.",
     metaDescription:
-      "Industrial pneumatics in the Dominican Republic: valves, connectors, fittings, FRL units, hose, cylinders and accessories, by quote.",
+      "Solenoid valves, pneumatic valves, FRL units, fittings and hose in Santo Domingo. Quote with a part number or a label photo on WhatsApp or by email.",
     ctaTitle: "Quote pneumatics",
     imageAlt: "Pneumatic cylinders, hose and valve, no brand names",
     ejemplos: ["Pneumatic cylinders", "Valves", "Connectors", "Fittings", "FRL units", "Seal kits"],
@@ -129,7 +129,7 @@ const LINES: Record<string, LineText> = {
     short: "Contactors, relays and protection.",
     description: "Panel components. Reference or photo.",
     metaDescription:
-      "Industrial electrical controls in the Dominican Republic: quote contactors, relays, breakers, fuses, push buttons and timers with a reference or a photo.",
+      "Industrial controls in Santo Domingo: contactor with thermal overload, breakers and push buttons. Quote with a part number or a label photo on WhatsApp or by email.",
     ctaTitle: "Quote electrical control",
     imageAlt: "Contactors, breaker and push buttons, no brand names",
     ejemplos: ["Contactors", "Relays", "Breakers", "Fuses", "Push buttons"],
@@ -187,7 +187,7 @@ const LINES: Record<string, LineText> = {
     short: "Inductive, photoelectric and pressure.",
     description: "Part and position detection. Supply only.",
     metaDescription:
-      "Industrial sensors in the Dominican Republic: inductive, capacitive, photoelectric, photocells, magnetic, pressure and temperature, by quote.",
+      "Industrial inductive, capacitive and photoelectric sensors, limit switches and proximity sensors in Santo Domingo. Quote with a part number or a label photo on WhatsApp or by email.",
     ctaTitle: "Quote a sensor",
     imageAlt: "Industrial sensors and a connector, no brand names",
     ejemplos: ["Inductive", "Photoelectric", "Capacitive", "Photocells", "Pressure"],
@@ -240,7 +240,7 @@ const LINES: Record<string, LineText> = {
     short: "Pressure and temperature.",
     description: "Gauges, transmitters and thermometers.",
     metaDescription:
-      "Industrial instrumentation in the Dominican Republic: pressure gauges, transmitters and switches, thermometers and thermowells.",
+      "Industrial instrumentation in Santo Domingo, Dominican Republic: gauges, transmitters and thermometers. Quote with a part number or a label photo on WhatsApp or by email.",
     ctaTitle: "Quote instrumentation",
     imageAlt: "Pressure gauge and temperature probe, no brand names",
     ejemplos: ["Pressure gauges", "Thermometers", "Pressure switches", "Thermowells"],
@@ -275,7 +275,7 @@ const LINES: Record<string, LineText> = {
     short: "Cartridge, thermocouples and RTD.",
     description: "Heating and measurement. Built to a specification as well.",
     metaDescription:
-      "Industrial electric heating elements in the Dominican Republic: cartridge heaters, thermocouples, RTDs and resistance wire. Quoted from your specification.",
+      "Industrial heater fabrication in Santo Domingo: cartridge, band and tubular heaters. Quote on WhatsApp or by email.",
     ctaTitle: "Quote heating elements",
     imageAlt: "Cartridge heaters and a thermocouple, no brand names",
     ejemplos: ["Cartridge heaters", "Thermocouples", "RTD", "Resistance wire"],
