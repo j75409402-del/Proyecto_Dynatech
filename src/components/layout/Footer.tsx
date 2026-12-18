@@ -14,7 +14,7 @@ import { hoursLines } from "@/components/page/TrustStrip";
 const solutionLinks = [...PRIMARY_LINES, ...SUPPLY_LINE_LINKS];
 
 /** Taller y componentes, después de las líneas de la barra. */
-const serviceLinks = SECONDARY_NAV.filter((link) => link.href !== "/nosotros" && link.href !== "/contacto" && link.href !== "/instrumentacion");
+const serviceLinks = SECONDARY_NAV.filter((link) => link.href !== "/nosotros" && link.href !== "/contacto");
 
 const companyLinks = [
   { label: "Nosotros",               href: "/nosotros" },
@@ -32,11 +32,9 @@ export async function Footer() {
   const requestHeaders = await headers();
   const english = requestHeaders.get("x-locale") === "en";
   const locale = english ? "en" as const : "es" as const;
-  const products = english
-    ? [...PRIMARY_LINES_EN, { label: "Instrumentation", href: "/en/instrumentation" }]
-    : solutionLinks;
+  const products = english ? PRIMARY_LINES_EN : solutionLinks;
   const services = english
-    ? SECONDARY_NAV_EN.filter((link) => !["/en/about", "/en/contact", "/en/instrumentation"].includes(link.href))
+    ? SECONDARY_NAV_EN.filter((link) => !["/en/about", "/en/contact"].includes(link.href))
     : serviceLinks;
   const company = english
     ? [
