@@ -240,7 +240,7 @@ export function Navbar() {
             </a>
           </div>
 
-          <LanguageSwitch className="lg:hidden" />
+          <LanguageSwitch className="xl:hidden" />
           <button
             ref={menuButtonRef}
             className="lg:hidden grid h-11 w-11 place-items-center text-surface -mr-2"
@@ -265,7 +265,7 @@ export function Navbar() {
                 </Link>
               </li>
             ))}
-            <li className="ml-auto"><LanguageSwitch /></li>
+            <li className="ml-auto max-xl:hidden"><LanguageSwitch /></li>
           </ul>
         </nav>
       </div>

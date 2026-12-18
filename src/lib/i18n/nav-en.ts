@@ -3,14 +3,14 @@ export const PRIMARY_LINES_EN = [
   { href: "/en/pneumatic-cylinders", label: "Pneumatic and hydraulic cylinder fabrication and repair" },
   { href: "/en/pneumatics", label: "Pneumatics" },
   { href: "/en/sensors", label: "Sensors" },
+  { href: "/en/instrumentation", label: "Instrumentation" },
   { href: "/en/electrical-control", label: "Electrical control" },
   { href: "/en/electric-heating-elements", label: "Electric heating elements" },
   { href: "/en/industrial-machine-shop", label: "Parts machining" },
 ] as const;
 
-/** Same pages as SECONDARY_NAV, outside the main bar. Instrumentation stays here. */
+/** Same pages as SECONDARY_NAV, outside the main bar. */
 export const SECONDARY_NAV_EN = [
-  { href: "/en/instrumentation", label: "Instrumentation" },
   { href: "/en/hydraulic-cylinders", label: "Hydraulic cylinders" },
   { href: "/en/services", label: "Repair and rebuild" },
   { href: "/en/about", label: "About" },
