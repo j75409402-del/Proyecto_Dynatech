@@ -1,5 +1,7 @@
 # Solicitudes por correo — 2 de octubre de 2026
 
+> 17-dic-2026: el correo comercial público es `cotizaciones.dynatech@outlook.com`. El aviso de los formularios sigue saliendo a `LEAD_NOTIFY_EMAIL` en Vercel; esa variable no se cambió en este PR y debe apuntar a este buzón.
+
 > 2-nov-2026: el correo comercial público es `dynatechventas01@outlook.com`. Pie, portada, contacto y páginas legales enlazan a `/correo` (no a un mailto directo). `/correo` responde 307 con asunto `Cotización desde dynatech.com.do – <pieza, línea o página>` y cuerpo `Enviado desde: <página>`, más los campos Empresa, Pieza/modelo y Cantidad. El registro (`channel=email` en `whatsapp_clicks` y el evento `email_click` de Vercel) no retrasa esa redirección. La migración no está aplicada. `LEAD_NOTIFY_EMAIL` y `NEXT_PUBLIC_CONTACT_EMAIL` en Vercel no se modificaron en este cambio.
 
 ## Comportamiento preparado

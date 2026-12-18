@@ -37,7 +37,7 @@ export function emailHref(context?: { item?: string; linea?: string; lang?: "en"
 const CONTACT_DETAILS = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "18092844336",
   whatsappDisplay: "+1 (809) 284-4336",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "dynatechventas01@outlook.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "cotizaciones.dynatech@outlook.com",
   /** Llamadas. El 809-284-4336 es solo WhatsApp y no se publica como tel:. */
   phone: "+1 (809) 854-2800",
   /** Mismo número de llamadas (confirmado por el dueño, 15-oct-2026). */
@@ -46,7 +46,7 @@ const CONTACT_DETAILS = {
   address: "Av. Rómulo Betancourt 2158, Santo Domingo, República Dominicana",
   streetAddress: "Av. Rómulo Betancourt 2158",
   locality: "Santo Domingo",
-  hours: "Lunes a Viernes · 8:00 AM - 5:00 PM · Sábado · 8:00 AM - 12:00 PM",
+  hours: "Lunes a Viernes · 8:00 AM - 4:00 PM · Sábado · 8:00 AM - 12:00 PM",
 } as const;
 
 /** Proyección pública: hoy mantiene exactamente la dirección y horarios confirmados. */

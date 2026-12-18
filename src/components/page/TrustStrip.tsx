@@ -2,7 +2,7 @@ import { CONTACT, SITE } from "@/lib/constants";
 import { ENVIO_PAIS } from "@/lib/entrega";
 import { ENVIO_PAIS_EN, HOURS_EN } from "@/lib/i18n/copy";
 
-/** Horario corto a partir de CONTACT.hours ("Lunes a Viernes · 8:00 AM - 5:00 PM · Sábado · …"). */
+/** Horario corto a partir de CONTACT.hours ("Lunes a Viernes · 8:00 AM - 4:00 PM · Sábado · …"). */
 export function shortHours(hours: string = CONTACT.hours) {
   const [weekdays, weekdayHours, saturday, saturdayHours] = hours.split(" · ");
   if (!saturdayHours) return hours;

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { leadClickMethod } from "../src/lib/lead-clicks.ts";
 
 const base = "https://www.dynatech.com.do/mecanizado";
-const ids = { whatsappDigits: "18092844336", callDigits: "18098542800", email: "dynatechventas01@outlook.com" };
+const ids = { whatsappDigits: "18092844336", callDigits: "18098542800", email: "cotizaciones.dynatech@outlook.com" };
 
 const whatsapp = [
   "https://wa.me/18092844336",
@@ -20,12 +20,12 @@ const whatsapp = [
 ];
 
 const email = [
-  "mailto:dynatechventas01@outlook.com",
-  "mailto:DynatechVentas01@outlook.com?subject=Cotizaci%C3%B3n&body=Hola",
+  "mailto:cotizaciones.dynatech@outlook.com",
+  "mailto:Cotizaciones.Dynatech@outlook.com?subject=Cotizaci%C3%B3n&body=Hola",
   "/correo",
   "/correo?item=Cilindro%20neum%C3%A1tico",
-  "https://mail.google.com/mail/?view=cm&fs=1&to=dynatechventas01@outlook.com&su=Cotizaci%C3%B3n&body=secreto",
-  "https://outlook.live.com/mail/0/deeplink/compose?to=dynatechventas01@outlook.com&subject=Cotizaci%C3%B3n&body=secreto",
+  "https://mail.google.com/mail/?view=cm&fs=1&to=cotizaciones.dynatech@outlook.com&su=Cotizaci%C3%B3n&body=secreto",
+  "https://outlook.live.com/mail/0/deeplink/compose?to=cotizaciones.dynatech@outlook.com&subject=Cotizaci%C3%B3n&body=secreto",
 ];
 
 const phone = [

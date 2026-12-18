@@ -1,6 +1,6 @@
 /** Shared English phrases. Spanish pages keep the strings already published in each file. */
 
-export const HOURS_EN = "Monday to Friday · 8:00 AM - 5:00 PM · Saturday · 8:00 AM - 12:00 PM";
+export const HOURS_EN = "Monday to Friday · 8:00 AM - 4:00 PM · Saturday · 8:00 AM - 12:00 PM";
 
 export const ENVIO_PAIS_EN = "We ship throughout the Dominican Republic";
 

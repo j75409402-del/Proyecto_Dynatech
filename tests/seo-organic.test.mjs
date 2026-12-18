@@ -30,7 +30,7 @@ try{
     assert.ok(schemas.some(s=>s['@type']==='BreadcrumbList'));
     assert.ok(schemas.some(s=>s['@type']==='Service'&&s.provider['@id']==='https://www.dynatech.com.do/#business'));
     assert.deepEqual(schemas.find(s=>s['@type']==='LocalBusiness').openingHoursSpecification, [
-      {'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'08:00',closes:'17:00'},
+      {'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'08:00',closes:'16:00'},
       {'@type':'OpeningHoursSpecification',dayOfWeek:['Saturday'],opens:'08:00',closes:'12:00'}
     ]);
     // AP-004: el CTA pasa por /cotizacion (medición) y termina en wa.me con el contexto.

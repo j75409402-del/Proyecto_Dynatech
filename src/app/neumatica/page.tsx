@@ -52,7 +52,7 @@ const localBusinessJsonLd = {
   },
   areaServed: AREA_SERVED_RD,
   openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "16:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "12:00" },
   ],
   knowsAbout: ["Neumática industrial", "Cilindros neumáticos", "Botellas neumáticas", "Electroválvulas", "Válvulas solenoides", "Unidades FRL", "Conexiones neumáticas", "Mangueras neumáticas", "Reparación de cilindros neumáticos", "Piezas originales Festo", "Piezas originales SMC"],
