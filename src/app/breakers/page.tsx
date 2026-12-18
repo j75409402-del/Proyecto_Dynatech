@@ -5,7 +5,7 @@ import { PageHero } from "@/components/page/PageHero";
 import { shortHours } from "@/components/page/TrustStrip";
 import { Band, SectionHead, OfferGrid, QuoteChecklist, RelatedGrid } from "@/components/page/Blocks";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
-import { CONTACT, SITE } from "@/lib/constants";
+import { CONTACT, SITE, phoneAndWhatsappLine } from "@/lib/constants";
 import { ENTREGA_LINEA, ENVIO_FAQ } from "@/lib/entrega";
 import { alternatesFor } from "@/lib/i18n/paths";
 import { AREA_SERVED_RD } from "@/lib/seo";
@@ -64,7 +64,7 @@ export default function BreakersPage() {
         lead={<p>Breakers industriales y breaker tipo DIN, de caja moldeada (MCCB) y de panel. Cotiza con el código o una foto de la etiqueta por WhatsApp o <a href="/correo" className="font-semibold text-signal underline decoration-signal underline-offset-4">correo</a>.</p>}
         quoteHref={QUOTE}
         secondary={{ href: "#tipos", label: "Ver tipos" }}
-        note={`WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay}. En esta línea solo suministramos.`}
+        note={`${phoneAndWhatsappLine()}. En esta línea solo suministramos.`}
         visual={
           <div className="flex h-full flex-col justify-center gap-5 bg-white p-8 text-surface">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-steel-300">Marcas comunes</p>
@@ -108,7 +108,7 @@ export default function BreakersPage() {
           { title: "Cantidad y ciudad de entrega" },
         ]}
         quoteHref={QUOTE}
-        note={`WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay}. Atención: ${shortHours()}.`}
+        note={`${phoneAndWhatsappLine()}. Atención: ${shortHours()}.`}
       />
 
       <FaqBlock items={FAQS} kicker="Preguntas" title="Sobre breakers" tone="light" />
@@ -123,7 +123,7 @@ export default function BreakersPage() {
       <QuoteCTA
         eyebrow="Breakers · Santo Domingo"
         title="Cotiza el breaker con una foto"
-        text={`Amperaje, polos, tensión y kA, o la foto de la etiqueta. WhatsApp (solo mensajes) ${CONTACT.whatsappDisplay}. Entregamos en todo el país.`}
+        text="Amperaje, polos, tensión y kA, o la foto de la etiqueta. Entregamos en todo el país."
         ctaLabel="Cotizar por WhatsApp"
         whatsappHref={QUOTE}
       />

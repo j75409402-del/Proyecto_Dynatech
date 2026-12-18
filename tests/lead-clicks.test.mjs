@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { leadClickMethod } from "../src/lib/lead-clicks.ts";
 
 const base = "https://www.dynatech.com.do/mecanizado";
-const ids = { whatsappDigits: "18092844336", callDigits: "18098542800", email: "cotizaciones.dynatech@outlook.com" };
+const ids = { whatsappDigits: "18092844336", callDigits: "18092844336", email: "cotizaciones.dynatech@outlook.com" };
 
 const whatsapp = [
   "https://wa.me/18092844336",
@@ -11,8 +13,6 @@ const whatsapp = [
   "https://api.whatsapp.com/send?phone=18092844336",
   "https://api.whatsapp.com/send/?phone=%2B1%20809%20284%204336&text=privado",
   "https://web.whatsapp.com/send?phone=18092844336",
-  "tel:+18092844336",
-  "tel:+1 (809) 284-4336",
   "/cotizacion",
   "/cotizacion?svc=neumatico-reparar&item=Cilindro",
   "/cotizacion/correo",
@@ -29,8 +29,8 @@ const email = [
 ];
 
 const phone = [
-  "tel:+18098542800",
-  "tel:+1 (809) 854-2800",
+  "tel:+18092844336",
+  "tel:+1 (809) 284-4336",
 ];
 
 const ignore = [
@@ -49,7 +49,9 @@ for (const href of whatsapp) assert.equal(leadClickMethod(href, base, ids), "wha
 for (const href of phone) assert.equal(leadClickMethod(href, base, ids), "phone", href);
 for (const href of email) assert.equal(leadClickMethod(href, base, ids), "email", href);
 for (const href of ignore) assert.equal(leadClickMethod(href, base, ids), null, href);
-assert.equal(leadClickMethod("https://wa.me/18098542800", base, ids), "whatsapp");
+assert.equal(leadClickMethod("https://wa.me/18090000000", base, ids), "whatsapp");
+assert.equal(leadClickMethod("tel:+18090000001", base, { ...ids, callDigits: "18090000001" }), "phone");
+assert.equal(leadClickMethod("tel:+18092844336", base, { ...ids, callDigits: "18090000001" }), "whatsapp");
 
 const pages = {
   "src/app/cilindros-neumaticos/page.tsx": {
@@ -79,6 +81,34 @@ for (const [file, copy] of Object.entries(pages)) {
   assert.ok([...copy.title].length >= copy.titleMin && [...copy.title].length <= copy.titleMax, `${[...copy.title].length} ${copy.title}`);
   assert.ok([...copy.description].length >= copy.descriptionMin && [...copy.description].length <= copy.descriptionMax, `${[...copy.description].length} ${copy.description}`);
   assert.equal(/CNC|sin inventario|prueba de funcionamiento/i.test(`${copy.title} ${copy.description}`), false);
+}
+
+assert.match(constants, /phone: PUBLIC_PHONE/);
+assert.match(constants, /whatsappDisplay: PUBLIC_PHONE/);
+assert.match(constants, /const PUBLIC_PHONE = "\+1 \(809\) 284-4336"/);
+assert.match(constants, /18092844336/);
+assert.match(constants, /cotizaciones\.dynatech@outlook\.com/);
+assert.match(constants, /8:00 AM - 4:00 PM/);
+
+function filesUnder(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === "node_modules" || entry.name === ".next") continue;
+      out.push(...filesUnder(full));
+    } else if (/\.(tsx?|mjs|css|json|html)$/.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+
+const repo = fileURLToPath(new URL("..", import.meta.url));
+const banned = ["854" + "-2800", "854" + "2800", "1809854" + "2800", "solo " + "mensajes", "messages " + "only", "mensajes, no " + "llamadas", "messages, no " + "calls", "WhatsApp " + "only"];
+for (const dir of ["src", "tests", "public"]) {
+  for (const file of filesUnder(path.join(repo, dir))) {
+    const text = fs.readFileSync(file, "utf8");
+    for (const needle of banned) assert.equal(text.includes(needle), false, `${path.relative(repo, file)} contiene «${needle}»`);
+  }
 }
 
 console.log("OK: generate_lead method para WhatsApp, llamadas, /cotizacion, mailto y correo");

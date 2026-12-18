@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { englishMetadata } from "@/lib/seo";
 import { CONTACT, MAPS_URL, SITE, emailHref } from "@/lib/constants";
-import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
+import { PhoneAndWhatsApp } from "@/components/layout/PhoneLinks";
 import { QuoteCTA } from "@/components/cta/QuoteCTA";
 import { PageHero } from "@/components/page/PageHero";
 import { Band, SectionHead, Steps } from "@/components/page/Blocks";
@@ -107,8 +107,7 @@ export default function EnglishAboutPage() {
             <div><dt>RNC</dt><dd>{SITE.rnc}</dd></div>
             <div><dt>{MAPS_URL ? "Address" : "Business location"}</dt><dd>{CONTACT.address}{MAPS_URL && (<a href={MAPS_URL} target="_blank" rel="noopener" className="contact-map">Directions <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>)}</dd></div>
             <div><dt>Business hours</dt><dd>{hoursLines(HOURS_EN).map((l) => <span key={l} className="block">{l}</span>)}</dd></div>
-            <div><dt>WhatsApp</dt><dd><WhatsAppOnlyLink locale="en" /></dd></div>
-            <div><dt>Calls</dt><dd><CallLink locale="en" /></dd></div>
+            <div><dt>Phone & WhatsApp</dt><dd><PhoneAndWhatsApp locale="en" showLabel={false} /></dd></div>
             <div><dt>Email</dt><dd><a href={emailHref({ lang: "en" })} className="[overflow-wrap:anywhere]">{CONTACT.email}</a></dd></div>
           </dl>
         </div>

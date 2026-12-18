@@ -9,7 +9,7 @@ export type LeadMethod = "whatsapp" | "email" | "phone";
 export type LeadIds = {
   /** Dígitos del WhatsApp oficial, sin signos. Ej. 18092844336. */
   whatsappDigits: string;
-  /** Dígitos del teléfono de llamadas. Ej. 18098542800. */
+  /** Dígitos del teléfono de llamadas. Hoy es el mismo número que WhatsApp. */
   callDigits?: string;
   /** Correo comercial, tal como está publicado. */
   email: string;
@@ -50,9 +50,12 @@ function isSalesEmail(url: URL, email: string) {
 }
 
 /**
- * `whatsapp` para wa.me, api.whatsapp.com (y el resto de hosts de WhatsApp),
- * un tel: legado al 809-284-4336 y los botones que pasan por /cotizacion
- * (redirigen a wa.me). `phone` para el tel: de llamadas +1 809 854 2800.
+ * `whatsapp` para wa.me, api.whatsapp.com (y el resto de hosts de WhatsApp)
+ * y los botones que pasan por /cotizacion (redirigen a wa.me).
+ * `phone` para el tel: del número público. Si llamadas y WhatsApp comparten
+ * dígitos, el tel: cuenta como llamada y el enlace de WhatsApp como whatsapp.
+ * Un tel: que solo coincide con el dígito de WhatsApp (y no con el de llamadas)
+ * sigue contando como whatsapp.
  * `email` para mailto del correo comercial, /correo y los
  * redactores de Gmail/Outlook que escriben a ese mismo buzón.
  */
@@ -71,8 +74,8 @@ export function leadClickMethod(href: string, base: string, ids: LeadIds): LeadM
   if (isWhatsappHost(host)) return "whatsapp";
   if (url.protocol === "tel:") {
     const dialed = digits(url.pathname);
-    if (whatsappDigits && dialed === whatsappDigits) return "whatsapp";
     if (callDigits && dialed === callDigits) return "phone";
+    if (whatsappDigits && dialed === whatsappDigits) return "whatsapp";
     return null;
   }
   if (isSalesEmail(url, email)) return "email";

@@ -34,14 +34,14 @@ export function emailHref(context?: { item?: string; linea?: string; lang?: "en"
   return q ? `/correo?${q}` : "/correo";
 }
 
+/** Único número público: llamadas (tel:) y WhatsApp (wa.me). */
+const PUBLIC_PHONE = "+1 (809) 284-4336";
+
 const CONTACT_DETAILS = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "18092844336",
-  whatsappDisplay: "+1 (809) 284-4336",
+  whatsappDisplay: PUBLIC_PHONE,
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "cotizaciones.dynatech@outlook.com",
-  /** Llamadas. El 809-284-4336 es solo WhatsApp y no se publica como tel:. */
-  phone: "+1 (809) 854-2800",
-  /** Mismo número de llamadas (confirmado por el dueño, 15-oct-2026). */
-  phone2: "+1 (809) 854-2800",
+  phone: PUBLIC_PHONE,
   /** Número 2158 confirmado por el dueño el 16-oct-2026. */
   address: "Av. Rómulo Betancourt 2158, Santo Domingo, República Dominicana",
   streetAddress: "Av. Rómulo Betancourt 2158",
@@ -54,8 +54,11 @@ export const PUBLIC_LOCATION = publicLocation(OPERATIONS.location, CONTACT_DETAI
 export const CONTACT = { ...CONTACT_DETAILS, ...PUBLIC_LOCATION };
 export const MAPS_URL = PUBLIC_LOCATION.mapUrl;
 
-/** El único número para llamar. El de WhatsApp no entra aquí. */
-export const CALL_PHONES = [CONTACT.phone2] as const;
+/** Texto visible del único número, para llamadas y WhatsApp. */
+export function phoneAndWhatsappLine(locale: "es" | "en" = "es") {
+  const label = locale === "en" ? "Phone & WhatsApp" : "Teléfono y WhatsApp";
+  return `${label}: ${CONTACT.phone}`;
+}
 
 /** Enlace tel: sin espacios ni signos de formato. */
 export function telHref(phone: string) {

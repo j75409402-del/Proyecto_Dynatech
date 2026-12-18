@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { headers } from "next/headers";
 import { CONTACT, MAPS_URL, SITE, SOCIAL, emailHref } from "@/lib/constants";
-import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
+import { PhoneAndWhatsApp } from "@/components/layout/PhoneLinks";
 import { ENVIO_PAIS } from "@/lib/entrega";
 import { ENVIO_PAIS_EN, HOURS_EN, QUOTE_WHATSAPP_EN } from "@/lib/i18n/copy";
 import { PRIMARY_LINES_EN, SECONDARY_NAV_EN } from "@/lib/i18n/nav-en";
@@ -141,12 +141,8 @@ export async function Footer() {
                 <dd>{english ? ENVIO_PAIS_EN : ENVIO_PAIS}</dd>
               </div>
               <div>
-                <dt>WhatsApp</dt>
-                <dd><WhatsAppOnlyLink locale={locale} /></dd>
-              </div>
-              <div>
-                <dt>{english ? "Calls" : "Llamadas"}</dt>
-                <dd><CallLink locale={locale} /></dd>
+                <dt>{english ? "Phone & WhatsApp" : "Teléfono y WhatsApp"}</dt>
+                <dd><PhoneAndWhatsApp locale={locale} showLabel={false} /></dd>
               </div>
               <div>
                 <dt>{english ? "Email" : "Correo"}</dt>

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { englishMetadata } from "@/lib/seo";
 import { Phone, Mail, MapPin, Clock, Truck, ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { CONTACT, MAPS_URL, SITE, emailHref } from "@/lib/constants";
-import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
+import { CONTACT, MAPS_URL, SITE, emailHref, telHref } from "@/lib/constants";
+import { whatsappHref } from "@/components/layout/PhoneLinks";
 import { ENVIO_PAIS_EN, HOURS_EN } from "@/lib/i18n/copy";
 import { whatsappGeneral } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -19,19 +19,18 @@ export const metadata: Metadata = englishMetadata(title, description, "/contacto
 function ContactPanel() {
   return (
     <div className="contact-panel">
-      <WhatsAppOnlyLink locale="en" className="contact-main">
-        <WhatsAppIcon className="h-7 w-7 shrink-0" />
-        <span>
-          <span className="contact-label">WhatsApp only (messages, no calls)</span>
-          <span className="contact-value">{CONTACT.whatsappDisplay}</span>
+      <div className="contact-main">
+        <Phone className="h-7 w-7 shrink-0" aria-hidden="true" />
+        <span className="min-w-0">
+          <span className="contact-label">Phone & WhatsApp</span>
+          <a href={telHref(CONTACT.phone)} className="contact-value block">{CONTACT.phone}</a>
         </span>
-        <ArrowUpRight className="ml-auto h-5 w-5 shrink-0" aria-hidden="true" />
-      </WhatsAppOnlyLink>
+        <a href={whatsappHref()} target="_blank" rel="noopener" className="contact-wa">
+          <WhatsAppIcon className="h-6 w-6" aria-hidden="true" />
+          <span>WhatsApp</span>
+        </a>
+      </div>
       <ul>
-        <li>
-          <Phone className="h-5 w-5" aria-hidden="true" />
-          <span><span className="contact-label">Calls</span><CallLink locale="en" className="contact-value block">{CONTACT.phone2}</CallLink></span>
-        </li>
         <li>
           <Mail className="h-5 w-5" aria-hidden="true" />
           <span><span className="contact-label">Email</span><a href={emailHref({ lang: "en" })} className="contact-value [overflow-wrap:anywhere]">{CONTACT.email}</a></span>
@@ -62,7 +61,7 @@ export default function EnglishContactPage() {
         crumbs={[{ label: "Contact" }]}
         kicker={`${SITE.legalName} · RNC ${SITE.rnc}`}
         title="Contact"
-        lead={<p>WhatsApp for messages. The other number is for calls. Email works too.</p>}
+        lead={<p>The same number is for calls and WhatsApp. Email works too.</p>}
         quoteHref={whatsappGeneral("en")}
         secondary={{ href: "#form", label: "Write to us" }}
         note={`Hours: ${shortHours(HOURS_EN)}.`}

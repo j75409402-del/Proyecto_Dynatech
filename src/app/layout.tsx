@@ -29,23 +29,15 @@ const organizationJsonLdEn = {
   description:
     "Dynatech Ingeniería SRL is an industrial supplier in the Dominican Republic. Pneumatic cylinders come first: standard cylinders, plus custom fabrication, repair and rebuilds. Also valves, FRL units, fittings and hose; electrical control, sensors, instrumentation and electric heating elements. Original parts by part number. Lathe and milling work in the industrial machine shop, and hydraulic cylinders.",
   email: CONTACT.email,
-  telephone: CONTACT.phone2,
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      contactType: "customer service",
-      telephone: CONTACT.phone2,
-      areaServed: "DO",
-      availableLanguage: ["en", "es"],
-    },
-    {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      url: `https://wa.me/${CONTACT.whatsapp}`,
-      areaServed: "DO",
-      availableLanguage: ["en", "es"],
-    },
-  ],
+  telephone: CONTACT.phone,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: CONTACT.phone,
+    url: `https://wa.me/${CONTACT.whatsapp}`,
+    areaServed: "DO",
+    availableLanguage: ["en", "es"],
+  },
   knowsAbout: [
     "Pneumatic cylinders",
     "Standard pneumatic cylinders",
@@ -76,23 +68,15 @@ const organizationJsonLd = {
   description:
     "Dynatech Ingeniería SRL es un suplidor industrial en República Dominicana. Lo principal son los cilindros neumáticos: suministro, fabricación y reparación. También válvulas, unidades FRL, conexiones y mangueras; control eléctrico, sensores, instrumentación y resistencias eléctricas. Piezas originales Festo y SMC por código. Mecanizado en torno y fresadora, y cilindros hidráulicos.",
   email: CONTACT.email,
-  telephone: CONTACT.phone2,
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      contactType: "customer service",
-      telephone: CONTACT.phone2,
-      areaServed: "DO",
-      availableLanguage: "es",
-    },
-    {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      url: `https://wa.me/${CONTACT.whatsapp}`,
-      areaServed: "DO",
-      availableLanguage: "es",
-    },
-  ],
+  telephone: CONTACT.phone,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: CONTACT.phone,
+    url: `https://wa.me/${CONTACT.whatsapp}`,
+    areaServed: "DO",
+    availableLanguage: "es",
+  },
   knowsAbout: [
     "Fabricación y reparación de cilindros neumáticos e hidráulicos",
     "Cilindros neumáticos",

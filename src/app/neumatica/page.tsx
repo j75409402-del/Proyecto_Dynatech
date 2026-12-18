@@ -41,7 +41,7 @@ const localBusinessJsonLd = {
   "@id": `${SITE.url}/#business`,
   name: "Dynatech Ingeniería SRL",
   url: `${SITE.url}/`,
-  telephone: "+1-809-854-2800",
+  telephone: CONTACT.phone,
   email: CONTACT.email,
   taxID: SITE.rnc,
   address: {

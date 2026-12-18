@@ -15,6 +15,4 @@ export const ENVIO_FAQ_EN = {
   a: "Yes. We ship throughout the country. Message us on WhatsApp to arrange it.",
 };
 
-export const WHATSAPP_ONLY_EN = "WhatsApp only (messages, no calls)";
-export const CALLS_EN = "Calls";
 export const QUOTE_WHATSAPP_EN = "Quote on WhatsApp";

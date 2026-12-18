@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { commercialMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { CONTACT, emailHref } from "@/lib/constants";
+import { CONTACT, emailHref, telHref } from "@/lib/constants";
+import { whatsappHref } from "@/components/layout/PhoneLinks";
 
 export const metadata: Metadata = {
   ...commercialMetadata("Garantías", "Condiciones de garantía de los trabajos y piezas de Dynatech Ingeniería SRL.", "/garantias"),
@@ -41,9 +42,13 @@ export default function GarantiasPage() {
           heading: "Cómo hacer un reclamo",
           body: (
             <p>
-              Escríbenos por WhatsApp (solo mensajes, no llamadas) al{" "}
-              <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">
-                {CONTACT.whatsappDisplay}
+              Llámanos al{" "}
+              <a href={telHref(CONTACT.phone)} className="text-signal hover:underline">
+                {CONTACT.phone}
+              </a>{" "}
+              o escríbenos por{" "}
+              <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">
+                WhatsApp
               </a>{" "}
               o a{" "}
               <a href={emailHref()} className="text-signal hover:underline">

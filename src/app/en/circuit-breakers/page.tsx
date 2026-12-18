@@ -5,8 +5,8 @@ import { PageHero } from "@/components/page/PageHero";
 import { shortHours } from "@/components/page/TrustStrip";
 import { Band, SectionHead, OfferGrid, QuoteChecklist, RelatedGrid } from "@/components/page/Blocks";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
-import { CONTACT, SITE } from "@/lib/constants";
-import { ENTREGA_LINEA_EN, ENVIO_FAQ_EN, HOURS_EN, WHATSAPP_ONLY_EN } from "@/lib/i18n/copy";
+import { CONTACT, SITE, phoneAndWhatsappLine } from "@/lib/constants";
+import { ENTREGA_LINEA_EN, ENVIO_FAQ_EN, HOURS_EN } from "@/lib/i18n/copy";
 import { AREA_SERVED_RD_EN, englishMetadata } from "@/lib/seo";
 
 const TITLE = "Industrial and DIN-rail breakers in Santo Domingo";
@@ -46,7 +46,7 @@ export default function Page() {
         lead={<p>Industrial breakers and DIN-rail breakers, molded-case (MCCB) and panel. Quote with the part number or a photo of the label on WhatsApp or <a href="/correo?lang=en" className="font-semibold text-signal underline decoration-signal underline-offset-4">email</a>.</p>}
         quoteHref={QUOTE}
         secondary={{ href: "#tipos", label: "View types" }}
-        note={`${WHATSAPP_ONLY_EN} ${CONTACT.whatsappDisplay}. On this line we only supply.`}
+        note={`${phoneAndWhatsappLine("en")}. On this line we only supply.`}
         image={{ src: "/grid/breaker-din-3-polos.jpg", alt: "Three-pole DIN-rail breaker, no brand names", fit: "contain" }}
         trust="lineas"
       />
@@ -77,11 +77,11 @@ export default function Page() {
         ]}
         quoteHref={QUOTE}
         quoteLabel="Quote on WhatsApp"
-        note={`${WHATSAPP_ONLY_EN} ${CONTACT.whatsappDisplay}. Hours: ${shortHours(HOURS_EN)}.`}
+        note={`${phoneAndWhatsappLine("en")}. Hours: ${shortHours(HOURS_EN)}.`}
       />
       <FaqBlock items={FAQS} kicker="Questions" title="About breakers" tone="light" />
       <RelatedGrid kicker="The line" title="Electrical control" id="breakers-relacionado" items={[{ href: "/en/electrical-control", title: "Electrical control", desc: "Contactors, relays, fuses, push buttons and more. Breakers too.", icon: Boxes, label: "View electrical control" }]} />
-      <QuoteCTA locale="en" eyebrow="Breakers · Santo Domingo" title="Quote the breaker with a photo" text={`Amperage, poles, voltage and kA, or a photo of the label. ${WHATSAPP_ONLY_EN} ${CONTACT.whatsappDisplay}. We deliver throughout the country.`} whatsappHref={QUOTE} />
+      <QuoteCTA locale="en" eyebrow="Breakers · Santo Domingo" title="Quote the breaker with a photo" text="Amperage, poles, voltage and kA, or a photo of the label. We deliver throughout the country." whatsappHref={QUOTE} />
     </div>
   );
 }

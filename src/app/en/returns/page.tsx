@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { englishMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { CONTACT, emailHref } from "@/lib/constants";
+import { CONTACT, emailHref, telHref } from "@/lib/constants";
+import { whatsappHref } from "@/components/layout/PhoneLinks";
 
 export const metadata: Metadata = {
   ...englishMetadata("Returns policy", "Conditions for the return or exchange of products bought from Dynatech Ingeniería SRL.", "/devoluciones"),
@@ -43,8 +44,10 @@ export default function Page() {
         ) },
         { heading: "How to request a return", body: (
           <p>
-            Write to us on WhatsApp (messages only, no calls) at{" "}
-            <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">{CONTACT.whatsappDisplay}</a>
+            Call us at{" "}
+            <a href={telHref(CONTACT.phone)} className="text-signal hover:underline">{CONTACT.phone}</a>
+            {" "}or write to us on{" "}
+            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">WhatsApp</a>
             {" "}or at{" "}
             <a href={emailHref({ lang: "en" })} className="text-signal hover:underline">{CONTACT.email}</a>
             {" "}with your invoice number and the reason for the return. We confirm whether it applies and arrange pickup or exchange.
