@@ -89,7 +89,7 @@ try {
   assert.equal(await page.locator('a[href*="2844336"][href^="tel:"]').count(), 0);
   assert.ok(await page.getByRole('link', { name: /Solo WhatsApp \(mensajes, no llamadas\)/ }).first().isVisible());
   await page.locator('main a[href^="tel:"]').first().click();
-  await page.locator('main').getByRole('link', { name: 'dynatechventas01@outlook.com' }).click();
+  await page.locator('main').getByRole('link', { name: 'cotizaciones.dynatech@outlook.com' }).click();
   assert.deepEqual(await page.evaluate(() => window.dataLayer.map(e => e.event)), ['phone_click', 'email_click']);
   // AP-004: sin formulario de cotización compitiendo con WhatsApp.
   await page.goto(base + '/mecanizado');
