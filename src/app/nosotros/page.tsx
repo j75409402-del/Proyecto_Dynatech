@@ -13,9 +13,11 @@ import { SOLUCIONES } from "@/lib/soluciones";
 import { whatsappGeneral } from "@/lib/whatsapp";
 import { hoursLines } from "@/components/page/TrustStrip";
 
+const title = "Dynatech, proveedor industrial en Santo Domingo";
+
 export const metadata: Metadata = {
-  ...commercialMetadata("Dynatech Ingeniería SRL en República Dominicana", "Conoce a Dynatech Ingeniería SRL: servicios de cilindros neumáticos y suministros industriales bajo cotización.", "/nosotros"),
-  title: "Nosotros",
+  ...commercialMetadata(title, "Conoce a Dynatech Ingeniería SRL: servicios de cilindros neumáticos y suministros industriales bajo cotización.", "/nosotros"),
+  title: { absolute: title },
   description: `Conoce a ${SITE.name}: proveedor industrial B2B y taller de cilindros neumáticos en República Dominicana.`,
   alternates: alternatesFor("/nosotros"),
 };

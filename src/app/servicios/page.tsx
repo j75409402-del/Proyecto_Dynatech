@@ -15,7 +15,7 @@ import { ArrowUpRight, Cog } from "lucide-react";
 import { SERVICIOS } from "@/lib/servicios";
 import { whatsappService } from "@/lib/whatsapp";
 
-const TITLE = "Reparación de cilindros neumáticos en Santo Domingo";
+const TITLE = "Reparación y reconstrucción de cilindros neumáticos en Santo Domingo";
 const DESCRIPTION = "Reparación y reconstrucción de cilindros neumáticos en Santo Domingo: cambio de sellos, vástagos y componentes. Cotiza con foto o código por WhatsApp o correo.";
 
 /**
@@ -111,7 +111,7 @@ export default function ServiciosPage() {
       <PageHero
         crumbs={[{ label: "Servicios" }]}
         kicker="Taller · Cilindros neumáticos"
-        title="Reparación de cilindros neumáticos en Santo Domingo"
+        title={TITLE}
         lead={<p>Fugas, desgaste o golpes. Cotiza con una foto del cilindro o el código por WhatsApp o <a href="/correo" className="font-semibold text-signal underline decoration-signal underline-offset-4">correo</a>.</p>}
         quoteHref={whatsappService("neumatico-reparar")}
         secondary={{ href: "#proceso", label: "El proceso" }}
@@ -127,7 +127,7 @@ export default function ServiciosPage() {
       </Band>
 
       <Band tone="light" labelledBy="servicios-titulo">
-        <SectionHead kicker="Oferta" id="servicios-titulo" title="Reparación y sellos" />
+        <SectionHead kicker="Oferta" id="servicios-titulo" title="Reparación y reconstrucción de cilindros neumáticos" intro="En el taller de Santo Domingo, República Dominicana." />
         <OfferGrid
           items={reparacion.map((s) => ({ id: s.id, title: s.title, desc: s.desc, icon: s.icon, ...REPARACION_MEDIA[s.id], quote: whatsappService("neumatico-reparar", s.title) }))}
         />

@@ -37,7 +37,7 @@ assert.ok(constants.includes('locality: "Santo Domingo"'));
 const home = await source("src/app/page.tsx");
 assert.ok(home.includes("ENVIO_PAIS"));
 assert.ok(home.includes("ENVIO_FAQ"));
-assert.ok(home.includes('const TITLE = "Proveedor industrial en República Dominicana: cilindros neumáticos, control, sensores, instrumentación y resistencias · Dynatech"'));
+assert.ok(home.includes('const TITLE = "Proveedor industrial en Santo Domingo: cilindros neumáticos · Dynatech"'));
 
 for (const file of [
   "src/app/layout.tsx",

@@ -13,7 +13,7 @@ import { whatsappService } from "@/lib/whatsapp";
 
 const neumatica = getSolucion("neumatica");
 const sub = neumatica.subcategorias.find((item) => item.id === "valvulas")!;
-const title = "Electroválvulas en Santo Domingo · Dynatech";
+const title = "Válvulas neumáticas y electroválvulas en Santo Domingo · Dynatech";
 const description = "Electroválvulas y válvulas neumáticas en Santo Domingo: 2/2, 3/2, 5/2 y 5/3. Bobinas 24 VDC y 110 VAC. Cotiza con código o foto por WhatsApp o correo.";
 
 export const metadata: Metadata = {

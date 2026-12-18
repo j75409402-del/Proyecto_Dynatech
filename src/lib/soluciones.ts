@@ -314,7 +314,7 @@ export const SOLUCIONES: Solucion[] = [
     short: "Inductivos, fotoeléctricos y de presión.",
     description: "Detección de piezas y posición. Solo suministro.",
     metaDescription:
-      "Sensores industriales inductivos, capacitivos y fotoeléctricos, finales de carrera y de proximidad. Cotiza con código o foto por WhatsApp o correo.",
+      "Sensores industriales inductivos, capacitivos y fotoeléctricos en Santo Domingo. Cotiza con código o foto por WhatsApp o correo.",
     image: "/studio/linea-sensores.jpg",
     imageWidth: 1024,
     imageHeight: 1024,

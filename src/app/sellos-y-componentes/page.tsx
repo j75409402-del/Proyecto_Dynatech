@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CONTACT } from "@/lib/constants";
 import { FaqBlock, landingFaqs } from "@/components/page/FaqBlock";
 import Link from "next/link";
-import { ArrowUpRight, Cog, Ruler } from "lucide-react";
+import { Cog, Ruler } from "lucide-react";
 import { alternatesFor } from "@/lib/i18n/paths";
 import { commercialMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/motion/Reveal";
@@ -77,7 +77,7 @@ export default function SellosYComponentesPage() {
       />
 
       <Band tone="light" labelledBy="sellos-oferta">
-        <SectionHead kicker="01 · Qué cotizamos" id="sellos-oferta" title="Sellos, vástagos y componentes" intro={<>¿Prefieres que cambiemos los sellos por ti? <Link href="/servicios#cambio-de-sellos" className="inline-flex min-h-10 items-center gap-1 font-semibold text-surface underline decoration-signal underline-offset-4 hover:text-signal">Ver reparación de cilindros <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link></>} />
+        <SectionHead kicker="01 · Qué cotizamos" id="sellos-oferta" title="Sellos, vástagos y componentes" intro={<>¿Prefieres que cambiemos los sellos por ti? Eso entra en la <Link href="/servicios" className="font-semibold text-surface underline decoration-signal underline-offset-4 hover:text-signal">reparación de cilindros neumáticos</Link>.</>} />
         <OfferGrid items={BLOQUES.map((b) => ({ ...b, quote: quoteHref(b.item) }))} />
       </Band>
 

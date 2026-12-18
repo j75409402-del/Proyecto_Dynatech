@@ -13,7 +13,7 @@ import { SOLUCIONES } from "@/lib/soluciones";
  * - /admin: bloqueado en robots.ts.
  * /mecanizado sigue: es la página de taller industrial (torno y fresadora). No hay otra URL de taller.
  */
-const UPDATED = new Date("2026-12-14");
+const UPDATED = new Date("2026-12-17");
 
 function absolute(path: string) {
   return path === "/" ? CANONICAL_ORIGIN : `${CANONICAL_ORIGIN}${path}`;
