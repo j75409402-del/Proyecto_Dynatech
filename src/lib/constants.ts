@@ -78,7 +78,7 @@ export const SOCIAL = {
   linkedin: "https://linkedin.com/company/dynatech-do",
 } as const;
 
-/** Title, H1 y ancla de /cilindros-neumaticos. El hidráulico es complemento, en la misma frase. */
+/** Ancla del menú para /cilindros-neumaticos. El H1 y el title de esa página no mezclan el hidráulico. */
 export const LINEA_CILINDROS =
   "Fabricación y reparación de cilindros neumáticos e hidráulicos";
 
@@ -88,7 +88,7 @@ export const NAV = {
     { label: "Nosotros", short: "Nosotros", href: "/nosotros" },
     { label: "Contacto", short: "Contacto", href: "/contacto" },
   ],
-  /** Taller. La frase de cilindros coincide con el title y el H1 de /cilindros-neumaticos. */
+  /** Taller. El menú conserva la frase de neumáticos e hidráulicos; el H1 de la página no. */
   cilindros: [
     { label: LINEA_CILINDROS, href: "/cilindros-neumaticos" },
     { label: "Reparación y reconstrucción", href: "/servicios" },

@@ -13,7 +13,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CorreoButton } from "@/components/taller/CorreoButton";
 import { TaHead, TaLink, TaProductCard, TaSteps } from "@/components/taller/TallerA";
 
-const TITLE = "Proveedor industrial en República Dominicana: cilindros neumáticos, control, sensores, instrumentación y resistencias · Dynatech";
+const TITLE = "Proveedor industrial en Santo Domingo: cilindros neumáticos · Dynatech";
 const DESCRIPTION =
   "Suplidor industrial en Santo Domingo. Cilindros neumáticos, válvulas, FRL y mangueras; control eléctrico, sensores, instrumentación y resistencias. Cotiza por WhatsApp.";
 
@@ -87,7 +87,7 @@ export default function HomePage() {
 
       <section className="ta-sec" aria-labelledby="taller-cilindros">
         <div className="container-max">
-          <TaHead kicker="Taller" id="taller-cilindros" title="Cilindros neumáticos" aside={<p>Fabricación, reparación y reconstrucción. A la medida, bajo plano o muestra, en milímetros o pulgadas. Los hidráulicos van en el mismo taller, como complemento.</p>} />
+          <TaHead kicker="Taller" id="taller-cilindros" title="Cilindros neumáticos" aside={<p>Fabricación a la medida, bajo plano o muestra, en milímetros o pulgadas. La <Link href="/servicios">reparación de cilindros neumáticos</Link> y la reconstrucción se hacen en el taller de Santo Domingo. Los hidráulicos van en el mismo taller, como complemento.</p>} />
           <p className="home-sellos"><TaLink href="/cilindros-neumaticos">{PRIMARY_LINES[0].label}</TaLink></p>
           <ul className="ta-svc">
             {TALLER.map((c) => (

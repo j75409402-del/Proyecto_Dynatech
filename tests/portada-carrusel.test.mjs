@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 const home = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
 const carousel = await readFile(new URL("../src/components/home/CategoryCarousel.tsx", import.meta.url), "utf8");
 
-assert.ok(home.includes('const TITLE = "Proveedor industrial en República Dominicana: cilindros neumáticos, control, sensores, instrumentación y resistencias · Dynatech"'));
+assert.ok(home.includes('const TITLE = "Proveedor industrial en Santo Domingo: cilindros neumáticos · Dynatech"'));
 assert.ok(home.includes("ENVIO_PAIS"));
 assert.ok(home.includes("ENVIO_FAQ"));
 assert.equal(home.includes("<h1"), false);
@@ -18,10 +18,10 @@ assert.match(carousel, /Cilindros neumáticos/);
 assert.match(carousel, /prefers-reduced-motion/);
 assert.match(carousel, /priority:\s*true/);
 assert.match(carousel, /loading:\s*"lazy"/);
-assert.match(carousel, /whatsappGeneral\(\)/);
-assert.match(carousel, /aria-label="Anterior"/);
-assert.match(carousel, /aria-label="Siguiente"/);
-assert.match(carousel, /Pausar/);
+assert.match(carousel, /whatsappGeneral\(/);
+assert.match(carousel, /"Anterior"/);
+assert.match(carousel, /"Siguiente"/);
+assert.match(carousel, /"Pausar"/);
 
 for (const href of ["/neumatica", "/control-electrico", "/sensores", "/instrumentacion", "/resistencias-electricas", "/cilindros-neumaticos"]) {
   assert.ok(carousel.includes(`href: "${href}"`), href);

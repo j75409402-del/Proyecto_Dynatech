@@ -112,7 +112,7 @@ export default function CilindrosNeumaticosPage() {
         <TaHero
           id="cilindros-hero-title"
           kicker="Fabricación · Reparación · Reconstrucción"
-          title={title}
+          title={seoTitle}
           titleClassName="is-line"
           lead={<>Fabricamos, reparamos y reconstruimos cilindros neumáticos bajo plano, muestra o medidas, en milímetros o pulgadas. Los <Link href="/cilindros-hidraulicos">cilindros hidráulicos</Link> se reparan y fabrican en el mismo taller, como complemento.</>}
           whatsappHref={fabricar}

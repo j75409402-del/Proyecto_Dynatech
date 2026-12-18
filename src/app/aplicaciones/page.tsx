@@ -8,10 +8,14 @@ import { whatsappGeneral } from "@/lib/whatsapp";
 import Image from "next/image";
 import Link from "next/link";
 
+const title = "Aplicaciones industriales en Santo Domingo · Dynatech";
+const description = "Dónde se usan las líneas de suministro industrial de Dynatech. Empresas y zonas francas en República Dominicana.";
+
 export const metadata: Metadata = {
-  title: "Aplicaciones",
-  description: "Dónde se usan las líneas de suministro industrial de Dynatech. Empresas y zonas francas en República Dominicana.",
+  title: { absolute: title },
+  description,
   alternates: alternatesFor("/aplicaciones"),
+  openGraph: { title, description, url: "/aplicaciones" },
 };
 
 /** Una foto por bloque. El hero no se repite abajo. */
