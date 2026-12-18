@@ -6,7 +6,7 @@ import { shortHours } from "@/components/page/TrustStrip";
 import { Band, SectionHead, OfferGrid, QuoteChecklist, RelatedGrid } from "@/components/page/Blocks";
 import { Reveal } from "@/components/motion/Reveal";
 import { TallerGallery } from "@/components/industrial/TallerGallery";
-import { CONTACT, SITE } from "@/lib/constants";
+import { CONTACT, SITE, phoneAndWhatsappLine } from "@/lib/constants";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 import { ENTREGA_EN, ENTREGA_LINEA_EN, ENVIO_FAQ_EN, ENVIO_PAIS_EN, HOURS_EN } from "@/lib/i18n/copy";
 import { AREA_SERVED_RD_EN } from "@/lib/seo";
@@ -15,7 +15,7 @@ import { whatsappService } from "@/lib/whatsapp";
 const HYDRAULIC_FAQS: Faq[] = [
   { q: "Is it better to repair a hydraulic cylinder or buy a new one?", a: "If the barrel and the rod are sound or can be recovered, repair is usually the better option. If the barrel is scored or deformed, or the rod cannot be saved, replacement is the better option. Dynatech diagnoses it and quotes both. Ready hydraulic cylinders are also available." },
   { q: "Who repairs hydraulic cylinders in the Dominican Republic?", a: `Dynatech Ingeniería SRL, at ${CONTACT.streetAddress}, Santo Domingo, repairs, rebuilds and fabricates custom hydraulic cylinders. We also supply ready cylinders. ${ENVIO_PAIS_EN}.` },
-  { q: "What do I need to quote a hydraulic cylinder repair?", a: `A photo of the cylinder and of the failure, a photo of the nameplate, measurements (barrel, rod, stroke and mounting) and a drawing if you have one. WhatsApp (messages only) ${CONTACT.whatsappDisplay}.` },
+  { q: "What do I need to quote a hydraulic cylinder repair?", a: `A photo of the cylinder and of the failure, a photo of the nameplate, measurements (barrel, rod, stroke and mounting) and a drawing if you have one. ${phoneAndWhatsappLine("en")}.` },
   { q: "Do you replace seals on hydraulic cylinders?", a: "Yes. We change the seal kit to the cylinder's measurements." },
   { q: "Can you fabricate a hydraulic cylinder if the original no longer exists?", a: "Yes. We fabricate it to measure from a drawing, a sample or the measurements. The rod is recovered or made new, depending on the damage." },
   { q: "How long does delivery take?", a: ENTREGA_LINEA_EN },
@@ -78,7 +78,7 @@ export function EnglishShop({ kind }: { kind: "hydraulic" | "shop" }) {
           <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-steel-300">
             <p><b className="text-surface">Short answer.</b> Repair makes sense when the barrel and the rod are in good condition or can be recovered. Replacement makes sense when the barrel is scored or deformed, or the rod is bent and cannot be saved. At Dynatech Ingeniería SRL, in Santo Domingo, we repair, rebuild and fabricate to measure. Ready hydraulic cylinders are also available. The rod is recovered or made new, depending on the damage.</p>
             <p><b className="text-surface">In the shop.</b> Diagnosis of the disassembled cylinder, seal replacement, a recovered or new rod, and lathe and milling work when it is needed.</p>
-            <p><b className="text-surface">To quote.</b> A photo of the cylinder and of the failure, a photo of the nameplate if it has one, barrel, rod, stroke and mounting measurements, and a drawing or sample if you have them. WhatsApp (messages only) {CONTACT.whatsappDisplay}.</p>
+            <p><b className="text-surface">To quote.</b> A photo of the cylinder and of the failure, a photo of the nameplate if it has one, barrel, rod, stroke and mounting measurements, and a drawing or sample if you have them. {phoneAndWhatsappLine("en")}.</p>
             <p>{ENTREGA_LINEA_EN} {ENVIO_PAIS_EN}.</p>
           </div>
         </Band>

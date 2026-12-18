@@ -83,11 +83,17 @@ try {
 
   await page.goto(base + '/contacto');
   await page.evaluate(() => document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); }));
-  // 809-284-4336 es solo WhatsApp. Llamadas: 809-854-2800.
+  // Un solo número público para llamar y para WhatsApp.
   const tels = await page.locator('a[href^="tel:"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
-  assert.ok(tels.length >= 1 && tels.every(href => href === 'tel:+18098542800'), tels.join(','));
-  assert.equal(await page.locator('a[href*="2844336"][href^="tel:"]').count(), 0);
-  assert.ok(await page.getByRole('link', { name: /Solo WhatsApp \(mensajes, no llamadas\)/ }).first().isVisible());
+  assert.ok(tels.length >= 1 && tels.every(href => href === 'tel:+18092844336'), tels.join(','));
+  const was = await page.locator('a[href*="wa.me/"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  assert.ok(was.length >= 1 && was.every(href => href.startsWith('https://wa.me/18092844336')), was.join(','));
+  const html = await page.content();
+  for (const needle of ['854' + '-2800', '854' + '2800', '1809854' + '2800', 'solo ' + 'mensajes', 'messages ' + 'only']) {
+    assert.equal(html.includes(needle), false, needle);
+  }
+  assert.ok(await page.getByRole('link', { name: 'Teléfono y WhatsApp: +1 (809) 284-4336' }).first().isVisible());
+  assert.ok(await page.locator('main').getByRole('link', { name: '+1 (809) 284-4336', exact: true }).isVisible());
   await page.locator('main a[href^="tel:"]').first().click();
   await page.locator('main').getByRole('link', { name: 'cotizaciones.dynatech@outlook.com' }).click();
   assert.deepEqual(await page.evaluate(() => window.dataLayer.map(e => e.event)), ['phone_click', 'email_click']);
@@ -126,8 +132,9 @@ try {
   assert.equal(await mobileNav.getByRole('link', { name: 'Taller industrial', exact: true }).count(), 0);
   assert.equal(await mobileNav.getByRole('link', { name: 'Catálogo completo', exact: true }).count(), 0);
   assert.equal(await mobileNav.getByRole('link', { name: 'Cotizar por WhatsApp', exact: true }).count(), 0);
-  assert.ok(await mobileNav.getByRole('link', { name: /Solo WhatsApp \(mensajes, no llamadas\)/ }).isVisible());
-  assert.ok(await mobileNav.getByRole('link', { name: /Llamadas:/ }).isVisible());
+  assert.ok(await mobileNav.getByRole('link', { name: 'Teléfono y WhatsApp: +1 (809) 284-4336' }).isVisible());
+  assert.equal(await mobileNav.locator('a[href="tel:+18092844336"]').count(), 1);
+  assert.equal(await mobileNav.locator('a[href="https://wa.me/18092844336"]').count(), 1);
   const noJS = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await noJS.newPage();
   await staticPage.goto(base + '/mecanizado');

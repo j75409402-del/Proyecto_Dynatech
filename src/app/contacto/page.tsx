@@ -3,8 +3,8 @@ import { alternatesFor } from "@/lib/i18n/paths";
 import { commercialMetadata } from "@/lib/seo";
 import { Phone, Mail, MapPin, Clock, Truck, ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { CONTACT, MAPS_URL, SITE, emailHref } from "@/lib/constants";
-import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
+import { CONTACT, MAPS_URL, SITE, emailHref, telHref } from "@/lib/constants";
+import { whatsappHref } from "@/components/layout/PhoneLinks";
 import { ENVIO_PAIS } from "@/lib/entrega";
 import { whatsappGeneral } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -23,19 +23,18 @@ export const metadata: Metadata = {
 function ContactPanel() {
   return (
     <div className="contact-panel">
-      <WhatsAppOnlyLink className="contact-main">
-        <WhatsAppIcon className="h-7 w-7 shrink-0" />
-        <span>
-          <span className="contact-label">Solo WhatsApp (mensajes, no llamadas)</span>
-          <span className="contact-value">{CONTACT.whatsappDisplay}</span>
+      <div className="contact-main">
+        <Phone className="h-7 w-7 shrink-0" aria-hidden="true" />
+        <span className="min-w-0">
+          <span className="contact-label">Teléfono y WhatsApp</span>
+          <a href={telHref(CONTACT.phone)} className="contact-value block">{CONTACT.phone}</a>
         </span>
-        <ArrowUpRight className="ml-auto h-5 w-5 shrink-0" aria-hidden="true" />
-      </WhatsAppOnlyLink>
+        <a href={whatsappHref()} target="_blank" rel="noopener" className="contact-wa">
+          <WhatsAppIcon className="h-6 w-6" aria-hidden="true" />
+          <span>WhatsApp</span>
+        </a>
+      </div>
       <ul>
-        <li>
-          <Phone className="h-5 w-5" aria-hidden="true" />
-          <span><span className="contact-label">Llamadas</span><CallLink className="contact-value block">{CONTACT.phone2}</CallLink></span>
-        </li>
         <li>
           <Mail className="h-5 w-5" aria-hidden="true" />
           <span><span className="contact-label">Correo</span><a href={emailHref()} className="contact-value [overflow-wrap:anywhere]">{CONTACT.email}</a></span>
@@ -65,7 +64,7 @@ export default function ContactoPage() {
         crumbs={[{ label: "Contacto" }]}
         kicker={`${SITE.legalName} · RNC ${SITE.rnc}`}
         title="Contacto"
-        lead={<p>WhatsApp para mensajes. El otro número es para llamar. También por correo.</p>}
+        lead={<p>El mismo número sirve para llamar y para WhatsApp. También por correo.</p>}
         quoteHref={whatsappGeneral()}
         secondary={{ href: "#formulario", label: "Escribir" }}
         note={`Atención: ${shortHours()}.`}

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
 import { NAV, SITE, CONTACT } from "@/lib/constants";
 import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
-import { CallLink, WhatsAppOnlyLink } from "@/components/layout/PhoneLinks";
+import { PhoneAndWhatsApp } from "@/components/layout/PhoneLinks";
 import { PRIMARY_LINES, SECONDARY_NAV } from "@/lib/line-links";
 import { PRIMARY_LINES_EN, SECONDARY_NAV_EN } from "@/lib/i18n/nav-en";
 import { isEnglishPath } from "@/lib/i18n/paths";
@@ -143,9 +143,7 @@ export function Navbar() {
         <div className="container-max flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-xs">
           <span className="min-w-0 text-white/70">{CONTACT.locality}, {english ? "Dominican Republic · Industrial supply by quote and order" : "República Dominicana · Suministro industrial bajo cotización y pedido"}</span>
           <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-            <WhatsAppOnlyLink locale={locale} className="-my-2 inline-flex min-h-10 items-center text-white/85 hover:text-white" />
-            <span aria-hidden="true" className="text-white/40">·</span>
-            <CallLink locale={locale} className="-my-2 inline-flex min-h-10 items-center font-mono text-white/85 hover:text-white" />
+            <PhoneAndWhatsApp locale={locale} className="-my-2 text-white/85 [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center [&_a]:hover:text-white" />
           </span>
         </div>
       </div>
@@ -330,8 +328,7 @@ export function Navbar() {
           >
             {english ? "Applications" : "Aplicaciones"}
           </Link>
-          <WhatsAppOnlyLink locale={locale} className="mt-5 flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
-          <CallLink locale={locale} className="flex min-h-11 items-center text-sm text-steel-400 hover:text-signal" />
+          <PhoneAndWhatsApp locale={locale} className="mt-5 text-sm text-steel-400 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:hover:text-signal" />
         </nav>
       </div>
     </header>
