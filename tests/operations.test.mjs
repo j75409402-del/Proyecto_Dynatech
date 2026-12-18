@@ -8,7 +8,10 @@ const active = publicLocation(OPERATIONS.location, current);
 assert.equal(active.address, current.address);
 assert.equal(new URL(active.mapUrl).searchParams.get('query'), current.address);
 assert.equal(locationSchema(active)['@type'], 'LocalBusiness');
-assert.equal(locationSchema(active).openingHoursSpecification.length, 2);
+assert.deepEqual(locationSchema(active).openingHoursSpecification, [
+  { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "16:00" },
+  { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday"], opens: "08:00", closes: "12:00" },
+]);
 assert.equal(serviceNotice('current'), undefined);
 const future = publicLocation('commercial-only', current);
 assert.equal(future.address, 'Santo Domingo, República Dominicana');

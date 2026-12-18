@@ -47,7 +47,7 @@ const localBusinessJsonLd = {
   },
   areaServed: AREA_SERVED_RD_EN,
   openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "16:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "12:00" },
   ],
   knowsAbout: ["Industrial pneumatics", "Pneumatic cylinders", "Solenoid valves", "FRL units", "Pneumatic cylinder repair"],
