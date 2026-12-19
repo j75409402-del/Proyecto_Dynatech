@@ -16,3 +16,9 @@ export const SECONDARY_NAV_EN = [
   { href: "/en/about", label: "About" },
   { href: "/en/contact", label: "Contact" },
 ] as const;
+
+/** Same order as LINE_PAGE_LINKS: main bar, then hydraulic cylinders. */
+export const LINE_PAGE_LINKS_EN = [
+  ...PRIMARY_LINES_EN,
+  { href: "/en/hydraulic-cylinders", label: "Hydraulic cylinders" },
+] as const;
