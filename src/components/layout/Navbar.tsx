@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
-import { NAV, SITE, CONTACT } from "@/lib/constants";
+import { NAV, SITE, CONTACT, emailHref } from "@/lib/constants";
 import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { PhoneAndWhatsApp } from "@/components/layout/PhoneLinks";
 import { PRIMARY_LINES, SECONDARY_NAV } from "@/lib/line-links";
@@ -139,11 +139,18 @@ export function Navbar() {
 
   return (
     <header className="industrial-navbar sticky top-0 z-40 transition-all duration-300">
-      <div className="hidden bg-surface py-2 text-white md:block">
+      <div className="hidden bg-[#0F172A] py-2 text-white md:block">
         <div className="container-max flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-xs">
-          <span className="min-w-0 text-white/70">{CONTACT.locality}, {english ? "Dominican Republic · Industrial supply by quote and order" : "República Dominicana · Suministro industrial bajo cotización y pedido"}</span>
-          <span className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-            <PhoneAndWhatsApp locale={locale} className="-my-2 text-white/85 [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center [&_a]:hover:text-white" />
+          <span className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1 text-slate-300">
+            <span className="inline-flex items-center gap-2">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              {english ? "Mon–Fri 8:00 AM–4:00 PM · Sat 8:00 AM–12:00 PM" : "Lun–Vie 8:00 AM–4:00 PM · Sáb 8:00 AM–12:00 PM"}
+            </span>
+            <span>{CONTACT.locality}, RD</span>
+          </span>
+          <span className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
+            <a href={emailHref(english ? { lang: "en" } : undefined)} className="text-slate-300 hover:text-white">{CONTACT.email}</a>
+            <PhoneAndWhatsApp locale={locale} className="-my-2 font-semibold text-white [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center [&_a]:hover:text-white" />
           </span>
         </div>
       </div>
@@ -230,7 +237,7 @@ export function Navbar() {
               href={quoteHref}
               target="_blank"
               rel="noopener"
-              className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap bg-signal px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-signal-hover xl:px-5"
+              className="hc-nav-cta inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap bg-signal px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-signal-hover xl:px-5"
             >
               <WhatsAppIcon className="h-4 w-4" />
               {ctaLabel}
@@ -252,6 +259,15 @@ export function Navbar() {
         </div>
         <nav className="line-nav hidden border-t border-black/10 lg:block" aria-label={english ? "Primary" : "Principal"}>
           <ul className="container-max">
+            <li>
+              <Link
+                href={english ? "/en" : "/"}
+                aria-current={isActive(pathname, english ? "/en" : "/") ? "page" : undefined}
+                className={cn(isActive(pathname, english ? "/en" : "/") && "is-active")}
+              >
+                {english ? "Home" : "Inicio"}
+              </Link>
+            </li>
             {primary.map((line) => (
               <li key={line.href}>
                 <Link
