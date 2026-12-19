@@ -1175,12 +1175,15 @@ html:has(.cylinder-page), body:has(.cylinder-page) { overflow-x:clip; }
 .mega-copy small { color: var(--steel); font-size: 12px; line-height: 1.3; font-weight: 400; }
 .product-menu { position: relative; display: flex; align-items: center; align-self: stretch; }
 /* Siete líneas. Debajo de 1280 px caben en una fila a 13px; el idioma va en la cabecera. Desde 1280 px, 14px y el idioma vuelve a esta barra. */
-.line-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 0; padding: 6px 0 8px; list-style: none; }
+.line-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-inline: auto; padding-top: 6px; padding-bottom: 8px; list-style: none; }
 .line-nav a { display: inline-flex; align-items: center; min-height: 40px; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--ink); white-space: nowrap; }
 .line-nav a.is-active, .line-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 #C70C1B; }
 @media (min-width: 1280px) {
-  .line-nav ul { flex-wrap: nowrap; gap: 0 18px; }
+  .line-nav ul { flex-wrap: nowrap; gap: 0 12px; }
   .line-nav a { font-size: 14px; }
+}
+@media (min-width: 1440px) {
+  .line-nav ul { gap: 0 18px; }
 }
 .line-nav a:hover, .line-nav a.is-active, .line-nav a[aria-current="page"] { color: #C70C1B; }
 .mega.line-more { display: block; width: min(440px, calc(100vw - 32px)); padding: 8px 0; }
