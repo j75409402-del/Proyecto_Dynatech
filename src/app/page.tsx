@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
-import { CategoryCarousel } from "@/components/home/CategoryCarousel";
+import { HomeCorporate } from "@/components/home/HomeCorporate";
 import { ENTREGA_LINEA, ENVIO_FAQ, ENVIO_PAIS } from "@/lib/entrega";
 import { alternatesFor } from "@/lib/i18n/paths";
 import { CONTACT } from "@/lib/constants";
@@ -73,18 +73,10 @@ const PASOS = [
 
 export default function HomePage() {
   return (
-    <div className="taller-a">
-      <nav className="home-lines" aria-label="Líneas principales">
-        <div className="container-max">
-          <ol>
-            {PRIMARY_LINES.map((line) => (
-              <li key={line.href}><Link href={line.href}>{line.label}</Link></li>
-            ))}
-          </ol>
-        </div>
-      </nav>
-      <CategoryCarousel />
+    <>
+      <HomeCorporate />
 
+    <div className="taller-a">
       <section className="ta-sec" aria-labelledby="taller-cilindros">
         <div className="container-max">
           <TaHead kicker="Taller" id="taller-cilindros" title="Cilindros neumáticos" aside={<p>Fabricación a la medida, bajo plano o muestra, en milímetros o pulgadas. La <Link href="/servicios">reparación de cilindros neumáticos</Link> y la reconstrucción se hacen en el taller de Santo Domingo. Los hidráulicos van en el mismo taller, como complemento.</p>} />
@@ -169,7 +161,7 @@ export default function HomePage() {
           <p className="ta-eyebrow">Zonas francas</p>
           <h2 id="zonas-francas" className="ta-h2">Suministro para zonas francas</h2>
           <p className="ta-zf-text">Suministramos a empresas de zonas francas en todo el país. Facturamos bajo el régimen de zonas francas. La exención de ITBIS aplica según la condición de zona franca del cliente.</p>
-          <nav className="ta-index" aria-label="Líneas de suministro y taller">
+          <nav className="ta-index" id="todas-las-lineas" aria-label="Líneas de suministro y taller">
             <ul>{LINE_PAGE_LINKS.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
           </nav>
         </div>
@@ -179,5 +171,6 @@ export default function HomePage() {
 
       <TaSteps id="como-cotizar" steps={PASOS} whatsappHref={whatsappGeneral()} />
     </div>
+    </>
   );
 }
