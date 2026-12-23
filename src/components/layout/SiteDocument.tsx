@@ -1,6 +1,5 @@
 import { locationSchema } from "@/lib/operations";
 import { AREA_SERVED_RD, AREA_SERVED_RD_EN } from "@/lib/seo";
-import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { Barlow, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
@@ -16,7 +15,7 @@ import { VercelWebAnalytics } from "@/components/VercelWebAnalytics";
 import { ANALYTICS_CONSENT_KEY, GA_MEASUREMENT_ID, gaDisableKey } from "@/lib/ga4";
 import { MobileQuoteFab } from "@/components/layout/MobileQuoteFab";
 import { RevealObserver } from "@/components/motion/RevealObserver";
-import "./globals.css";
+import type { Locale } from "@/lib/i18n/paths";
 
 const organizationJsonLdEn = {
   "@context": "https://schema.org",
@@ -135,7 +134,7 @@ const plexMono = IBM_Plex_Mono({
   preload: false,
 });
 
-export const metadata: Metadata = {
+export const siteMetadata: Metadata = {
   metadataBase: new URL(CANONICAL_ORIGIN),
   title: {
     default: `${SITE.name} · ${SITE.tagline}`,
@@ -194,13 +193,19 @@ if (!window[${JSON.stringify(gaDisable)}]) {
 }
 `;
 
-export default async function RootLayout({
+/**
+ * Documento HTML compartido. El idioma llega del layout de cada árbol
+ * (`(es)` o `/en`), no de `headers()`: leer cabeceras vuelve dinámica
+ * cada página y en Cloudflare Free el SSR supera el límite de CPU.
+ */
+export function SiteDocument({
+  locale,
   children,
 }: {
+  locale: Locale;
   children: React.ReactNode;
 }) {
-  const requestHeaders = await headers();
-  const english = requestHeaders.get("x-locale") === "en";
+  const english = locale === "en";
   return (
     <html
       lang={english ? "en" : "es-DO"}
@@ -215,7 +220,8 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavJsonLd(english)) }}
         />
-        <Script id="ga4-bootstrap" strategy="beforeInteractive">{gaBootstrap}</Script>
+        {/* Inline: SiteDocument no es un layout, y beforeInteractive solo vale en el layout raíz. */}
+        <script id="ga4-bootstrap" dangerouslySetInnerHTML={{ __html: gaBootstrap }} />
         <Script id="ga4-loader" src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
         <GoogleAnalytics />
         <CommercialTracking />
@@ -223,7 +229,7 @@ export default async function RootLayout({
         <VercelWebAnalytics />
         <Navbar />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer locale={locale} />
         <MobileQuoteFab />
         <RevealObserver />
       </body>

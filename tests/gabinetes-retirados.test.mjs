@@ -22,9 +22,9 @@ const soluciones = await readFile(new URL('../src/lib/soluciones.ts', import.met
 assert.equal(/gabinete/i.test(soluciones), false, 'soluciones.ts sigue ofreciendo gabinetes');
 
 const visibles = [
-  '../src/app/page.tsx',
-  '../src/app/layout.tsx',
-  '../src/app/aplicaciones/page.tsx',
+  '../src/app/(es)/page.tsx',
+  '../src/components/layout/SiteDocument.tsx',
+  '../src/app/(es)/aplicaciones/page.tsx',
   '../src/components/home/HomeSections.tsx',
 ];
 for (const file of visibles) {

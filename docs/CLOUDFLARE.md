@@ -9,7 +9,8 @@ Vercel sigue funcionando en paralelo hasta que el dominio apunte a Cloudflare.
 - `open-next.config.ts` + `cloudflare/route-cache-incremental-cache.ts`: sirve las páginas
   pre-generadas desde los assets. La traducción de claves es necesaria con Next 16.3 y
   @opennextjs/cloudflare 1.20; revisar si se puede quitar al actualizar el adaptador.
-- `src/middleware.ts` (no `proxy.ts`): OpenNext todavía no soporta el proxy en runtime Node.
+- `src/middleware.ts` (no `proxy.ts`): OpenNext todavía no soporta el proxy en runtime Node. Pone `x-locale` solo para el 404 global. Las páginas públicas no deben leer esa cabecera.
+- Plan Free: 10 ms de CPU por request. Las páginas públicas se prerenderizan (`src/app/(es)/` y `src/app/en/`). Si un layout vuelve a llamar `headers()` o `cookies()`, cada visita renderiza en el Worker y reaparece el error 1102.
 
 ## Comandos
 - `npm run preview`: build de Cloudflare + servidor local (workerd).
