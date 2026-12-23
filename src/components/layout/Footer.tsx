@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { headers } from "next/headers";
 import { CONTACT, MAPS_URL, SITE, SOCIAL, emailHref } from "@/lib/constants";
+import type { Locale } from "@/lib/i18n/paths";
 import { PhoneAndWhatsApp } from "@/components/layout/PhoneLinks";
 import { ENVIO_PAIS } from "@/lib/entrega";
 import { ENVIO_PAIS_EN, HOURS_EN, QUOTE_WHATSAPP_EN } from "@/lib/i18n/copy";
@@ -28,10 +28,8 @@ const legalLinks = [
   { label: "Términos y condiciones", href: "/terminos" },
 ];
 
-export async function Footer() {
-  const requestHeaders = await headers();
-  const english = requestHeaders.get("x-locale") === "en";
-  const locale = english ? "en" as const : "es" as const;
+export function Footer({ locale = "es" }: { locale?: Locale }) {
+  const english = locale === "en";
   const products = english ? PRIMARY_LINES_EN : solutionLinks;
   const services = english
     ? SECONDARY_NAV_EN.filter((link) => !["/en/about", "/en/contact"].includes(link.href))

@@ -1,3 +1,4 @@
+> **CPU de Cloudflare Workers, 23-dic-2026 (PR, sin publicar):** las páginas públicas volvían a renderizarse en cada visita porque el layout leía `headers()` para el idioma. En el plan Free eso supera el límite de CPU (error 1102). El español vive en `src/app/(es)/` y el inglés en `src/app/en/`, cada uno con su layout raíz y sin `headers()`. Las URL no cambian. `/cotizacion`, `/correo`, `/admin` y las APIs siguen dinámicas. NO VERIFICADO en producción hasta el deploy.
 > **Portada en inglés, 19-dic-2026 (PR, sin publicar):** `/en` deja el carrusel y copia la portada corporativa en español: header, interruptor ES|EN, hero, cotización en 1 paso, bento de líneas, taller de cilindros, complemento, zonas francas, 6 FAQ (JSON-LD FAQPage alineado) y cierre oscuro `#0F172A`. Los enlaces internos van a las rutas en inglés. Title y description de `/en` se alinean al patrón de `/`. El español de `/` no cambia. El único teléfono sigue siendo +1 (809) 284-4336. NO VERIFICADO en producción.
 > **Portada, mitad inferior, 19-dic-2026 (PR, sin publicar):** debajo de la franja de confianza, la home en español deja de repetir las 5 líneas y pasa al mismo sistema blanco corporativo: tarjetas redondeadas del taller, complemento de hidráulicos y mecanizado, banda de zonas francas, 6 preguntas frecuentes (JSON-LD FAQPage alineado) y cierre oscuro de cotización. Title, description, canonical, sitemap, robots, `/en` y `/cotizacion` no cambian. El único teléfono sigue siendo +1 (809) 284-4336. NO VERIFICADO en producción.
 > **Portada corporativa, 19-dic-2026 (PR, sin publicar):** la home en español pasa a la dirección visual aprobada por el dueño: fondo blanco con rejilla, hero partido, bloque «Cotización rápida en 1 paso», bento de líneas y franja de confianza. Title, description, canonical, JSON-LD, sitemap, robots, rutas y el flujo `/cotizacion` no cambian. Recortes en `public/images/home/`. El único teléfono sigue siendo +1 (809) 284-4336. `/en` conserva el carrusel. NO VERIFICADO en producción.
@@ -121,11 +122,13 @@ Cada página termina en un bloque de cotización (`QuoteCTA`) con botón al form
 src/
   middleware.ts               Protege /admin/* (antes proxy.ts; ver §11)
   app/
-    layout.tsx                Fuentes, metadata global, JSON-LD Organization, Navbar/main/Footer
-    page.tsx                  Home: Hero → SolucionesIndustriales → CilindrosDestacados → ComoTrabajamos → QuoteCTA
-    not-found.tsx             404 en español
-    neumatica/  control-electrico/  sensores/  instrumentacion/  resistencias-electricas/
-                              Páginas de línea (plantilla SolucionPage; neumatica agrega bloque de cilindros)
+    (es)/layout.tsx           Layout raíz en español (sin headers(); si no, Cloudflare Free supera el CPU)
+    en/layout.tsx             Layout raíz en inglés
+    global-not-found.tsx      404 de URLs que no coinciden
+    (es)/page.tsx             Home en español (la URL pública sigue en `/`)
+    (es)/not-found.tsx        404 en español
+    (es)/neumatica/  control-electrico/  sensores/  instrumentacion/  resistencias-electricas/
+                              Páginas de línea (plantilla SolucionPage; neumatica agrega bloque de cilindros). URL pública sin `(es)`.
     cilindros-neumaticos/     Tipos de cilindro, fabricar vs reparar, qué necesitamos para cotizar
     servicios/                6 servicios de cilindros (anclas), antes/después, FAQ (+JSON-LD Service y FAQPage)
     sellos-y-componentes/     Kits de sellos, vástagos, componentes bajo medida
@@ -174,7 +177,8 @@ docs/CLOUDFLARE.md
 | `/` | estática | Home |
 | `/neumatica`, `/control-electrico`, `/sensores`, `/instrumentacion`, `/resistencias-electricas` | estáticas | Páginas de línea |
 | `/cilindros-neumaticos`, `/servicios`, `/sellos-y-componentes` | estáticas | Línea destacada de cilindros |
-| `/nosotros`, `/contacto`, `/cotizacion` | estáticas | |
+| `/nosotros`, `/contacto` | estáticas | |
+| `/cotizacion` | dinámica | Redirige 307 a WhatsApp |
 | `/garantias`, `/devoluciones`, `/privacidad`, `/terminos` | estáticas | Legales (borrador genérico, no revisado por abogado) |
 | `/sitemap.xml`, `/robots.txt`, `/icon.png` | estáticas | |
 | `/admin/login` | estática | Login (noindex) |
@@ -304,22 +308,17 @@ Si falla, ofrece WhatsApp.
 - Cron en `vercel.json`: `GET /api/keepalive` a diario a las 13:00 UTC, para que Supabase Free no pause el proyecto.
 - Plan: Pro (≈ 20 USD/mes). El plan Hobby de Vercel prohíbe el uso comercial, así que no sirve para Dynatech.
 
-## 14. Hosting alternativo: Cloudflare (preparado, no desplegado)
+## 14. Hosting: Cloudflare Workers
 
-Ver `docs/CLOUDFLARE.md`.
+Ver `docs/CLOUDFLARE.md`. Producción (`https://www.dynatech.com.do`) responde con `x-opennext: 1` (Worker `dynatech-web`, plan Free).
 
 - **Resumen:**
   - `npm run preview` levanta el sitio en workerd local.
-  - `npm run deploy` lo despliega; requiere cuenta y `wrangler login`, que el dueño no ha hecho.
+  - `npm run deploy` lo despliega.
   - `custom-worker.ts` reemplaza el cron de Vercel.
   - `cloudflare/route-cache-incremental-cache.ts` traduce las claves de caché nuevas de Next 16.3 al formato que espera OpenNext 1.20. Sin eso, cada visita renderiza la página.
-- **Probado en local:** todas las páginas sirven desde caché, las imágenes se optimizan, las redirecciones, el admin y el cron funcionan.
-- **Falta:**
-  1. Cuenta de Cloudflare.
-  2. Conectar el repo (Workers Builds).
-  3. Copiar las variables.
-  4. Mover los nameservers en NIC.do.
-  5. Agregar los dominios.
+- **CPU del plan Free:** 10 ms por request. Las páginas públicas tienen que salir prerenderizadas (`Cache-Control: s-maxage=…`). No llamar `headers()` ni `cookies()` en layouts o componentes de esas páginas: eso las vuelve dinámicas y el SSR supera el límite (error 1102).
+- El idioma no sale de una cabecera: `src/app/(es)/layout.tsx` (español) y `src/app/en/layout.tsx` (inglés). Las URL públicas no cambian.
 
 ## 15. SEO
 

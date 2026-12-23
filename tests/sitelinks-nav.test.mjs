@@ -9,7 +9,7 @@ async function source(path) {
 const links = await source("src/lib/line-links.ts");
 const english = await source("src/lib/i18n/nav-en.ts");
 const navbar = await source("src/components/layout/Navbar.tsx");
-const home = await source("src/app/page.tsx");
+const home = await source("src/app/(es)/page.tsx");
 const sitemap = await source("src/app/sitemap.ts");
 const redirects = await source("next.config.mjs");
 const mecanizado = await source("src/lib/servicios.ts");

@@ -17,6 +17,8 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ["lucide-react"],
+    // Varios layouts raíz ((es) y /en): el 404 de URLs desconocidas vive en global-not-found.tsx.
+    globalNotFound: true,
   },
   async redirects() {
     // El catálogo de SKUs (/productos, /categorias) se retiró el 30-sep-2026; desde el
