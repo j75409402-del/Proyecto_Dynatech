@@ -8,7 +8,8 @@ Proveedor industrial B2B **bajo cotización**: sin precios, carrito ni inventari
 1. `HANDOFF.md`: estado actual, qué no tocar y prioridades.
 2. `PROJECT_CONTEXT.md`: arquitectura, rutas, APIs, Supabase, variables y reglas.
 3. `AUDITORIA_COMPLETA.md`: qué funciona, qué se probó y pendientes.
-4. `docs/CLOUDFLARE.md`: solo si el trabajo es sobre el hosting.
+4. `DESIGN.md`: tokens, layout y verificación visual. Obligatorio antes de crear o modificar cualquier página o componente visual; verificar en móvil y escritorio (390, 1024 y 1440 px).
+5. `docs/CLOUDFLARE.md`: solo si el trabajo es sobre el hosting.
 
 ## Comandos
 
@@ -38,6 +39,7 @@ Antes de dar un cambio por terminado: `npx tsc --noEmit`, `npm run lint` y `npm 
 - **No renombres** `src/middleware.ts` a `proxy.ts`: el adaptador de Cloudflare no soporta el proxy en Node.
 - **No subas secretos**, no modifiques `.env.local` y no imprimas claves en logs ni commits.
 - **Diseño:**
+  - Antes de crear o modificar cualquier página o componente visual, lee `DESIGN.md` y verifica el resultado en móvil y escritorio.
   - Mantén la identidad: rojo del logo oficial `#C70C1B` (`signal`, desde el 17-nov-2026), IBM Plex Sans/Mono, radios mínimos y estilo industrial.
   - Usa las clases existentes (`btn-primary`, `container-max`, `section-pad`, `eyebrow`) y los componentes `Reveal`, `QuoteCTA` y `Breadcrumbs`.
 - **Páginas nuevas:** `metadata` con canonical, `Breadcrumbs` y `QuoteCTA` al final, entrada en `sitemap.ts`. Los CTA de cotización usan `quoteHref()`.
@@ -55,3 +57,13 @@ Antes de dar un cambio por terminado: `npx tsc --noEmit`, `npm run lint` y `npm 
 - Cambiar textos comerciales importantes (hero, legales) o datos de contacto.
 - Cambiar hosting, dominio o plan de Supabase, o hacer privado el bucket de adjuntos.
 - Agregar analítica, píxeles o un botón flotante de WhatsApp.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
