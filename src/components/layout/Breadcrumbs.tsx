@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { SITE } from "@/lib/constants";
 
-type Crumb = { label: string; href?: string };
+type Crumb = { label: string; href?: string; seoLabel?: string };
 
 export function Breadcrumbs({ items, home }: { items: Crumb[]; home?: Crumb }) {
   const all: Crumb[] = [home ?? { label: "Inicio", href: "/" }, ...items];
@@ -13,7 +13,7 @@ export function Breadcrumbs({ items, home }: { items: Crumb[]; home?: Crumb }) {
     itemListElement: all.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: item.label,
+      name: item.seoLabel ?? item.label,
       ...(item.href ? { item: `${SITE.url}${item.href}` } : {}),
     })),
   };

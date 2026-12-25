@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const home = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
+const home = await readFile(new URL("../src/app/(es)/page.tsx", import.meta.url), "utf8");
 const hero = await readFile(new URL("../src/components/home/HomeCorporate.tsx", import.meta.url), "utf8");
 const quote = await readFile(new URL("../src/components/home/QuoteRapida.tsx", import.meta.url), "utf8");
 const carousel = await readFile(new URL("../src/components/home/CategoryCarousel.tsx", import.meta.url), "utf8");

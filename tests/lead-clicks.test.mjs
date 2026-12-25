@@ -54,7 +54,7 @@ assert.equal(leadClickMethod("tel:+18090000001", base, { ...ids, callDigits: "18
 assert.equal(leadClickMethod("tel:+18092844336", base, { ...ids, callDigits: "18090000001" }), "whatsapp");
 
 const pages = {
-  "src/app/cilindros-neumaticos/page.tsx": {
+  "src/app/(es)/cilindros-neumaticos/page.tsx": {
     title: "Cilindros y botellas neumáticas en Santo Domingo",
     description: "Cilindros neumáticos, botellas neumáticas y cilindro de aire en Santo Domingo. Fabricación y reparación. Cotiza con código o foto por WhatsApp o correo.",
     titleMin: 40,
@@ -62,7 +62,7 @@ const pages = {
     descriptionMin: 140,
     descriptionMax: 180,
   },
-  "src/app/mecanizado/page.tsx": {
+  "src/app/(es)/mecanizado/page.tsx": {
     title: "Torno y fresadora en Santo Domingo · Dynatech",
     description: "Torno y fresadora en Santo Domingo. Mecanizamos piezas bajo plano o muestra. Cotiza con el plano o fotos por WhatsApp o correo.",
     titleMin: 40,

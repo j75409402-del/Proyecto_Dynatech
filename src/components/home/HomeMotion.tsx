@@ -9,11 +9,11 @@ import { useLayoutEffect } from "react";
  */
 export function HomeMotion() {
   useLayoutEffect(() => {
-    const root = document.querySelector(".home-corp");
-    if (!root) return;
+    const roots = [...document.querySelectorAll(".home-corp, .home-lower")];
+    if (roots.length === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const nodes = [...root.querySelectorAll<HTMLElement>("[data-hc-reveal]")];
+    const nodes = roots.flatMap((root) => [...root.querySelectorAll<HTMLElement>("[data-hc-reveal]")]);
     const reveal = (node: HTMLElement) => {
       node.classList.remove("is-pending");
       node.classList.add("is-in");

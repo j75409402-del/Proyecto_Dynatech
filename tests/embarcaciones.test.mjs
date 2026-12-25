@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const source = await readFile(new URL("../src/app/cilindros-neumaticos/page.tsx", import.meta.url), "utf8");
+const source = await readFile(new URL("../src/app/(es)/cilindros-neumaticos/page.tsx", import.meta.url), "utf8");
 const constants = await readFile(new URL("../src/lib/constants.ts", import.meta.url), "utf8");
 
 const title = "Fabricación y reparación de cilindros neumáticos e hidráulicos";
