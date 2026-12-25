@@ -110,7 +110,7 @@ export function QuoteRapida({ locale = "es" }: { locale?: "es" | "en" }) {
               </div>
             </div>
           )}
-          <a href={whatsappDirecto} target="_blank" rel="noopener" className="hc-quote-step">
+          <a href={whatsappDirecto} target="_blank" rel="noopener" className="hc-quote-step hc-quote-dup">
             <span className="hc-quote-ico is-wa" aria-hidden="true"><WhatsAppIcon className="h-4 w-4" /></span>
             <span>
               <b>{t.waTitle}</b>
@@ -118,7 +118,7 @@ export function QuoteRapida({ locale = "es" }: { locale?: "es" | "en" }) {
             </span>
             <ArrowRight className="hc-quote-arr h-4 w-4" aria-hidden="true" />
           </a>
-          <a href={quoteHref} target="_blank" rel="noopener" className="hc-quote-go">
+          <a href={quoteHref} target="_blank" rel="noopener" className="hc-quote-go hc-quote-dup">
             <WhatsAppIcon className="h-5 w-5" />
             {t.waCta}
           </a>

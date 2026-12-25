@@ -15,7 +15,6 @@ import { CONTACT, LINEA_CILINDROS, SITE } from "@/lib/constants";
 import { ENTREGA_LINEA, ENVIO_FAQ, ENVIO_PAIS } from "@/lib/entrega";
 import { FaqBlock, type Faq } from "@/components/page/FaqBlock";
 
-const title = LINEA_CILINDROS;
 const seoTitle = "Cilindros y botellas neumáticas en Santo Domingo";
 const description =
   "Cilindros neumáticos, botellas neumáticas y cilindro de aire en Santo Domingo. Fabricación y reparación. Cotiza con código o foto por WhatsApp o correo.";
@@ -106,7 +105,7 @@ export default function CilindrosNeumaticosPage() {
     <div className="taller-a">
       <ServiceAvailabilityNotice service={"pneumatic-cylinders"} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
-      <div className="ta-crumb"><div className="container-max"><Breadcrumbs items={[{ label: title }]} /></div></div>
+      <div className="ta-crumb"><div className="container-max"><Breadcrumbs items={[{ label: "Cilindros neumáticos", seoLabel: seoTitle }]} /></div></div>
 
       <div id="cilindro-producto">
         <TaHero

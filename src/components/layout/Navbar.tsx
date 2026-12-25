@@ -140,16 +140,16 @@ export function Navbar() {
   return (
     <header className="industrial-navbar sticky top-0 z-40 transition-all duration-300">
       <div className="hidden bg-[#0F172A] py-2 text-white md:block">
-        <div className="container-max flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-xs">
-          <span className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1 text-slate-300">
-            <span className="inline-flex items-center gap-2">
+        <div className="container-max nav-utility flex items-center justify-between gap-x-4 text-xs">
+          <span className="flex min-w-0 items-center gap-x-5 text-slate-300">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
               {english ? "Mon–Fri 8:00 AM–4:00 PM · Sat 8:00 AM–12:00 PM" : "Lun–Vie 8:00 AM–4:00 PM · Sáb 8:00 AM–12:00 PM"}
             </span>
-            <span>{CONTACT.locality}, RD</span>
+            <span className="nav-utility-place whitespace-nowrap">{CONTACT.locality}, RD</span>
           </span>
-          <span className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
-            <a href={emailHref(english ? { lang: "en" } : undefined)} className="text-slate-300 hover:text-white">{CONTACT.email}</a>
+          <span className="flex items-center justify-end gap-x-4">
+            <a href={emailHref(english ? { lang: "en" } : undefined)} className="whitespace-nowrap text-slate-300 hover:text-white">{CONTACT.email}</a>
             <PhoneAndWhatsApp locale={locale} className="-my-2 font-semibold text-white [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center [&_a]:hover:text-white" />
           </span>
         </div>

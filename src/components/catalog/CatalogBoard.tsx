@@ -44,8 +44,8 @@ export function CatalogBoard({
   );
 
   return (
-    <div className="radwell">
-      <aside className="radwell-side" aria-label={filter}>
+    <div className="radwell min-w-0 max-w-full">
+      <aside className="radwell-side min-w-0 max-w-full" aria-label={filter}>
         <p>{categories}</p>
         <ul>
           {filtering && (
@@ -64,7 +64,7 @@ export function CatalogBoard({
           ))}
         </ul>
       </aside>
-      <div>
+      <div className="min-w-0 max-w-full">
         {heading && <h2 className="radwell-heading">{heading}</h2>}
         <ul className="radwell-grid" data-fab-hide="">
           {shown.map((t) => (

@@ -47,6 +47,8 @@
 
 > GA4 conectado por solicitud del propietario: G-9JET3799ZE, GoogleAnalytics.tsx con consentimiento opcional y eventos comerciales controlados. Ver docs/SEO_CONVERSIONES.md.
 
+> **Layout y DESIGN.md, 25-dic-2026 (PR, sin publicar):** se añade `DESIGN.md` con tokens y reglas de layout (Apple HIG, Material 3, Fluent 2, Carbon, Atlassian, Ant Design) alineados a `globals.css`. La barra de líneas recupera el padding de `.container-max`. El tablero de familias no recorta la segunda columna en 390 px. En `/cilindros-neumaticos` el H1 y el CTA van antes de la foto en móvil. En la portada móvil, «Nuestras líneas» sube y el bloque de cotización no repite el WhatsApp del hero. El header a 1024 px queda compacto. El rojo sigue siendo `#C70C1B`. NO VERIFICADO en producción.
+
 # PROJECT_CONTEXT.md — Dynatech Web
 
 > Prioridad comercial confirmada por el dueño, 2-oct-2026: cilindros neumáticos primero; cilindros hidráulicos y mecanizado como servicios complementarios. Mantener esa jerarquía en inicio, SEO, CTA y enlaces.
@@ -357,6 +359,7 @@ Ver `docs/CLOUDFLARE.md`. Producción (`https://www.dynatech.com.do`) responde c
 
 ## 18. Diseño
 
+- Tokens, breakpoints y reglas de layout: `DESIGN.md`. Antes de cambiar una página o un componente visual, leerlo y verificar en 390, 1024 y 1440 px.
 - Tema claro.
   - Rojo de marca **`#C70C1B`** (`signal`, rojo del logo oficial desde el 17-nov-2026), hover `#A30A16`, suave `#FEE7EB`.
   - Texto casi negro `#0B0D10` (`surface`).

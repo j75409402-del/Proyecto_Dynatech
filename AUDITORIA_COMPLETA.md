@@ -47,6 +47,8 @@
 
 > 4-oct-2026 — AP-004: cotización directa por WhatsApp con medición `quote_whatsapp_click` (servidor, Umami). Auditoría independiente: PASS (sin hallazgos críticos/altos). Formulario por correo legado. Pruebas: `tests/whatsapp-quote.test.mjs` + commercial/analytics/seo-organic actualizados. Detalle: `docs/WHATSAPP_COTIZACION.md`.
 
+> 25-dic-2026 — Layout: `DESIGN.md` documenta tokens y reglas. Correcciones locales (PR, sin publicar): alineación de `.line-nav` con el contenedor; grilla de familias sin corte en 390 px; hero de cilindros con título y CTA antes de la foto en móvil; portada móvil con líneas antes del bloque de cotización compacto; header compacto a 1024 px. Verificación visual local en 390, 1024 y 1440. NO VERIFICADO en producción.
+
 # Auditoría técnica — Sitio web de Dynatech Ingeniería SRL
 
 **SEO y captación, 2-oct-2026:** mejoras locales de categorías, metadatos, LocalBusiness, páginas de hidráulicos/mecanizado y eventos comerciales. Typecheck, lint (un aviso conocido), build, cinco pruebas de correo y 54 comprobaciones de páginas/tamaños correctos. Formularios probados con API simulada; admin y entrega real NO VERIFICADOS en esta copia sin variables locales. Sin publicar ni conectar colector de analítica. Evidencia y pendientes en `docs/SEO_CONVERSIONES.md`.
